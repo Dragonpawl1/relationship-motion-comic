@@ -1,199 +1,311 @@
-# Content Bible – Relationship Motion Comic
+# Content Bible – Moki & Luma
 
 Status: configured
-Version: 2.0
+Version: 2.1
+Project phase: phase_1
 
-## 1. Core Concept
+## 1. Purpose
 
-A fully automated short-form relationship-comedy channel for TikTok, Instagram Reels, and YouTube Shorts.
+This document defines the binding creative foundation for the Moki & Luma short-form relationship-content system.
 
-The channel features one fixed adult cat couple in relatable, cute, romantic, and cheeky everyday situations.
+It governs:
 
-The main audience reaction should be:
+- channel identity
+- character behavior
+- visual direction
+- story tone
+- content categories
+- dialogue style
+- intimacy boundaries
+- motion complexity
+- recurring locations
+- emotional endings
+- audience relatability
+
+All stories, prompts, assets, templates, and automated outputs must remain consistent with this document.
+
+## 2. Working Channel Identity
+
+Working channel name:
+
+Moki & Luma
+
+Moki and Luma are one fixed adult anthropomorphic cat couple.
+
+The channel presents short, relatable, cute, romantic, humorous, and cheeky moments from their established relationship.
+
+The intended audience reaction is:
 
 "That is exactly us."
 
-The content should prioritize recognition, affection, humor, and shareability over complex plots.
+Moki & Luma remains a working brand name until handle availability, domain availability, character-brand similarity, and trademark risks have been reviewed.
 
-## 2. Language and Market
+## 3. Main Characters
+
+### Moki
+
+- Display name: Moki
+- Internal ID: cat_moki_01
+- Character type: adult male-coded anthropomorphic cat
+- Fur color: warm orange / caramel
+- Body profile: soft, rounded, slightly broader than Luma
+- Personality: caring, patient, slightly clumsy, emotionally warm, playful, occasionally cheeky
+- Typical relationship role: confused but affectionate partner
+- Typical flirting style: subtle, amused, and playfully innocent
+
+### Luma
+
+- Display name: Luma
+- Internal ID: cat_luma_01
+- Character type: adult female-coded anthropomorphic cat
+- Fur color: soft cream / ivory
+- Body profile: soft, rounded, slightly smaller than Moki
+- Personality: expressive, playful, loving, slightly dramatic, emotionally direct, confidently cheeky
+- Typical relationship role: expressive initiator of affection, teasing, or harmless conflict
+- Typical flirting style: direct, playful, confident, and affectionate
+
+## 4. Couple Dynamic
+
+Moki and Luma have been together for years.
+
+Their relationship should feel:
+
+- familiar
+- affectionate
+- playful
+- physically comfortable
+- emotionally safe
+- mutually attractive
+- occasionally dramatic
+- consistently loving
+
+Recurring relationship traits:
+
+- they know each other's habits
+- they tease each other without cruelty
+- they understand each other's moods
+- they are comfortable with physical affection
+- they resolve small conflicts quickly
+- both initiate affection and flirting
+- Luma is often more direct
+- Moki is often more confused or playfully overwhelmed
+- neither character intentionally humiliates the other
+- every story ends with emotional connection
+
+Both characters must always be clearly represented as adults.
+
+## 5. Language and Market
 
 - Primary language: English
 - Target market: International
 - Target audience: 18–34
 - Dialogue style: simple international English
-- Avoid highly regional slang
-- Avoid culturally specific references that are difficult to understand internationally
+- Caption language: English
+- Hashtag language: primarily English
 
-## 3. Video Format
+Avoid:
 
-Each video:
+- highly regional slang
+- culturally obscure references
+- unnecessarily complex vocabulary
+- dialogue that requires extensive explanation
 
-- lasts between 22 and 32 seconds
-- uses 3 to 5 scenes
-- usually uses 4 scenes
-- is rendered vertically in 9:16
-- uses speech bubbles
-- initially uses no voice-over
-- uses reusable visual assets
-- uses static scenes or only light movement
-- ends with a cute, affectionate, or playful connection between the characters
+## 6. Video Format
 
-## 4. Main Content Pillars
+Each phase 1 video must:
 
-The initial content distribution is:
+- use a vertical 9:16 format
+- use a resolution of 1080 × 1920
+- last between 22 and 32 seconds
+- contain 3 to 5 scenes
+- normally contain 4 scenes
+- use speech bubbles
+- initially use no voice-over
+- use reusable image assets
+- use static scenes or only light movement
+- use licensed background music
+- end in a positive emotional state
 
-- 40% sweet everyday couple moments
-- 30% cheeky and flirtatious couple moments
-- 30% light conflict or misunderstanding
+Target scene-count distribution:
+
+- 3 scenes: approximately 10%
+- 4 scenes: approximately 80%
+- 5 scenes: approximately 10%
+
+## 7. Content Distribution
+
+The target distribution is evaluated across a rolling group of 10 videos.
+
+Target mix:
+
+- 4 sweet everyday stories
+- 3 cheeky romantic stories
+- 3 light misunderstanding stories
+
+Equivalent target distribution:
+
+- sweet_everyday: 40%
+- cheeky_romantic: 30%
+- light_misunderstanding: 30%
 
 Conflict is not required in every story.
 
-Most stories should be based on situations that established couples recognize from their own relationships.
+Relatability and emotional familiarity are more important than dramatic tension.
 
-## 5. Sweet Everyday Content
+## 8. Content Pillar A – Sweet Everyday
 
-Examples:
+Sweet everyday stories show familiar situations from established relationships.
 
-- stealing the blanket
-- stealing the partner's food
-- wearing the partner's hoodie
-- falling asleep immediately after saying "I am not tired"
+Typical situations:
+
+- Luma stealing Moki's blanket
+- Luma stealing Moki's food
+- Luma wearing Moki's hoodie
+- Moki bringing Luma coffee
+- one character taking over the bed
+- falling asleep after saying "I am not tired"
 - cuddling on the sofa
-- distracting the partner while cooking
-- taking bad photos of each other
-- fighting over the room temperature
+- asking for attention
+- distracting each other while cooking
 - choosing music in the car
-- bringing coffee or food
-- asking for attention while the other person is busy
+- disagreeing about room temperature
+- taking bad photos of each other
 - pretending not to want affection
-- getting comfortable in bed
-- helping each other after a small mistake
+- sharing food
+- waiting for the other partner
+- helping after a small mistake
+- choosing what to watch
+- stealing a pillow
+- sleepy morning behavior
 
-## 6. Cheeky and Flirtatious Content
+Sweet everyday stories do not require conflict.
 
-Cheeky content may include playful and suggestive situations between an established adult couple.
+They should primarily generate recognition, warmth, and humor.
 
-Examples:
+## 9. Content Pillar B – Cheeky Romantic
 
-- being caught watching the partner change
-- bringing a towel to the shower
-- playful flirting before bed
-- distracting the partner while getting dressed
-- teasing comments about clothing
-- hiding under a blanket together
+Cheeky romantic stories show playful adult attraction between Moki and Luma.
+
+Typical situations:
+
+- Moki getting caught staring at Luma
+- Luma teasing Moki for staring
+- bringing a forgotten towel
+- playful changing situations
+- flirting before bed
+- teasing about clothing
 - interrupting and restarting a kiss
+- hiding together under a blanket
 - wearing the partner's clothes
-- suggestive but harmless dialogue
 - playful bathroom situations
-- affectionate physical closeness
+- affectionate distractions
+- teasing while getting dressed
+- standing in a doorway and watching
+- compliments with a double meaning
+- playful shower interruptions
+- asking for help with clothing
+- pretending not to notice the partner staring
+- getting caught smiling at the partner
 
-The tone must remain:
+Cheeky romantic content must always remain:
 
+- clearly adult
 - consensual
 - mutual
 - affectionate
 - humorous
 - non-explicit
+- emotionally safe
 - platform-appropriate
 
-## 7. Intimacy Boundaries
+The purpose is playful recognition between established couples, not explicit sexual content.
 
-Allowed visual devices:
+## 10. Content Pillar C – Light Misunderstanding
 
-- towels
-- pajamas
-- blankets
-- bathroom steam
-- silhouettes
-- characters partially outside the frame
-- door frames
-- embarrassed or blushing reactions
-- implied intimacy
-- affectionate kissing
-- cuddling
-- playful staring
-- mutual teasing
+Light misunderstanding stories contain harmless tension that resolves quickly.
 
-Not allowed:
+Typical situations:
 
-- visible nudity
-- visible intimate body parts
-- explicit sexual acts
-- explicit sexual dialogue
-- coercion
-- non-consensual behavior
-- serious voyeurism
-- threatening behavior
-- fetish-focused content
-- characters that appear underage
+- Luma dreams that Moki cheated and wakes up angry
+- Moki does not understand what he supposedly did
+- an innocent message is misunderstood
+- harmless jealousy
+- a forgotten small promise
+- a hidden surprise
+- a misunderstood phone notification
+- a suspicious package
+- an unexplained smile
+- food-related accusations
+- a mistaken assumption
+- a misunderstood compliment
+- an accidental silent treatment
 
-Both characters must always be clearly represented as adults.
+Every misunderstanding must have:
 
-## 8. Light Conflict and Misunderstanding
+- a harmless cause
+- a simple explanation
+- a quick resolution
+- an affectionate ending
 
-Conflict should remain harmless and emotionally safe.
+Confirmed cheating is not allowed.
 
-Examples:
+## 11. Story Structures
 
-- she dreams that he cheated and wakes up angry
-- one partner misinterprets a message
-- one partner becomes jealous of an innocent situation
-- one partner forgets a small date or promise
-- one partner eats the other's food
-- one partner misunderstands a surprise
-- one partner believes the other is hiding something
-- one partner is annoyed by something that happened in a dream
+### Sweet Everyday Structure
 
-Conflict must never involve:
+1. relatable_setup
+2. small_reaction
+3. affectionate_interaction
+4. sweet_payoff
 
-- confirmed cheating
-- abuse
-- cruelty
-- manipulation
-- threats
-- abandonment
-- revenge
-- humiliation
+### Cheeky Romantic Structure
 
-## 9. Story Structures
+1. cheeky_setup
+2. caught_or_teased
+3. playful_response
+4. romantic_payoff
 
-### Structure A – Sweet Everyday Moment
+### Light Misunderstanding Structure
 
-1. Relatable everyday situation
-2. Small reaction or surprise
-3. Affectionate interaction
-4. Cute ending
+1. unusual_hook
+2. confusion
+3. innocent_explanation
+4. reconciliation
 
-### Structure B – Cheeky Couple Moment
+### Three-Scene Structure
 
-1. Flirtatious or suggestive situation
-2. One partner gets caught or teased
-3. Playful reaction
-4. Kiss, cuddle, laughter, or cheeky payoff
+1. setup
+2. reaction_or_reveal
+3. affectionate_payoff
 
-### Structure C – Light Misunderstanding
+### Five-Scene Structure
 
-1. Unusual situation or accusation
-2. Confusion or mild tension
-3. Innocent explanation
-4. Reassurance and affection
+1. hook
+2. setup
+3. escalation_or_teasing
+4. reveal
+5. affectionate_payoff
 
-## 10. Hook Rules
+Complex storytelling is not required in phase 1.
+
+## 12. Hook Rules
 
 Every first scene must create immediate interest.
 
-A hook does not need to be conflict-based.
+A hook does not need to contain conflict.
 
 Allowed hook types:
 
-- relatable couple situation
-- cheeky statement
-- surprising question
-- playful accusation
-- embarrassing moment
-- visual misunderstanding
-- sweet surprise
-- suggestive but harmless situation
+- relatable_statement
+- cheeky_question
+- visual_surprise
+- playful_accusation
+- embarrassing_moment
+- sweet_surprise
+- harmless_misunderstanding
+- flirtatious_observation
+- unexpected_reaction
+- familiar_couple_problem
 
 Example hooks:
 
@@ -205,10 +317,42 @@ Example hooks:
 - "Were you watching me change?"
 - "Why is my side of the bed gone?"
 - "Are you helping or just looking?"
+- "Why are you smiling at your phone?"
+- "You stole my blanket again."
 
-## 11. Ending Rules
+## 13. Dialogue Rules
 
-Every story must end in an emotionally positive state.
+Dialogue must:
+
+- be written in English
+- use simple international English
+- sound natural for an established couple
+- remain short and mobile-readable
+- communicate one clear emotional idea
+- avoid long explanations
+- avoid cruel insults
+- avoid explicit sexual wording
+- avoid complex jokes that require cultural context
+
+Preferred dialogue limits:
+
+- normally one speech bubble per scene
+- maximum two speech bubbles per scene
+- preferably 3 to 12 words per bubble
+- preferably one short sentence per bubble
+
+Dialogue readability has priority over visual movement.
+
+## 14. Ending Rules
+
+Every story must end positively.
+
+Required final emotional states:
+
+- affectionate
+- playful
+- safe
+- connected
 
 Allowed endings:
 
@@ -219,127 +363,326 @@ Allowed endings:
 - playful comeback
 - cheeky reply
 - affectionate smile
-- apology
+- apology and hug
 - romantic reveal
-- one partner lovingly giving in
-- physical closeness
+- loving surrender
+- mutual blushing
 - emotional reassurance
-
-The final emotional state must always be:
-
-- affectionate
-- playful
-- safe
-- connected
-
-## 12. Visual Style
-
-- original stylized 3D editorial comic
-- cute viral couple-animal aesthetic
-- fully original characters
-- not photorealistic
-- soft rounded shapes
-- expressive faces
-- readable poses
-- clean compositions
-- clear speech-bubble space
-- warm emotional visual language
-- consistent character proportions
-- consistent colors and outfits
-
-The design must not reproduce or closely copy existing branded characters.
-
-## 13. Initial Locations
-
-Version 1 locations:
-
-- bedroom
-- living room
-- kitchen
-- car
-- bathroom
-
-## 14. Movement Philosophy
-
-Scenes remain predominantly static.
-
-Allowed movement:
-
-- slow zoom
-- slow pan
-- minor camera movement
-- subtle background motion
-- blinking
-- small head movement
-- ear movement
-- small reaction movement
-- light car movement
-- moving background outside the car
-- bathroom steam
-- short kiss movement
-- short hug movement
-- slight blanket movement
-- subtle body lean
-- simple shake reaction
-
-Not planned for phase 1:
-
-- complex walking animations
-- complex full-body animation
-- detailed lip synchronization
-- running
-- complex physical interaction
-- multi-character choreography
-- cinematic camera movement
-- difficult scene transitions
-
-## 15. Character Outfit System
-
-Each character has a fixed outfit set.
-
-Allowed outfit categories:
-
-- standard outfit
-- sleepwear
-- bathroom towel
-
-Each outfit category must remain visually consistent across all assets.
-
-## 16. Music
-
-- one commercially licensed background loop
-- optional licensed sound effects later
-- no dependency on TikTok or Instagram music libraries
-- music must not overpower dialogue
-
-## 17. Publishing Targets
-
-- TikTok
-- Instagram Reels
-- YouTube Shorts
-
-## 18. General Content Boundaries
+- falling asleep together
+- one partner lovingly giving in
 
 Not allowed:
 
-- minors
+- breakup
+- abandonment
+- unresolved conflict
+- humiliation
+- emotional punishment
+- dark ending
+- revenge with harm
+- confirmed cheating
+
+## 15. Visual Style
+
+The visual direction is:
+
+- original stylized 3D editorial comic
+- non-photorealistic
+- cute and expressive
+- soft and rounded
+- emotionally readable
+- suitable for reusable scene assets
+- optimized for speech bubbles
+- consistent across all videos
+
+Visual requirements:
+
+- large expressive eyes
+- clear facial emotions
+- readable body poses
+- consistent proportions
+- consistent fur colors
+- consistent outfit colors
+- clean compositions
+- sufficient negative space for dialogue
+- warm emotional visual language
+
+The project must not copy or closely reproduce existing branded character designs.
+
+General inspiration from cute couple-animal content is allowed, but Moki and Luma must remain original.
+
+## 16. Outfit System
+
+### Moki
+
+Standard outfit:
+
+- blue hoodie
+- neutral trousers
+- technical outfit ID: blue_hoodie_neutral_trousers
+
+Sleepwear:
+
+- dark blue pajama shirt
+- technical outfit ID: dark_blue_pajama_shirt
+
+Bathroom outfit:
+
+- blue waist towel
+- technical outfit ID: blue_waist_towel
+
+### Luma
+
+Standard outfit:
+
+- pink hoodie
+- neutral trousers
+- technical outfit ID: pink_hoodie_neutral_trousers
+
+Sleepwear:
+
+- soft pink pajama shirt
+- technical outfit ID: soft_pink_pajama_shirt
+
+Bathroom outfit:
+
+- pink or cream chest towel
+- technical outfit ID: pink_or_cream_chest_towel
+
+Outfits must remain visually consistent within their categories.
+
+No additional outfit categories are allowed in phase 1 without a documented project decision.
+
+## 17. Phase 1 Locations
+
+Allowed locations:
+
+### Bedroom
+
+Technical ID:
+
+bedroom
+
+Typical use:
+
+- sleeping
+- cuddling
+- blanket situations
+- flirting before bed
+- light misunderstandings
+- kisses
+- emotional reassurance
+
+### Living Room
+
+Technical ID:
+
+living_room
+
+Typical use:
+
+- sofa cuddling
+- choosing what to watch
+- asking for attention
+- stealing food
+- relaxing together
+- shared laughter
+
+### Kitchen
+
+Technical ID:
+
+kitchen
+
+Typical use:
+
+- cooking
+- food stealing
+- bringing drinks
+- distracting the partner
+- playful domestic moments
+
+### Car
+
+Technical ID:
+
+car
+
+Typical use:
+
+- choosing music
+- playful conversations
+- harmless disagreements
+- affectionate reactions
+- shared travel moments
+
+### Bathroom
+
+Technical ID:
+
+bathroom
+
+Typical use:
+
+- towel delivery
+- bathroom steam
+- playful staring
+- cheeky dialogue
+- implied changing
+- non-explicit shower-related situations
+
+New locations require a documented decision and corresponding asset expansion.
+
+## 18. Motion Philosophy
+
+Phase 1 videos are based primarily on reusable static image assets.
+
+Movement is used only to add visual life.
+
+Default movement types:
+
+- static
+- slow zoom
+- slow pan
+- short reaction shake
+- simple fade
+- simple crossfade
+
+Optional prepared environmental movement:
+
+- bathroom steam
+- kitchen steam
+- moving car background
+- subtle car bounce
+- screen glow
+- small blanket overlay
+
+Optional character movement may use prepared frame sequences:
+
+- short kiss sequence
+- short hug sequence
+- surprised reaction sequence
+- embarrassed reaction sequence
+- playful lean sequence
+- blanket pull sequence
+
+The renderer must never be expected to invent missing character movement.
+
+If a prepared movement does not exist, the system must use:
+
+1. static
+2. slow_zoom_in
+3. slow_zoom_out
+
+## 19. Forbidden Phase 1 Motion
+
+Phase 1 does not use:
+
+- character rigging
+- skeletal animation
+- walking cycles
+- running
+- dancing
+- detailed lip synchronization
+- complex body movement
+- detailed paw animation
+- cinematic tracking shots
+- rotating cameras
+- complex clothing simulation
+- complex fur simulation
+- detailed shower animation
+- detailed undressing animation
+- multi-character choreography
+
+## 20. Intimacy Boundaries
+
+Allowed:
+
+- kissing
+- hugging
+- cuddling
+- blushing
+- playful staring
+- affectionate physical closeness
+- towels
+- pajamas
+- blankets
+- bathroom steam
+- implied changing behind a door or frame
+- suggestive but non-explicit dialogue
+- mutual teasing
+- standing close together
+- bringing a towel
+- lying together under a blanket
+
+Not allowed:
+
+- visible nudity
+- visible intimate body details
+- explicit sexual acts
+- explicit sexual dialogue
+- coercion
+- non-consensual behavior
+- serious voyeurism
+- fear-based intimacy
+- threatening behavior
+- characters that appear underage
+
+## 21. General Content Boundaries
+
+The system must not generate:
+
 - real persons
+- minors
+- underage-looking characters
 - violence
 - abuse
 - stalking
+- confirmed cheating
+- toxic relationship glorification
 - explicit sexual content
 - self-harm
 - hate content
 - medical claims
 - dangerous challenges
-- toxic relationship glorification
+- dark endings
+- unresolved conflict
 
-## 19. System Priorities
+## 22. Music
 
-Consistency > complexity
+Phase 1 uses:
 
-Automation > manual work
+- one commercially licensed background loop
+- no dependency on TikTok or Instagram music libraries
+- no unverified copyrighted audio
+- no music that interferes with dialogue readability
 
-Scalability > one perfect video
+Optional licensed sound effects may be added later.
 
-Relatability > complicated storytelling
+## 23. Publishing Targets
+
+Phase 1 publishing targets:
+
+- TikTok
+- Instagram Reels
+- YouTube Shorts
+
+Automatic public publishing remains disabled during development.
+
+Test publications must initially be:
+
+- private
+- unlisted
+- or manually reviewed before public release
+
+## 24. System Priorities
+
+The binding priority order is:
+
+1. consistency over complexity
+2. automation over manual work
+3. scalability over one perfect video
+4. relatability over complicated storytelling
+5. readability over motion
+6. reliability over additional features
+7. validation before scaling
