@@ -1,7 +1,8 @@
 # Character Brief
 
 Status: configured
-Version: 2.1
+Version: 2.2
+Style ID: bright_plain_comic_v1
 
 ## 1. Couple Identity
 
@@ -69,7 +70,7 @@ Both characters must always be clearly represented as adults.
 - Eye design: large and expressive
 - Default clothing: pink hoodie
 - Sleepwear: soft pink pajama shirt
-- Bathroom outfit: pink or cream chest towel
+- Bathroom outfit: soft pink chest towel
 - Personality: expressive, playful, loving, slightly dramatic and emotionally direct
 - Relationship behavior: frequently initiates teasing, affection or playful conflict
 - Flirting style: direct, cheeky, confident and affectionate
@@ -157,7 +158,8 @@ Moki:
 
 Luma:
 
-- pink or cream chest towel
+- soft pink chest towel
+- technical outfit ID: soft_pink_chest_towel
 - complete non-explicit coverage
 
 ## 7. Visual Consistency Rules
@@ -169,13 +171,19 @@ Across all Moki and Luma assets:
 - body proportions remain identical
 - facial structure remains identical
 - clothing colors remain identical within each outfit category
-- the stylized 3D design remains identical
+- the bright plain digital-comic style remains identical
+- all assets use the style ID bright_plain_comic_v1
 - lighting remains compatible across scenes
 - Moki must remain slightly broader than Luma
 - Luma must remain slightly smaller than Moki
 - no photorealism
 - no human characters in version 1
 - neither character may appear underage
+- clean readable outlines remain consistent
+- vivid fur and clothing colors remain stable
+- soft cel shading remains consistent
+- character images remain non-photorealistic
+- production images contain no generated text or speech bubbles
 
 ## 8. Intimacy Rules
 
