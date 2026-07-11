@@ -1,22 +1,22 @@
 # Decision Log – Moki & Luma
 
 Status: configured
-Version: 2.2
-Last structural update: WP02
+Version: 2.3
+Last structural update: WP03
 
 ## Purpose
 
-This document records the binding decisions for phase 1 of the Moki & Luma relationship-motion-comic project.
+This document records the binding project decisions for phase 1 of the Moki & Luma relationship-motion-comic system.
 
-All future prompts, database structures, assets, templates, and workflows must remain consistent with these decisions.
+All prompts, database structures, assets, templates, and workflows must remain consistent with these decisions.
 
-A decision may only be changed through a documented new decision entry.
+Material changes require a new documented decision entry.
 
 ---
 
 ## Decision 001 – Project Strategy
 
-The project will begin with a cheap and fully functional phase 1.
+The project begins with a cheap and fully functional phase 1.
 
 Phase 1 priorities:
 
@@ -27,7 +27,7 @@ Phase 1 priorities:
 5. validation of the content format
 6. later scalability
 
-Advanced functionality will only be introduced after the phase 1 format has been validated.
+Advanced functionality is introduced only after phase 1 has been validated.
 
 ---
 
@@ -37,15 +37,13 @@ The working channel and couple name is:
 
 Moki & Luma
 
-The name is used internally throughout the project.
-
 Before public launch, the following must be checked:
 
 - social-media handle availability
 - trademark conflicts
 - similar existing character brands
 - domain availability
-- risk of confusion with existing couple-character formats
+- risk of confusion with existing formats
 
 Until this review is complete, Moki & Luma is treated as a working brand name.
 
@@ -63,15 +61,10 @@ Luma:
 - display name: Luma
 - internal ID: cat_luma_01
 
-The previous generic IDs must not be used:
+Deprecated IDs:
 
 - cat_male_01
 - cat_female_01
-
-All future technical structures must use:
-
-- cat_moki_01
-- cat_luma_01
 
 ---
 
@@ -96,16 +89,16 @@ Neither character may appear underage.
 
 Moki:
 
-- warm orange or caramel fur
+- vivid warm amber-orange fur
 - slightly broader body proportions
-- large expressive eyes
+- large amber-brown eyes
 - caring and playfully confused personality
 
 Luma:
 
-- soft cream or ivory fur
+- warm soft ivory fur
 - slightly smaller body proportions
-- large expressive eyes
+- large soft-green eyes
 - expressive, cheeky, and slightly dramatic personality
 
 Character design must remain consistent across all assets.
@@ -114,21 +107,19 @@ Character design must remain consistent across all assets.
 
 ## Decision 006 – Outfit System
 
-Moki has three phase 1 outfit categories:
+Moki phase 1 outfits:
 
-- standard: blue hoodie and neutral trousers
-- sleepwear: dark blue pajama shirt
-- bathroom: blue waist towel
+- standard: blue_hoodie_neutral_trousers
+- sleepwear: dark_blue_pajama_shirt
+- bathroom: blue_waist_towel
 
-Luma has three phase 1 outfit categories:
+Luma phase 1 outfits:
 
-- standard: pink hoodie and neutral trousers
-- sleepwear: soft pink pajama shirt
-- bathroom: pink or cream chest towel
+- standard: pink_hoodie_neutral_trousers
+- sleepwear: soft_pink_pajama_shirt
+- bathroom: soft_pink_chest_towel
 
-Each outfit category must remain visually consistent.
-
-Outfit changes outside these defined categories are not allowed in phase 1.
+Additional outfit categories are not allowed in phase 1 without a new decision.
 
 ---
 
@@ -144,7 +135,7 @@ Dialogue must use:
 - minimal regional slang
 - no unnecessarily complex vocabulary
 
-Captions and hashtags will also be produced in English.
+Captions and hashtags are also produced in English.
 
 ---
 
@@ -157,7 +148,7 @@ The primary audience is:
 - age 18 to 34
 - viewers interested in relationship humor
 - viewers who recognize familiar couple situations
-- viewers likely to share relatable relationship content
+- viewers likely to share relatable content
 
 The desired audience reaction is:
 
@@ -167,7 +158,7 @@ The desired audience reaction is:
 
 ## Decision 009 – Publishing Platforms
 
-Phase 1 publishing targets are:
+Phase 1 publishing targets:
 
 - TikTok
 - Instagram Reels
@@ -179,7 +170,7 @@ Development videos must initially be:
 
 - private
 - unlisted
-- or manually reviewed before publication
+- or manually reviewed
 
 ---
 
@@ -195,24 +186,27 @@ The phase 1 stack is:
 - publishing gateway: Zernio
 - documentation and version control: GitHub
 
-Flowise and Langflow are not part of phase 1.
+Not included in phase 1:
 
-A custom FFmpeg or Remotion renderer is not part of phase 1.
+- Flowise
+- Langflow
+- custom FFmpeg renderer
+- custom Remotion renderer
 
 ---
 
 ## Decision 011 – Video Format
 
-Each video must use:
+Each video uses:
 
 - vertical 9:16 format
 - 1080 × 1920 resolution
-- 22 to 32 seconds total duration
+- 22 to 32 seconds
 - 3 to 5 scenes
-- 4 scenes as the default
+- 4 scenes by default
 - speech bubbles
 - no voice-over in phase 1
-- one licensed background-music loop
+- one commercially licensed background loop
 
 Target scene-count distribution:
 
@@ -232,15 +226,7 @@ Target mix:
 - 3 cheeky romantic stories
 - 3 light misunderstanding stories
 
-Equivalent percentage target:
-
-- sweet_everyday: 40%
-- cheeky_romantic: 30%
-- light_misunderstanding: 30%
-
-The distribution is a target across multiple videos.
-
-It does not need to be exact on every individual day.
+Conflict is not required in every story.
 
 ---
 
@@ -248,7 +234,7 @@ It does not need to be exact on every individual day.
 
 Sweet everyday stories focus on recognizable relationship behavior.
 
-Examples include:
+Examples:
 
 - stealing food
 - stealing the blanket
@@ -256,7 +242,7 @@ Examples include:
 - cuddling
 - falling asleep quickly
 - choosing music in the car
-- fighting over room temperature
+- disagreeing about room temperature
 - distracting each other while cooking
 - taking bad photos
 - asking for attention
@@ -272,7 +258,7 @@ These stories do not require conflict.
 
 Cheeky romantic stories may contain playful adult attraction.
 
-Allowed examples include:
+Allowed examples:
 
 - being caught staring
 - bringing a towel
@@ -285,7 +271,7 @@ Allowed examples include:
 - affectionate distraction
 - suggestive but non-explicit dialogue
 
-Cheeky content must always remain:
+Cheeky content must remain:
 
 - clearly adult
 - consensual
@@ -301,7 +287,7 @@ Cheeky content must always remain:
 
 Light misunderstandings may be used in approximately three out of ten videos.
 
-Allowed examples include:
+Allowed examples:
 
 - Luma being angry because of a dream
 - an innocent message being misunderstood
@@ -320,7 +306,7 @@ Confirmed cheating is not allowed.
 
 ## Decision 016 – Ending Rule
 
-Every story must end in an emotionally positive state.
+Every story ends in an emotionally positive state.
 
 Required final emotional states:
 
@@ -329,7 +315,7 @@ Required final emotional states:
 - safe
 - connected
 
-Allowed endings include:
+Allowed endings:
 
 - kiss
 - hug
@@ -344,7 +330,15 @@ Allowed endings include:
 - emotional reassurance
 - falling asleep together
 
-Breakups and unresolved conflicts are not allowed.
+Not allowed:
+
+- breakup
+- abandonment
+- unresolved conflict
+- humiliation
+- emotional punishment
+- dark ending
+- confirmed cheating
 
 ---
 
@@ -366,29 +360,27 @@ Dialogue readability has priority over animation.
 
 ---
 
-## Decision 018 – Visual Style
+## Decision 018 – Historical Visual Direction
 
-The visual style is:
+The project originally evaluated a stylized 3D editorial-comic direction.
 
-- original stylized 3D editorial comic
-- cute
-- soft and rounded
-- expressive
-- non-photorealistic
-- suitable for repeatable short-form content
-- designed with clear speech-bubble space
+Historical style identifiers included:
 
-The characters and scenes must remain original.
+- original_stylized_3d_editorial_comic
+- soft_editorial_3d
+- clean_graphic_3d
+- warm_cinematic_3d
+- soft_storybook_3d
 
-Existing branded couple characters must not be copied or closely reproduced.
+This direction was superseded by Decision 029.
 
-The project may use the general category of cute couple-animal content as inspiration, but not the protected design identity of an existing character pair.
+These identifiers must not be used for new production assets.
 
 ---
 
 ## Decision 019 – Phase 1 Locations
 
-The allowed phase 1 locations are:
+Allowed phase 1 locations:
 
 - bedroom
 - living_room
@@ -413,7 +405,7 @@ Standard movement may include:
 - simple fade
 - simple crossfade
 
-Optional prepared environmental movement may include:
+Optional environmental movement may include:
 
 - bathroom steam
 - kitchen steam
@@ -447,26 +439,26 @@ Phase 1 excludes:
 - full lip synchronization
 - complex body movement
 - cinematic camera movement
-- complex hand or paw movement
+- complex paw movement
 - detailed undressing animation
 - detailed shower animation
 - complex clothing simulation
 - complex fur simulation
 - multi-character choreography
 
-The renderer must not be expected to invent missing character motion.
+The renderer must not invent missing character movement.
 
 ---
 
 ## Decision 022 – Motion Fallback
 
-If a prepared motion asset does not exist, the system must use one of these fallbacks:
+If a prepared motion asset does not exist, the system uses:
 
 1. static
 2. slow_zoom_in
 3. slow_zoom_out
 
-A missing animation must never stop the entire production pipeline if a static asset is available.
+Missing animation must not stop production when a suitable static asset exists.
 
 ---
 
@@ -507,6 +499,7 @@ The system must not generate:
 
 - real persons
 - minors
+- underage-looking characters
 - violence
 - abuse
 - stalking
@@ -529,7 +522,7 @@ Phase 1 uses:
 - one commercially licensed background loop
 - no dependency on TikTok or Instagram music libraries
 - no unverified copyrighted audio
-- no music louder than the dialogue-reading experience allows
+- no music that interferes with dialogue readability
 
 Optional sound effects may be introduced later.
 
@@ -541,11 +534,11 @@ Automatic public publishing is disabled during development.
 
 The system must not publicly publish test videos until:
 
-- the story output has been validated
-- the asset selection has been validated
+- story output has been validated
+- asset selection has been validated
 - speech bubbles are readable
 - the video has been reviewed
-- the publishing integration has been tested privately or as unlisted
+- publishing has been tested privately or as unlisted
 - duplicate-post protection exists
 
 ---
@@ -566,12 +559,10 @@ The binding priority order is:
 
 ## Decision 028 – Change Management
 
-Future changes must not silently overwrite existing decisions.
-
-Every material change must include:
+Future material changes must include:
 
 - a new decision number
-- the date or implementation phase
+- the implementation phase
 - the previous state
 - the new state
 - the reason for the change
@@ -590,29 +581,21 @@ WP03
 
 Previous state:
 
-The project used the visual direction:
+The project used a stylized 3D editorial-comic direction.
 
-- original stylized 3D editorial comic
-- soft matte 3D rendering
-- simplified 3D materials
-- animated-film-inspired depth
-- moderate environmental detail
-
-New state:
-
-The selected and binding phase 1 visual direction is:
+New binding style ID:
 
 bright_plain_comic_v1
 
-The selected style uses:
+The selected visual direction uses:
 
 - bright plain digital comic illustration
 - polished cartoon rendering
-- clean and readable outlines
+- clean readable outlines
 - vivid saturated colors
 - soft cel shading
 - large expressive eyes
-- warm and simple backgrounds
+- warm simple backgrounds
 - strong mobile readability
 - clear emotional expressions
 - simple compositions with speech-bubble space
@@ -631,34 +614,7 @@ The plain comic direction provides a better phase 1 balance between:
 - low animation complexity
 - speech-bubble compatibility
 
-The previous 3D editorial direction created unnecessary visual complexity and was less aligned with the preferred channel identity.
-
-Affected files:
-
-- docs/visual-style-lock.md
-- docs/character-design-spec.md
-- docs/content-bible.md
-- docs/style-variant-brief.md
-- config/channel-config.json
-- future image-generation prompts
-- future Supabase asset metadata
-- future JSON2Video templates
-
-Affected tools and workflows:
-
-- image generation
-- OpenAI prompt generation
-- Supabase asset management
-- JSON2Video rendering
-- Make automation
-
-Migration rule:
-
-All new canonical character references and production assets must use:
-
-bright_plain_comic_v1
-
-The following previous visual-style identifiers are deprecated:
+Deprecated visual identifiers:
 
 - original_stylized_3d_editorial_comic
 - soft_editorial_3d
@@ -666,11 +622,9 @@ The following previous visual-style identifiers are deprecated:
 - warm_cinematic_3d
 - soft_storybook_3d
 
-Deprecated identifiers may remain in historical documentation for traceability, but they must not be used for new asset generation.
+Historical documentation may retain these identifiers only when clearly marked as deprecated.
 
-Production-image rule:
-
-Base scene images must contain:
+Production base images must contain:
 
 - no speech bubbles
 - no dialogue
@@ -678,20 +632,69 @@ Base scene images must contain:
 - no panel numbers
 - no logos
 - no watermarks
+- no generated text
 
-Speech bubbles and written dialogue will be added during video rendering.
+Speech bubbles and dialogue are added during video rendering.
 
-Reference status:
+---
 
-The approved comic examples define the intended visual direction.
+## Decision 030 – Final Style and Outfit Synchronization
 
-They are not yet frozen canonical character references.
+Implementation phase:
 
-The character design becomes frozen only after approval of:
+WP03
 
-- canonical Moki reference sheet
-- canonical Luma reference sheet
-- couple scale reference
-- outfit references
-- expression references
-- approved recurring couple poses
+Binding style ID:
+
+bright_plain_comic_v1
+
+The following active files must use this style ID:
+
+- docs/visual-style-lock.md
+- docs/character-design-spec.md
+- docs/character-brief.md
+- docs/content-bible.md
+- config/channel-config.json
+- future image-generation prompts
+- future Supabase asset records
+- future JSON2Video templates
+
+Luma's final phase 1 bathroom-outfit identifier is:
+
+soft_pink_chest_towel
+
+Deprecated identifier:
+
+pink_or_cream_chest_towel
+
+Reason:
+
+The earlier identifier allowed unnecessary variation between pink and cream towels.
+
+The final identifier establishes one consistent canonical design:
+
+- soft pink towel
+- secure chest-down coverage
+- non-explicit presentation
+- stable color and shape across all assets
+
+Affected active files:
+
+- docs/character-design-spec.md
+- docs/character-brief.md
+- docs/content-bible.md
+- config/channel-config.json
+- future character prompts
+- future asset metadata
+
+All production scene images must contain:
+
+- no speech bubbles
+- no dialogue
+- no captions
+- no panel numbers
+- no logos
+- no watermarks
+- no generated text
+
+Dialogue and speech bubbles are added later during video rendering.
