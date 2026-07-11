@@ -1,7 +1,7 @@
 # Decision Log – Moki & Luma
 
 Status: configured
-Version: 2.1
+Version: 2.2
 Last structural update: WP02
 
 ## Purpose
@@ -579,3 +579,119 @@ Every material change must include:
 - the affected tools or workflows
 
 This prevents configuration drift between documentation, Supabase, Make, OpenAI prompts, and JSON2Video templates.
+
+---
+
+## Decision 029 – Visual Style Change
+
+Implementation phase:
+
+WP03
+
+Previous state:
+
+The project used the visual direction:
+
+- original stylized 3D editorial comic
+- soft matte 3D rendering
+- simplified 3D materials
+- animated-film-inspired depth
+- moderate environmental detail
+
+New state:
+
+The selected and binding phase 1 visual direction is:
+
+bright_plain_comic_v1
+
+The selected style uses:
+
+- bright plain digital comic illustration
+- polished cartoon rendering
+- clean and readable outlines
+- vivid saturated colors
+- soft cel shading
+- large expressive eyes
+- warm and simple backgrounds
+- strong mobile readability
+- clear emotional expressions
+- simple compositions with speech-bubble space
+
+Reason for the change:
+
+The plain comic direction provides a better phase 1 balance between:
+
+- visual sweetness
+- color impact
+- mobile readability
+- emotional clarity
+- repeatable character generation
+- simple scene creation
+- reusable static assets
+- low animation complexity
+- speech-bubble compatibility
+
+The previous 3D editorial direction created unnecessary visual complexity and was less aligned with the preferred channel identity.
+
+Affected files:
+
+- docs/visual-style-lock.md
+- docs/character-design-spec.md
+- docs/content-bible.md
+- docs/style-variant-brief.md
+- config/channel-config.json
+- future image-generation prompts
+- future Supabase asset metadata
+- future JSON2Video templates
+
+Affected tools and workflows:
+
+- image generation
+- OpenAI prompt generation
+- Supabase asset management
+- JSON2Video rendering
+- Make automation
+
+Migration rule:
+
+All new canonical character references and production assets must use:
+
+bright_plain_comic_v1
+
+The following previous visual-style identifiers are deprecated:
+
+- original_stylized_3d_editorial_comic
+- soft_editorial_3d
+- clean_graphic_3d
+- warm_cinematic_3d
+- soft_storybook_3d
+
+Deprecated identifiers may remain in historical documentation for traceability, but they must not be used for new asset generation.
+
+Production-image rule:
+
+Base scene images must contain:
+
+- no speech bubbles
+- no dialogue
+- no captions
+- no panel numbers
+- no logos
+- no watermarks
+
+Speech bubbles and written dialogue will be added during video rendering.
+
+Reference status:
+
+The approved comic examples define the intended visual direction.
+
+They are not yet frozen canonical character references.
+
+The character design becomes frozen only after approval of:
+
+- canonical Moki reference sheet
+- canonical Luma reference sheet
+- couple scale reference
+- outfit references
+- expression references
+- approved recurring couple poses
