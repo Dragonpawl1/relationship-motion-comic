@@ -1,5 +1,5 @@
 {
-  "config_version": "2.1",
+  "config_version": "2.2",
   "project": {
     "project_name": "relationship-motion-comic",
     "channel_name": "Moki & Luma",
@@ -50,7 +50,7 @@
       "internal_id": "cat_moki_01",
       "adult": true,
       "character_type": "male_coded_anthropomorphic_cat",
-      "fur_color_id": "orange_caramel",
+      "fur_color_id": "vivid_warm_amber_orange",
       "body_profile": "soft_rounded_slightly_broader",
       "outfits": {
         "standard": "blue_hoodie_neutral_trousers",
@@ -71,12 +71,12 @@
       "internal_id": "cat_luma_01",
       "adult": true,
       "character_type": "female_coded_anthropomorphic_cat",
-      "fur_color_id": "cream_ivory",
+      "fur_color_id": "warm_soft_ivory",
       "body_profile": "soft_rounded_slightly_smaller",
       "outfits": {
         "standard": "pink_hoodie_neutral_trousers",
         "sleepwear": "soft_pink_pajama_shirt",
-        "bathroom": "pink_or_cream_chest_towel"
+        "bathroom": "soft_pink_chest_towel"
       },
       "personality_tags": [
         "expressive",
@@ -160,12 +160,21 @@
     "cruel_insults_allowed": false
   },
   "visual_style": {
-    "style_id": "original_stylized_3d_editorial_comic",
+    "style_id": "bright_plain_comic_v1",
+    "style_status": "approved_for_canonical_reference_generation",
+    "rendering_mode": "bright_plain_digital_comic",
     "photorealism": false,
+    "realistic_3d_rendering": false,
     "character_design": "cute_adult_anthropomorphic_cats",
     "shape_language": "soft_rounded",
+    "linework": "clean_readable_outlines",
+    "shading": "soft_cel_shading",
+    "color_direction": "vivid_saturated_warm",
     "facial_expression_priority": "high",
+    "mobile_readability_priority": "high",
     "speech_bubble_space_required": true,
+    "production_images_include_text": false,
+    "production_images_include_speech_bubbles": false,
     "original_character_design_required": true,
     "copy_existing_character_ip_allowed": false
   },
@@ -283,6 +292,8 @@
     "automation_over_manual_work",
     "scalability_over_single_perfect_video",
     "relatability_over_complicated_storytelling",
-    "readability_over_motion"
+    "readability_over_motion",
+    "reliability_over_additional_features",
+    "validation_before_scaling"
   ]
 }
