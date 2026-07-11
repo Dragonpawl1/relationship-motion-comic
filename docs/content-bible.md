@@ -1,8 +1,9 @@
 # Content Bible – Moki & Luma
 
 Status: configured
-Version: 2.1
+Version: 2.2
 Project phase: phase_1
+Style ID: bright_plain_comic_v1
 
 ## 1. Purpose
 
@@ -47,8 +48,9 @@ Moki & Luma remains a working brand name until handle availability, domain avail
 - Display name: Moki
 - Internal ID: cat_moki_01
 - Character type: adult male-coded anthropomorphic cat
-- Fur color: warm orange / caramel
+- Fur color: vivid warm amber-orange
 - Body profile: soft, rounded, slightly broader than Luma
+- Eye color: warm amber-brown
 - Personality: caring, patient, slightly clumsy, emotionally warm, playful, occasionally cheeky
 - Typical relationship role: confused but affectionate partner
 - Typical flirting style: subtle, amused, and playfully innocent
@@ -58,8 +60,9 @@ Moki & Luma remains a working brand name until handle availability, domain avail
 - Display name: Luma
 - Internal ID: cat_luma_01
 - Character type: adult female-coded anthropomorphic cat
-- Fur color: soft cream / ivory
+- Fur color: warm soft ivory
 - Body profile: soft, rounded, slightly smaller than Moki
+- Eye color: vivid soft green
 - Personality: expressive, playful, loving, slightly dramatic, emotionally direct, confidently cheeky
 - Typical relationship role: expressive initiator of affection, teasing, or harmless conflict
 - Typical flirting style: direct, playful, confident, and affectionate
@@ -384,32 +387,68 @@ Not allowed:
 
 ## 15. Visual Style
 
+The binding phase 1 visual style is:
+
+bright_plain_comic_v1
+
 The visual direction is:
 
-- original stylized 3D editorial comic
-- non-photorealistic
-- cute and expressive
-- soft and rounded
-- emotionally readable
-- suitable for reusable scene assets
-- optimized for speech bubbles
-- consistent across all videos
-
-Visual requirements:
-
+- bright plain digital comic
+- polished cartoon illustration
+- clean readable outlines
+- vivid saturated colors
+- soft cel shading
+- warm and friendly lighting
 - large expressive eyes
-- clear facial emotions
-- readable body poses
-- consistent proportions
-- consistent fur colors
-- consistent outfit colors
-- clean compositions
-- sufficient negative space for dialogue
-- warm emotional visual language
+- simple uncluttered backgrounds
+- clear emotional expressions
+- cute but clearly adult proportions
+- strong mobile readability
+- sufficient negative space for speech bubbles
 
-The project must not copy or closely reproduce existing branded character designs.
+The visual result should feel:
 
-General inspiration from cute couple-animal content is allowed, but Moki and Luma must remain original.
+- sweet
+- modern
+- colorful
+- warm
+- recognizable
+- emotionally clear
+- suitable for relationship comedy
+
+Production images must remain:
+
+- non-photorealistic
+- visually consistent
+- easy to reuse
+- suitable for static scenes
+- suitable for light camera movement
+- free from generated dialogue and speech bubbles
+
+Production scene images must contain:
+
+- no speech bubbles
+- no dialogue
+- no captions
+- no panel numbers
+- no logos
+- no watermarks
+- no generated text
+
+Speech bubbles and dialogue are added later during video rendering.
+
+Do not use:
+
+- realistic 3D rendering
+- photorealistic fur
+- plastic-toy rendering
+- cinematic 3D materials
+- painterly textures
+- muted color palettes
+- heavily detailed backgrounds
+- copied character designs
+
+The project must not copy or closely reproduce existing branded characters.
 
 ## 16. Outfit System
 
@@ -446,8 +485,8 @@ Sleepwear:
 
 Bathroom outfit:
 
-- pink or cream chest towel
-- technical outfit ID: pink_or_cream_chest_towel
+- soft pink chest towel
+- technical outfit ID: soft_pink_chest_towel
 
 Outfits must remain visually consistent within their categories.
 
