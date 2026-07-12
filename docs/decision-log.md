@@ -1,8 +1,8 @@
 # Decision Log – Moki & Luma
 
 Status: configured
-Version: 2.3
-Last structural update: WP03
+Version: 2.4
+Last structural update: WP04
 
 ## Purpose
 
@@ -696,5 +696,166 @@ All production scene images must contain:
 - no logos
 - no watermarks
 - no generated text
+
+---
+
+## Decision 031 – Plain Chubby Character Reboot
+
+Implementation phase:
+
+WP05
+
+Previous active style ID:
+
+bright_plain_comic_v1
+
+Previous active character concept:
+
+- Moki as an orange cat
+- Luma as an ivory cat
+- more detailed polished comic rendering
+- larger expressive eyes
+- more developed shading
+- more developed backgrounds
+- more mature-looking character presentation
+
+New binding style ID:
+
+plain_chubby_comic_v2
+
+New active character concept:
+
+- Moki is a chubby orange cat
+- Luma is a chubby snow-white fox
+- both characters use very plain and minimal visual construction
+- both characters use rounder and chubbier body shapes
+- both characters use small black eyes
+- both characters use simplified facial features
+- both characters use thick clean outlines
+- both characters use minimal shading
+- both characters use very simple background treatment
+- both characters must remain cute, iconic, and easy to reproduce
+
+New active visual direction:
+
+- ultra plain cute comic style
+- minimal character detail
+- highly simplified anatomy
+- chubby body proportions
+- thick readable outlines
+- flat or near-flat color treatment
+- only very light shading where necessary
+- simple and highly repeatable shapes
+- very simple scene construction
+- strong recognizability
+- strong suitability for scalable asset generation
+
+Reason for the change:
+
+The previous visual direction was still too detailed for the intended content system.
+
+The new direction is preferred because it provides:
+
+- lower generation complexity
+- higher visual consistency
+- easier reproducibility
+- simpler prompt control
+- better suitability for scalable asset libraries
+- stronger icon-like recognition
+- more platform-friendly cuteness
+- a style closer to the desired plain relationship-comic direction
+
+Species change:
+
+Luma is no longer an anthropomorphic cat.
+
+Luma is now defined as:
+
+- a chubby snow-white anthropomorphic fox
+
+This species change is binding for all future documents, prompts, reference sheets, assets, and videos.
+
+Character-role summary after reboot:
+
+Moki:
+
+- orange cat
+- blue hoodie
+- dark trousers
+- chubby proportions
+- simple face
+- small black eyes
+
+Luma:
+
+- snow-white fox
+- pink hoodie
+- dark trousers
+- chubby proportions
+- simple face
+- small black eyes
+
+Deprecated active references:
+
+The following previously approved references are no longer active canonical references:
+
+- ref_moki_standard_v1
+- ref_luma_standard_v1
+
+Their designs are superseded and must not be used as active visual anchors for future generation.
+
+Their historical records may remain in the repository for traceability, but their canonical status must be changed in the reference register.
+
+Affected active files:
+
+- docs/visual-style-lock.md
+- docs/character-design-spec.md
+- docs/character-brief.md
+- docs/content-bible.md
+- docs/decision-log.md
+- docs/canonical-reference-register.md
+- config/channel-config.json
+- prompts/moki-canonical-reference.md
+- prompts/luma-canonical-reference.md
+- prompts/couple-scale-reference.md
+
+Affected future outputs:
+
+- all new reference sheets
+- all future story scenes
+- all future production assets
+- all future video templates
+- all future asset metadata
+- all future automation prompts
+
+Production-image rule remains active:
+
+All production scene images must contain:
+
+- no speech bubbles
+- no dialogue
+- no captions
+- no panel numbers
+- no logos
+- no watermarks
+- no generated text
+
+Speech bubbles and dialogue are still added later during video rendering.
+
+Migration rule:
+
+Before any new canonical reference is generated, all active documentation and prompt files must be synchronized to:
+
+- Style ID: plain_chubby_comic_v2
+- Moki as orange cat
+- Luma as snow-white fox
+- plain chubby comic design system
+
+The next active canonical references must be created as:
+
+- moki_standard_reference_v2
+- luma_standard_reference_v2
+
+The couple-scale reference must only be generated after both new individual reference sheets are approved.
 
 Dialogue and speech bubbles are added later during video rendering.
