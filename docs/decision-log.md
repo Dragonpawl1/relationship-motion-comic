@@ -1,7 +1,7 @@
 # Decision Log – Moki & Luma
 
 Status: configured
-Version: 2.4
+Version: 2.5
 Last structural update: WP04
 
 ## Purpose
@@ -859,3 +859,134 @@ The next active canonical references must be created as:
 The couple-scale reference must only be generated after both new individual reference sheets are approved.
 
 Dialogue and speech bubbles are added later during video rendering.
+
+---
+
+## Decision 032 – Full-Body Canonical Turnaround Layout
+
+Implementation phase:
+
+WP05
+
+Decision status:
+
+approved
+
+Previous individual reference-sheet layout:
+
+1. front portrait
+2. three-quarter portrait
+3. side profile
+4. full-body front view
+
+New binding individual reference-sheet layout:
+
+1. full-body front view
+2. full-body three-quarter view
+3. full-body side view
+4. full-body back view
+
+Reason for the change:
+
+The user-approved Moki and Luma v2 designs use a consistent four-view full-body turnaround system.
+
+This layout is preferred because it provides better control over:
+
+- complete body proportions
+- leg continuity
+- arm continuity
+- clothing continuity
+- tail placement
+- side-view silhouette
+- back-view silhouette
+- species distinction
+- future scene consistency
+- prevention of missing limbs or incomplete bodies
+
+Binding layout rule:
+
+Every individual canonical character reference sheet must contain exactly four complete full-body views:
+
+- front
+- three-quarter
+- side
+- back
+
+Every view must show the complete character from the top of the ears to the bottom of both feet.
+
+Required anatomy visibility:
+
+- complete head
+- complete torso
+- both arms
+- both legs
+- both feet
+- exactly one tail
+- complete standard outfit
+
+The character must not be cropped at:
+
+- the waist
+- the knees
+- the ankles
+- the feet
+- the ears
+- the tail
+
+No bust or portrait-only views are required for the primary v2 canonical turnaround.
+
+Separate portrait or expression sheets may be created later as optional references.
+
+Binding visual order:
+
+- front view in the upper-left position
+- three-quarter view in the upper-right position
+- side view in the lower-left position
+- back view in the lower-right position
+
+Binding content rule:
+
+The reference image must contain:
+
+- no character names
+- no view labels
+- no text
+- no arrows
+- no dimensions
+- no speech bubbles
+- no logos
+- no watermarks
+- no decorative environment
+
+Affected references:
+
+- ref_moki_standard_v2
+- ref_luma_standard_v2
+
+Affected files:
+
+- docs/character-design-spec.md
+- docs/canonical-reference-register.md
+- prompts/moki-canonical-reference.md
+- prompts/luma-canonical-reference.md
+- docs/wp05-consistency-audit.md
+
+Approved Moki v2 reference layout:
+
+- full-body front
+- full-body three-quarter
+- full-body side
+- full-body back
+
+Approved Luma v2 reference layout:
+
+- full-body front
+- full-body three-quarter
+- full-body side
+- full-body back
+
+The couple-scale reference remains unchanged and continues to use three visual groups:
+
+1. standing front scale comparison
+2. affectionate three-quarter couple two-shot
+3. seated side-by-side scale comparison
