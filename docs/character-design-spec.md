@@ -739,72 +739,297 @@ Do not darken Luma's fur merely to create contrast.
 
 ## 27. Canonical Reference Sheet Requirements
 
-Each individual canonical reference sheet must include exactly four views:
+Each individual canonical v2 reference sheet must contain exactly four complete full-body turnaround views:
 
-1. front portrait
-2. three-quarter portrait
-3. side profile
-4. full-body front view
+1. full-body front view
+2. full-body three-quarter view
+3. full-body side view
+4. full-body back view
 
-Reference-sheet background:
+Each view must show the complete character from the top of the ears to the bottom of both feet.
+
+Required visibility in every view:
+
+- complete head
+- complete ears
+- complete torso
+- both arms
+- both legs
+- both feet
+- exactly one tail
+- complete standard outfit
+
+No view may be cropped at:
+
+- the ears
+- the shoulders
+- the waist
+- the knees
+- the ankles
+- the feet
+- the tail
+
+The individual canonical turnaround does not use portrait-only or bust views.
+
+Separate portrait and expression references may be created later as optional assets.
+
+Required layout:
+
+- front view in the upper-left position
+- three-quarter view in the upper-right position
+- side view in the lower-left position
+- back view in the lower-right position
+
+Required reference-sheet background:
 
 - plain warm off-white
+- uniform or nearly uniform
 - no decorative environment
 - no furniture
 - no scenery
+- no developed room
 
 Reference sheets must contain:
 
 - no text
-- no names
-- no labels
+- no character names
+- no view labels
 - no arrows
 - no dimensions
+- no measurements
 - no speech bubbles
+- no dialogue
+- no captions
+- no panel numbers
 - no logos
 - no watermarks
+- no signatures
+
+All four views must depict the same character with consistent:
+
+- head shape
+- body width
+- body height
+- eye construction
+- ear construction
+- outfit construction
+- limb proportions
+- foot size
+- tail design
+- fur colors
+- outline thickness
+- shading level
 
 ## 28. Moki Canonical Reference Requirements
 
 Required output:
 
-- reference ID: ref_moki_standard_v2
-- filename: moki_standard_reference_v2.png
-- character ID: cat_moki_01
-- style ID: plain_chubby_comic_v2
-- outfit ID: blue_hoodie_dark_trousers_v2
+- reference ID: `ref_moki_standard_v2`
+- filename: `moki_standard_reference_v2.png`
+- character ID: `cat_moki_01`
+- style ID: `plain_chubby_comic_v2`
+- outfit ID: `blue_hoodie_dark_trousers_v2`
 
-The sheet must clearly show:
+The sheet must contain exactly:
 
-- orange cat identity
-- chubby proportions
+1. full-body front view
+2. full-body three-quarter view
+3. full-body side view
+4. full-body back view
+
+### Moki Front View
+
+Must show:
+
+- complete orange cat body
+- rounded triangular cat ears
 - small black eyes
+- cream muzzle
+- simple whiskers
+- simple forehead stripes
 - blue hoodie
 - dark trousers
-- orange cat tail
-- simple forehead markings
-- consistent face across all four views
+- both arms
+- both legs
+- both feet
+- one orange cat tail where visible
+
+### Moki Three-Quarter View
+
+Must show:
+
+- complete body
+- consistent chubby proportions
+- clearly cat-like face
+- correct ear construction
+- correct hoodie construction
+- both arms
+- both legs
+- both feet
+- one orange cat tail
+
+### Moki Side View
+
+Must show:
+
+- complete side silhouette
+- cat-like muzzle
+- one clearly visible cat ear
+- complete hoodie
+- complete trousers
+- complete arms and legs
+- both feet where anatomically visible
+- one medium-short orange cat tail
+
+The side view must not resemble a fox.
+
+### Moki Back View
+
+Must show:
+
+- complete back of the head
+- two cat ears
+- complete hoodie hood
+- complete torso
+- both arms
+- both legs
+- both feet
+- exactly one orange cat tail
+
+The back view must contain no facial features.
+
+Across all four views, Moki must remain:
+
+- clearly orange
+- visibly chubby
+- compact
+- consistent in height
+- consistent in body width
+- consistent in clothing
+- consistent in tail shape
+- consistent in forehead markings
+- consistent with `plain_chubby_comic_v2`
+
+Reject the reference if:
+
+- any body is cropped
+- any leg is missing
+- any arm is missing
+- any foot is missing
+- the tail is missing from every view
+- an extra tail appears
+- an extra limb appears
+- Moki appears thin
+- Moki resembles a bear, dog, or fox
+- clothing changes between views
+- text or labels appear
 
 ## 29. Luma Canonical Reference Requirements
 
 Required output:
 
-- reference ID: ref_luma_standard_v2
-- filename: luma_standard_reference_v2.png
-- character ID: fox_luma_01
-- style ID: plain_chubby_comic_v2
-- outfit ID: pink_hoodie_dark_trousers_v2
+- reference ID: `ref_luma_standard_v2`
+- filename: `luma_standard_reference_v2.png`
+- character ID: `fox_luma_01`
+- style ID: `plain_chubby_comic_v2`
+- outfit ID: `pink_hoodie_dark_trousers_v2`
 
-The sheet must clearly show:
+The sheet must contain exactly:
 
-- snow-white fox identity
+1. full-body front view
+2. full-body three-quarter view
+3. full-body side view
+4. full-body back view
+
+### Luma Front View
+
+Must show:
+
+- complete snow-white fox body
 - pointed fox ears
-- chubby proportions
 - small black eyes
+- pale-pink inner ears
+- pale-pink nose
+- pink cheek blush
 - pink hoodie
 - dark trousers
-- large snow-white fox tail
-- consistent face across all four views
+- both arms
+- both legs
+- both feet
+- one large snow-white fox tail where visible
+
+### Luma Three-Quarter View
+
+Must show:
+
+- complete body
+- consistent chubby proportions
+- clearly fox-like face
+- pointed fox ears
+- subtle fox muzzle taper
+- correct hoodie construction
+- both arms
+- both legs
+- both feet
+- one large snow-white fox tail
+
+### Luma Side View
+
+Must show:
+
+- complete side silhouette
+- pointed fox ear
+- subtle fox-like muzzle
+- complete hoodie
+- complete trousers
+- complete arms and legs
+- both feet where anatomically visible
+- one large fluffy snow-white fox tail
+
+The side view must not resemble a cat.
+
+### Luma Back View
+
+Must show:
+
+- complete back of the head
+- two pointed fox ears
+- complete hoodie hood
+- complete torso
+- both arms
+- both legs
+- both feet
+- exactly one large snow-white fox tail
+
+The back view must contain no facial features.
+
+Across all four views, Luma must remain:
+
+- clearly snow white
+- visibly chubby
+- compact
+- consistent in height
+- consistent in body width
+- consistent in clothing
+- consistent in ear shape
+- consistent in tail size and shape
+- consistent with `plain_chubby_comic_v2`
+
+Reject the reference if:
+
+- any body is cropped
+- any leg is missing
+- any arm is missing
+- any foot is missing
+- the tail is missing
+- an extra tail appears
+- multiple fox tails appear
+- an extra limb appears
+- Luma appears thin
+- Luma resembles a cat, dog, bear, or rabbit
+- Luma has orange, red, grey, or brown primary fur
+- clothing changes between views
+- text or labels appear
 
 ## 30. Couple Reference Requirements
 
