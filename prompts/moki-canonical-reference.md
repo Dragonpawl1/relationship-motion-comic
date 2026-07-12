@@ -1,418 +1,613 @@
-# Canonical Moki Reference Prompt
+# Canonical Reference Prompt – Moki v2
 
 Status: ready_for_generation
-Version: 1.0
+Version: 2.0
 Project phase: phase_1
-Style ID: bright_plain_comic_v1
+Style ID: plain_chubby_comic_v2
 Character ID: cat_moki_01
-Reference type: standard_outfit_reference_sheet
+Reference ID: ref_moki_standard_v2
+Reference type: individual canonical character sheet
+Approval status: pending_generation
 
 ## 1. Purpose
 
-Generate the first canonical visual reference sheet for Moki.
+This document defines the binding generation prompt for Moki's new canonical v2 reference sheet.
 
-The sheet must establish:
+The generated reference must establish:
 
-- facial structure
-- fur-color placement
-- eye design
-- eyebrow design
-- ear shape
-- tail shape
-- body proportions
-- standard outfit
-- illustration style
+- Moki's final face
+- Moki's final body proportions
+- Moki's cat species identity
+- Moki's orange fur system
+- Moki's standard clothing
+- Moki's tail design
+- Moki's plain visual construction
+- consistency across multiple viewing angles
 
-This reference will later be used to generate Moki consistently across multiple scenes and expressions.
+The generated image will replace the deprecated reference:
 
-## 2. Visual Reference
+`ref_moki_standard_v1`
 
-Use the approved Moki & Luma bright plain comic images from the project as the visual-style reference.
+## 2. Character Identity
 
-Preserve the established design direction:
+Character name:
 
-- vivid orange Moki
-- bright blue hoodie
-- large warm expressive eyes
-- thick expressive eyebrows
-- clean dark outlines
-- soft cel shading
-- vivid warm colors
-- cute but clearly adult proportions
-- polished digital-comic appearance
+Moki
 
-Do not revert to the previous 3D editorial style.
+Character ID:
 
-## 3. Character Identity
+`cat_moki_01`
 
-Character:
+Species:
 
-- display name: Moki
-- internal ID: cat_moki_01
-- adult male-coded anthropomorphic cat
-- established romantic partner of Luma
+adult male-coded anthropomorphic orange cat
 
-Moki should communicate:
+Narrative role:
 
-- warmth
-- friendliness
-- patience
-- gentle confidence
-- playful confusion
-- emotional safety
+warm, calm, affectionate, slightly absent-minded boyfriend character
 
-He must clearly appear adult.
+Standard outfit ID:
 
-## 4. Canonical Physical Design
+`blue_hoodie_dark_trousers_v2`
 
-### Fur
+## 3. Binding Style
 
-Primary fur:
+Active style ID:
 
-- vivid warm amber-orange
-- canonical color reference: #F49A19
+`plain_chubby_comic_v2`
 
-Secondary fur:
+The visual style must be:
 
-- muzzle
-- lower cheeks
-- chest
-- optional inner forearms
-- light warm cream
-- canonical color reference: #FFE0A3
+- extremely plain
+- minimal
+- cute
+- chubby
+- compact
+- rounded
+- clean
+- iconic
+- easy to reproduce
+- suitable for mobile content
+- suitable for repeated asset generation
 
-Darker accents:
+Required style properties:
 
-- selected ear edges
-- tail tip
-- deep warm orange
-- canonical color reference: #D96A12
+- thick smooth outlines
+- rounded exterior shapes
+- simple interior lines
+- flat or near-flat colors
+- almost no shading
+- small black eyes
+- minimal facial construction
+- minimal clothing detail
+- plain warm off-white background
+- no developed environment
 
-Do not add:
+The image must not use the deprecated style:
 
-- stripes
-- spots
-- random white patches
-- dark facial markings
-- changing tail patterns
+`bright_plain_comic_v1`
 
-### Face
-
-Moki has:
-
-- wide rounded adult cheeks
-- large warm eyes
-- thick expressive eyebrows
-- small terracotta nose
-- short symmetrical whiskers
-- small expressive mouth
-- naturally kind resting expression
-
-Nose color reference:
-
-- #D45F3B
-
-Eyebrow color reference:
-
-- #6C351D
-
-### Eyes
-
-Moki's eyes are:
-
-- large and expressive
-- rounded with slight outer taper
-- warm amber-brown
-- adult rather than infant-like
-- clearly readable on mobile screens
-
-Iris color reference:
-
-- #B96A12
-
-Pupil and outline reference:
-
-- #2B211D
-
-Use:
-
-- one primary white highlight
-- optional small secondary highlight
-- identical highlight placement across all views
-
-### Ears
-
-Moki's ears are:
-
-- medium-sized
-- rounded triangular
-- symmetrical
-- wider than Luma's future ear design
-
-Inner-ear color reference:
-
-- #F08B82
-
-### Tail
-
-Moki has:
-
-- one medium-length fluffy tail
-- soft curved shape
-- rounded darker tip
-- no stripes
-- no accessories
-
-## 5. Body Proportions
+## 4. Body Construction
 
 Moki must have:
 
-- clearly adult anthropomorphic proportions
-- soft rounded torso
-- slightly broad shoulders
-- medium cartoon-length legs
-- short-to-medium arms
-- rounded simplified paws
-- upright bipedal posture
-- stable balanced stance
+- a large rounded head
+- a short or visually hidden neck
+- a wide rounded torso
+- a visibly chubby stomach area
+- short rounded arms
+- short rounded legs
+- simple rounded paws
+- slightly oversized rounded feet
+- one visible orange cat tail
+- upright anthropomorphic posture
 
-Target head height:
+Target impression:
 
-- approximately 30–34% of total body height
+- soft
+- compact
+- cuddly
+- stable
+- friendly
+- visibly chubby
 
-Avoid:
+The body must not be:
 
-- oversized infant-style head
-- toddler-like limbs
-- quadrupedal posture
-- human hands
-- realistic feline anatomy
-- bodybuilder proportions
-- exaggerated muscles
+- thin
+- tall
+- athletic
+- muscular
+- realistically proportioned
+- anatomically detailed
+- strongly adult-shaped
+- child-sized
 
-## 6. Standard Outfit
+Moki is an adult character, but his visual design remains simple and cute.
 
-Technical outfit ID:
+## 5. Head and Face
 
-blue_hoodie_neutral_trousers
+Required head shape:
 
-Required:
+- large
+- round
+- slightly wider around the cheeks
+- soft cheek silhouette
+- minimal muzzle projection
 
-- vivid royal-blue hoodie
-- cream drawstrings
-- front kangaroo pocket
-- dark charcoal trousers
-- simple clean hems
-- no shoes unless required for visual balance
-- no logo
-- no text
-- no visible brand marks
+Required face:
 
-Hoodie primary color:
+- two small black oval eyes
+- optional single tiny white highlight in each eye
+- small warm-pink or muted-brown nose
+- small simple curved mouth
+- simple cream muzzle area
+- no visible teeth
+- no detailed tongue
+- no realistic lips
 
-- #075DCB
+Optional expression details:
 
-Hoodie shadow color:
+- very light peach cheek blush
+- simple short eyebrow marks
+- subtle friendly smile
 
-- #0647A2
+Moki's default expression should feel:
 
-Hoodie highlight color:
+- calm
+- friendly
+- slightly curious
+- affectionate
 
-- #247BE3
+## 6. Cat Species Markers
 
-Trouser color:
+Moki must be immediately readable as a cat.
 
-- #33343A
+Required cat features:
 
-Drawstring color:
+- two rounded triangular cat ears
+- simple pale inner-ear areas
+- simple cream muzzle
+- up to three short whisker lines per side
+- one orange cat tail
+- two or three simple darker-orange forehead stripes
 
-- #F4E3C7
+The ears must be:
 
-The hoodie and trousers must remain identical in all four views.
+- clearly cat-like
+- shorter and rounder than fox ears
+- not overly pointed
+- not bear-like
 
-## 7. Illustration Style
+The tail must be:
 
-Use the binding style:
+- medium-short
+- softly curved
+- clearly cat-like
+- orange
+- optionally decorated with two or three simple darker-orange stripes
 
-bright_plain_comic_v1
+## 7. Fur Colors and Markings
 
-Required qualities:
+Primary fur color:
 
-- polished digital cartoon illustration
-- clean readable outer contours
-- controlled internal linework
-- vivid saturated colors
-- soft cel shading
-- warm friendly lighting
-- simplified fur shapes
-- clean clothing folds
-- strong mobile readability
-- non-photorealistic appearance
+warm vivid orange
+
+Secondary fur color:
+
+light cream
+
+Required cream area:
+
+- simple muzzle patch
+
+Optional cream area:
+
+- small chest patch, only where visible and visually useful
+
+Allowed darker-orange markings:
+
+- two or three simple forehead stripes
+- two or three simple tail stripes
+
+Do not add:
+
+- realistic fur texture
+- dense tabby markings
+- complex stripes
+- spots
+- gradients across the entire body
+- brown primary fur
+- grey primary fur
+- white primary fur
+- detailed hair strands
+
+Moki must remain clearly orange in every view.
+
+## 8. Eyes
+
+Required eye style:
+
+- small black oval or circular eyes
+- simple consistent size
+- simple consistent spacing
+- optional single tiny white highlight
 
 Do not use:
 
-- realistic 3D rendering
-- photorealistic fur
-- plastic-toy rendering
-- cinematic materials
-- painterly textures
+- large anime eyes
+- detailed irises
+- colored irises
+- multiple highlights
+- glossy eye rendering
+- realistic eyelids
+- complex reflections
+- dramatic eyelashes
+
+The eyes must remain substantially smaller and simpler than in the deprecated v1 design.
+
+## 9. Standard Outfit
+
+Outfit ID:
+
+`blue_hoodie_dark_trousers_v2`
+
+Required clothing:
+
+- plain medium-blue hoodie
+- simple rounded hood
+- two short cream or white drawstrings
+- plain dark-charcoal trousers
+
+Optional hoodie detail:
+
+- one simple front pocket
+- one or two minimal fold lines
+
+Do not add:
+
+- logos
+- text
+- letters
+- numbers
+- patterns
+- branding
+- jewelry
+- hats
+- shoes
+- complex seams
+- complex folds
+- zippers unless visually unavoidable
+
+The hoodie should support Moki's chubby silhouette.
+
+It must not hide his basic body construction completely.
+
+## 10. Outline System
+
+Required outlines:
+
+- thick
+- smooth
+- rounded
+- consistent
+- dark warm brown or dark charcoal
+
+Outer character outlines may be slightly thicker than internal detail lines.
+
+Avoid:
+
+- thin linework
 - sketch lines
-- muted colors
-- excessive gradients
-- complex background detail
+- broken outlines
+- realistic fur edges
+- cross-hatching
+- complex internal contours
+- excessive black detail
 
-## 8. Reference-Sheet Layout
+## 11. Shading
 
-Create one portrait-oriented reference sheet.
+The image must use almost no shading.
 
-Preferred canvas:
+Allowed:
 
-- vertical 4:5 or 3:4 reference-sheet format
-- clean warm off-white background
-- four clearly separated visual areas
-- no visible panel borders required
-- sufficient spacing between views
+- one very light shadow beneath the head
+- one minimal hoodie shadow
+- one soft ground shadow
+- very subtle cream or warm-orange variation where necessary
 
-Include exactly four Moki views:
+Do not use:
+
+- complex cel shading
+- multiple shadow layers
+- cinematic lighting
+- rim lighting
+- realistic reflections
+- detailed fur shading
+- strong gradients
+- dramatic depth
+
+Flat color has priority.
+
+## 12. Required Reference Views
+
+The final reference sheet must contain exactly four Moki views:
+
+1. front portrait
+2. three-quarter portrait
+3. side profile
+4. full-body front view
 
 ### View 1 – Front Portrait
 
-- frontal head-and-upper-body view
-- neutral warm expression
-- direct eye contact
-- both ears fully visible
-- facial symmetry clearly readable
-- hoodie neckline visible
+Must show:
+
+- front-facing head and upper torso
+- round cheek shape
+- small black eyes
+- cat ears
+- cream muzzle
+- forehead stripes
+- blue hoodie
+
+Expression:
+
+- calm friendly smile
 
 ### View 2 – Three-Quarter Portrait
 
-- three-quarter angle
-- warm slight smile
-- facial depth visible
-- ear and muzzle structure readable
-- same exact face and colors as View 1
+Must show:
+
+- three-quarter head and upper torso
+- consistent face construction
+- visible muzzle shape
+- visible ear relationship
+- blue hoodie
+
+Expression:
+
+- soft affectionate or slightly curious expression
 
 ### View 3 – Side Profile
 
-- clean side profile
-- neutral expression
-- muzzle length readable
-- ear profile readable
-- eye shape still recognizable
-- no redesign of facial proportions
+Must show:
 
-### View 4 – Full Body
+- clear cat profile
+- rounded forehead
+- minimal muzzle projection
+- one visible cat ear
+- simple nose and mouth
+- blue hoodie
+- no fox-like muzzle
 
-- complete upright body
-- standard outfit
-- relaxed adult posture
-- both arms and legs visible
-- tail fully visible
-- neutral friendly expression
-- no cropped paws or tail
+Expression:
 
-## 9. Background and Text Rules
+- neutral or soft smile
 
-The background must be:
+### View 4 – Full-Body Front
 
-- plain
-- warm off-white or very light cream
-- free from furniture
-- free from scenery
-- free from props
-- visually calm
+Must show:
+
+- complete character
+- full hoodie
+- dark trousers
+- short rounded arms
+- short rounded legs
+- rounded paws
+- visibly chubby body
+- one orange cat tail
+- stable upright posture
+
+Expression:
+
+- calm friendly smile
+
+## 13. Reference-Sheet Composition
+
+Required composition:
+
+- one portrait-oriented reference sheet
+- exactly four distinct character views
+- clear visual separation between views
+- balanced spacing
+- consistent scale between portrait views
+- full-body view large enough to inspect proportions
+- no overlapping views
+- no decorative environment
+
+Preferred arrangement:
+
+- two portrait views in the upper area
+- side profile and full-body view in the lower area
+
+The arrangement may vary slightly when required for clarity.
+
+## 14. Background
+
+Required background:
+
+- plain warm off-white
+- uniform or nearly uniform
+- no developed room
+- no scenery
+- no decorative objects
+- no furniture
+- no patterns
+- no strong gradient
+
+A very soft ground shadow is allowed under the full-body view.
+
+## 15. Prohibited Content
 
 The image must contain:
 
+- no text
 - no character name
 - no labels
-- no title
-- no text
+- no arrows
+- no measurements
 - no speech bubbles
-- no scene numbers
-- no logo
-- no watermark
+- no dialogue
+- no captions
+- no panel numbers
+- no logos
+- no watermarks
+- no signature
 
-The four views must be recognizable through layout alone.
+The image must not contain:
 
-## 10. Consistency Requirements
-
-All four views must preserve:
-
-- identical face
-- identical eye color
-- identical eyebrow design
-- identical fur-color placement
-- identical ear shape
-- identical muzzle shape
-- identical body proportions
-- identical hoodie design
-- identical trouser design
-- identical tail design
-- identical illustration style
-
-The sheet must not look like four different interpretations of Moki.
-
-## 11. Negative Requirements
-
-Do not generate:
-
-- Luma
 - additional characters
-- realistic cats
-- human hands
-- five detailed fingers
-- additional limbs
-- additional tails
+- duplicate limbs
+- duplicate tails
 - missing tail
-- malformed paws
-- visible claws
-- stripes
-- spots
-- random accessories
-- shoes with visible branding
-- background furniture
-- text
-- logos
-- speech bubbles
-- watermarks
-- childlike proportions
-- strongly 3D-rendered appearance
+- human hands
+- human fingers
+- realistic feet
+- complex environment
+- detailed props
+- generated typography
 
-## 12. Acceptance Criteria
+## 16. Species Rejection Rules
 
-The reference sheet may be approved only if:
+Reject the result if Moki resembles:
 
-- all four views clearly show the same character
-- Moki clearly appears adult
-- Moki is immediately recognizable
-- fur colors remain consistent
-- eye color remains consistent
-- eyebrows remain consistent
-- ear shape remains consistent
-- the hoodie remains identical
-- the trousers remain identical
-- the tail remains identical
-- no anatomical error is visible
-- no text is present
-- no additional character is present
-- the selected comic style is preserved
+- a bear
+- a fox
+- a dog
+- a tiger
+- a lion
+- a rabbit
+- a realistic domestic cat
 
-## 13. Rejection Criteria
+Reject the result if:
 
-Reject the image if:
+- the ears become round bear ears
+- the muzzle becomes long and fox-like
+- the tail becomes large and fluffy like a fox tail
+- cat whiskers are completely absent from every frontal view
+- the forehead markings are excessively detailed
+- Moki is not clearly orange
 
-- the four faces differ significantly
-- Moki appears childlike
-- fur becomes brown, yellow, red, or striped
-- eye color changes
-- hoodie color changes
-- outfit details change between views
-- tail shape changes
-- human hands appear
-- paws are malformed
-- extra limbs or tails appear
-- one view is cropped
-- text or labels appear
-- the style becomes realistic or strongly 3D
-- the image resembles an unrelated existing character
+## 17. Style Rejection Rules
+
+Reject the result if:
+
+- Moki appears thin
+- Moki appears tall
+- Moki appears muscular
+- Moki appears highly mature or realistic
+- the eyes are large and detailed
+- colored irises appear
+- the fur becomes realistic
+- the hoodie becomes highly detailed
+- shading becomes complex
+- the background becomes developed
+- the outlines become thin
+- the character becomes three-dimensional
+- the result resembles an existing branded character too closely
+
+## 18. Continuity Requirements
+
+All four views must preserve the same:
+
+- head shape
+- cheek width
+- ear size
+- ear placement
+- eye size
+- eye spacing
+- nose shape
+- muzzle shape
+- forehead markings
+- fur colors
+- hoodie color
+- hoodie construction
+- trouser color
+- body width
+- chubby proportions
+- tail design
+
+The reference sheet must depict one consistent character, not four interpretations.
+
+## 19. Canonical Generation Prompt
+
+Create one portrait-oriented canonical character reference sheet for Moki, an original adult male-coded anthropomorphic orange cat in the plain_chubby_comic_v2 style.
+
+Moki must have a large rounded head, broad rounded cheeks, a compact visibly chubby body, short rounded arms and legs, simple rounded paws, small black oval eyes, a small warm-pink or muted-brown nose, a simple cream muzzle patch, up to three short whisker lines per side, two or three simple darker-orange forehead stripes, rounded triangular cat ears, and one medium-short softly curved orange cat tail.
+
+He wears a plain medium-blue hoodie with two short cream or white drawstrings and plain dark-charcoal trousers. His clothing must be simple, flat, unbranded, and minimally detailed.
+
+Use thick smooth dark-warm-brown or dark-charcoal outlines, flat or near-flat colors, almost no shading, no realistic fur texture, no detailed anatomy, and a plain warm off-white background.
+
+Show exactly four consistent views of the same character:
+
+1. front portrait with a calm friendly smile
+2. three-quarter portrait with a soft affectionate or curious expression
+3. clean side profile with a clearly cat-like face
+4. full-body front view showing his compact chubby proportions, blue hoodie, dark trousers, rounded paws, and one orange cat tail
+
+Maintain identical facial construction, ear design, fur colors, forehead markings, clothing, body proportions, and tail design across all four views.
+
+The final design must feel plain, cute, chubby, iconic, highly repeatable, and suitable for a scalable relationship-comic asset system.
+
+Do not include text, names, labels, arrows, measurements, speech bubbles, dialogue, captions, panel numbers, logos, watermarks, decorative environments, furniture, props, extra characters, human hands, extra limbs, extra tails, or realistic anatomy.
+
+Do not make Moki look like a bear, fox, dog, tiger, realistic cat, detailed anime character, or three-dimensional rendered character.
+
+## 20. Approval Checklist
+
+Before approving the image, confirm:
+
+- Moki is clearly an orange cat
+- Moki does not resemble a bear
+- Moki does not resemble a fox
+- Moki is visibly chubby
+- Moki has small black eyes
+- Moki has a cream muzzle
+- Moki has simple forehead stripes
+- Moki has cat whiskers
+- Moki has one orange cat tail
+- Moki wears a blue hoodie
+- Moki wears dark trousers
+- all four views depict the same character
+- the style is extremely plain
+- shading is minimal
+- the background is plain
+- there is no generated text
+- there are no additional characters
+- there are no anatomical errors
+
+## 21. Required Output Registration
+
+After approval, register the result as:
+
+Reference ID:
+
+`ref_moki_standard_v2`
+
+Filename:
+
+`moki_standard_reference_v2.png`
+
+Supabase path:
+
+`canonical/moki/moki_standard_reference_v2.png`
+
+Style ID:
+
+`plain_chubby_comic_v2`
+
+Character ID:
+
+`cat_moki_01`
+
+Outfit ID:
+
+`blue_hoodie_dark_trousers_v2`
+
+Final status after approval:
+
+`approved_canonical`
+
+Current status before generation:
+
+`pending_generation`
