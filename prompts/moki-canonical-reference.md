@@ -1,32 +1,39 @@
 # Canonical Reference Prompt – Moki v2
 
-Status: ready_for_generation
-Version: 2.0
+Status: active
+Version: 2.1
 Project phase: phase_1
 Style ID: plain_chubby_comic_v2
 Character ID: cat_moki_01
 Reference ID: ref_moki_standard_v2
-Reference type: individual canonical character sheet
-Approval status: pending_generation
+Reference type: individual canonical full-body turnaround sheet
+Generation specification status: approved
+Reference generation status: generated
+Reference approval status: approved_pending_upload
 
 ## 1. Purpose
 
-This document defines the binding generation prompt for Moki's new canonical v2 reference sheet.
+This document defines the binding visual-generation specification for Moki's canonical v2 reference.
 
-The generated reference must establish:
+The approved reference establishes:
 
-- Moki's final face
-- Moki's final body proportions
-- Moki's cat species identity
-- Moki's orange fur system
+- Moki's canonical face
+- Moki's canonical orange-cat identity
+- Moki's canonical chubby proportions
 - Moki's standard clothing
-- Moki's tail design
-- Moki's plain visual construction
-- consistency across multiple viewing angles
+- Moki's cat-ear construction
+- Moki's tail construction
+- Moki's front silhouette
+- Moki's three-quarter silhouette
+- Moki's side silhouette
+- Moki's back silhouette
+- consistency across complete full-body views
 
-The generated image will replace the deprecated reference:
+The approved reference replaces:
 
 `ref_moki_standard_v1`
+
+The previous portrait-based reference-sheet structure is no longer active.
 
 ## 2. Character Identity
 
@@ -50,13 +57,17 @@ Standard outfit ID:
 
 `blue_hoodie_dark_trousers_v2`
 
+Canonical reference ID:
+
+`ref_moki_standard_v2`
+
 ## 3. Binding Style
 
 Active style ID:
 
 `plain_chubby_comic_v2`
 
-The visual style must be:
+The binding visual style is:
 
 - extremely plain
 - minimal
@@ -68,9 +79,9 @@ The visual style must be:
 - iconic
 - easy to reproduce
 - suitable for mobile content
-- suitable for repeated asset generation
+- suitable for scalable asset generation
 
-Required style properties:
+Required visual properties:
 
 - thick smooth outlines
 - rounded exterior shapes
@@ -78,16 +89,75 @@ Required style properties:
 - flat or near-flat colors
 - almost no shading
 - small black eyes
-- minimal facial construction
+- minimal facial detail
 - minimal clothing detail
 - plain warm off-white background
 - no developed environment
 
-The image must not use the deprecated style:
+The deprecated style must not be used:
 
 `bright_plain_comic_v1`
 
-## 4. Body Construction
+## 4. Binding Turnaround Layout
+
+The canonical reference sheet must contain exactly four complete full-body views:
+
+1. full-body front view
+2. full-body three-quarter view
+3. full-body side view
+4. full-body back view
+
+Required position order:
+
+- front view: upper left
+- three-quarter view: upper right
+- side view: lower left
+- back view: lower right
+
+No portrait-only or bust views are permitted in the primary canonical turnaround.
+
+Separate expression or portrait sheets may be created later as optional references.
+
+## 5. Complete-Body Visibility Rule
+
+Every turnaround view must show Moki completely from the top of both ears to the bottom of both feet.
+
+Each view must include:
+
+- complete head
+- complete ears
+- complete torso
+- both arms
+- both legs
+- both feet
+- complete standard outfit
+- exactly one tail
+
+No view may be cropped at:
+
+- the ears
+- the head
+- the shoulders
+- the arms
+- the waist
+- the knees
+- the ankles
+- the feet
+- the tail
+
+Reject the sheet immediately if:
+
+- one leg is missing
+- one arm is missing
+- one foot is missing
+- the head is cropped
+- the ears are cropped
+- the body is cut off
+- an extra limb appears
+- an extra tail appears
+- the character is shown only as a portrait or bust
+
+## 6. Body Construction
 
 Moki must have:
 
@@ -98,8 +168,8 @@ Moki must have:
 - short rounded arms
 - short rounded legs
 - simple rounded paws
-- slightly oversized rounded feet
-- one visible orange cat tail
+- rounded compact feet
+- one medium-short orange cat tail
 - upright anthropomorphic posture
 
 Target impression:
@@ -119,64 +189,67 @@ The body must not be:
 - muscular
 - realistically proportioned
 - anatomically detailed
-- strongly adult-shaped
+- strongly humanoid
 - child-sized
 
-Moki is an adult character, but his visual design remains simple and cute.
+Moki is an adult character, but his visual design remains plain and cute.
 
-## 5. Head and Face
+## 7. Head and Face
 
 Required head shape:
 
 - large
-- round
-- slightly wider around the cheeks
+- rounded
+- slightly wider at the cheeks
 - soft cheek silhouette
 - minimal muzzle projection
 
-Required face:
+Required facial construction:
 
 - two small black oval eyes
-- optional single tiny white highlight in each eye
+- optional one tiny white highlight per eye
 - small warm-pink or muted-brown nose
-- small simple curved mouth
+- small curved mouth
 - simple cream muzzle area
-- no visible teeth
-- no detailed tongue
+- simple whiskers
 - no realistic lips
+- no visible detailed teeth
+- no realistic facial anatomy
 
-Optional expression details:
+Allowed expression details:
 
-- very light peach cheek blush
-- simple short eyebrow marks
-- subtle friendly smile
+- subtle peach cheek blush
+- short simple eyebrow marks
+- small friendly smile
 
-Moki's default expression should feel:
+Default expression:
 
 - calm
 - friendly
-- slightly curious
 - affectionate
+- slightly curious
 
-## 6. Cat Species Markers
+The back view must contain no facial features.
+
+## 8. Cat Species Markers
 
 Moki must be immediately readable as a cat.
 
 Required cat features:
 
 - two rounded triangular cat ears
-- simple pale inner-ear areas
-- simple cream muzzle
+- pale simple inner-ear areas
+- cream cat muzzle
 - up to three short whisker lines per side
-- one orange cat tail
 - two or three simple darker-orange forehead stripes
+- one medium-short softly curved orange cat tail
 
 The ears must be:
 
 - clearly cat-like
 - shorter and rounder than fox ears
-- not overly pointed
 - not bear-like
+- not excessively pointed
 
 The tail must be:
 
@@ -184,9 +257,17 @@ The tail must be:
 - softly curved
 - clearly cat-like
 - orange
-- optionally decorated with two or three simple darker-orange stripes
+- optionally marked with two or three simple darker-orange stripes
 
-## 7. Fur Colors and Markings
+Moki must not have:
+
+- pointed fox ears
+- a long fox muzzle
+- a large fluffy fox tail
+- round bear ears
+- dog-like features
+
+## 9. Fur Colors and Markings
 
 Primary fur color:
 
@@ -196,13 +277,13 @@ Secondary fur color:
 
 light cream
 
-Required cream area:
+Required lighter area:
 
-- simple muzzle patch
+- simple cream muzzle patch
 
-Optional cream area:
+Optional lighter area:
 
-- small chest patch, only where visible and visually useful
+- one small cream chest accent where visible
 
 Allowed darker-orange markings:
 
@@ -213,9 +294,9 @@ Do not add:
 
 - realistic fur texture
 - dense tabby markings
-- complex stripes
+- complex stripe patterns
 - spots
-- gradients across the entire body
+- gradients across the complete body
 - brown primary fur
 - grey primary fur
 - white primary fur
@@ -223,29 +304,30 @@ Do not add:
 
 Moki must remain clearly orange in every view.
 
-## 8. Eyes
+## 10. Eye System
 
-Required eye style:
+Required eyes:
 
 - small black oval or circular eyes
-- simple consistent size
-- simple consistent spacing
+- consistent size
+- consistent spacing
 - optional single tiny white highlight
 
 Do not use:
 
 - large anime eyes
-- detailed irises
 - colored irises
+- detailed irises
 - multiple highlights
-- glossy eye rendering
+- glossy rendering
 - realistic eyelids
 - complex reflections
 - dramatic eyelashes
+- human-like eyes
 
-The eyes must remain substantially smaller and simpler than in the deprecated v1 design.
+The eyes must remain simple and substantially smaller than in the deprecated v1 design.
 
-## 9. Standard Outfit
+## 11. Standard Outfit
 
 Outfit ID:
 
@@ -258,10 +340,10 @@ Required clothing:
 - two short cream or white drawstrings
 - plain dark-charcoal trousers
 
-Optional hoodie detail:
+Allowed minimal details:
 
-- one simple front pocket
-- one or two minimal fold lines
+- one simple hoodie pocket
+- one or two simple fold lines
 
 Do not add:
 
@@ -274,15 +356,224 @@ Do not add:
 - jewelry
 - hats
 - shoes
+- bags
 - complex seams
-- complex folds
-- zippers unless visually unavoidable
+- detailed folds
+- alternative outfits
 
-The hoodie should support Moki's chubby silhouette.
+The same outfit construction must be preserved across all four views.
 
-It must not hide his basic body construction completely.
+The back view must clearly show:
 
-## 10. Outline System
+- the back of the hoodie
+- the complete hood
+- the complete trousers
+- both legs
+- both feet
+- the correct tail placement
+
+## 12. View 1 – Full-Body Front View
+
+Required position:
+
+upper left
+
+Required orientation:
+
+front-facing
+
+Must show:
+
+- complete head
+- both cat ears
+- small black eyes
+- cream muzzle
+- simple whiskers
+- simple forehead stripes
+- complete blue hoodie
+- both arms
+- complete dark trousers
+- both legs
+- both feet
+- one orange cat tail where naturally visible
+
+Required expression:
+
+calm friendly smile
+
+Required posture:
+
+- upright
+- balanced
+- compact
+- both feet placed naturally
+- arms resting naturally
+
+## 13. View 2 – Full-Body Three-Quarter View
+
+Required position:
+
+upper right
+
+Required orientation:
+
+approximately three-quarter angle
+
+Must show:
+
+- complete head
+- both ears where perspective permits
+- consistent face construction
+- clearly cat-like muzzle
+- complete blue hoodie
+- both arms
+- complete dark trousers
+- both legs
+- both feet
+- one orange cat tail
+
+Required expression:
+
+soft affectionate or slightly curious expression
+
+Required posture:
+
+- upright
+- simple
+- stable
+- no dramatic movement
+- no complex limb overlap
+
+## 14. View 3 – Full-Body Side View
+
+Required position:
+
+lower left
+
+Required orientation:
+
+clean side profile
+
+Must show:
+
+- complete side silhouette
+- clearly cat-like head
+- one clearly visible cat ear
+- minimal cat muzzle projection
+- complete blue hoodie
+- complete arm construction
+- complete dark trousers
+- complete legs
+- complete feet
+- one medium-short orange cat tail
+
+Required expression:
+
+neutral or soft smile
+
+The side view must not have:
+
+- a long fox muzzle
+- a large fluffy tail
+- missing legs
+- hidden feet
+- cropped body parts
+- distorted hoodie construction
+
+## 15. View 4 – Full-Body Back View
+
+Required position:
+
+lower right
+
+Required orientation:
+
+direct back view or controlled slight back angle
+
+Must show:
+
+- complete back of the head
+- both cat ears
+- no facial features
+- complete hoodie hood
+- complete back of the hoodie
+- both arms
+- complete dark trousers
+- both legs
+- both feet
+- exactly one orange cat tail
+
+The tail may overlap the trousers slightly but must remain readable.
+
+The back view must not contain:
+
+- eyes
+- nose
+- mouth
+- front-facing muzzle
+- additional tail
+- missing leg
+- cropped feet
+
+## 16. Reference-Sheet Composition
+
+Required output:
+
+- one portrait-oriented reference sheet
+- exactly four complete Moki views
+- two-by-two visual arrangement
+- balanced spacing
+- consistent scale
+- no overlapping characters
+- no panel labels
+- no decorative framing
+- no developed environment
+
+Required arrangement:
+
+- upper left: full-body front
+- upper right: full-body three-quarter
+- lower left: full-body side
+- lower right: full-body back
+
+Each view must be large enough to evaluate:
+
+- anatomy
+- proportions
+- clothing
+- ears
+- face
+- tail
+- feet
+- silhouette
+
+## 17. Background
+
+Required background:
+
+- plain warm off-white
+- uniform or nearly uniform
+- visually separate from Moki's orange fur
+- free of decorative objects
+
+Allowed:
+
+- one minimal soft ground shadow per full-body view
+
+Do not add:
+
+- furniture
+- rooms
+- windows
+- scenery
+- plants
+- wall art
+- props
+- patterns
+- strong gradients
+- cinematic lighting
+
+## 18. Outline and Shading System
 
 Required outlines:
 
@@ -292,223 +583,31 @@ Required outlines:
 - consistent
 - dark warm brown or dark charcoal
 
-Outer character outlines may be slightly thicker than internal detail lines.
+Outer outlines may be slightly thicker than interior lines.
 
-Avoid:
+Required shading:
 
-- thin linework
-- sketch lines
-- broken outlines
-- realistic fur edges
-- cross-hatching
-- complex internal contours
-- excessive black detail
-
-## 11. Shading
-
-The image must use almost no shading.
-
-Allowed:
-
-- one very light shadow beneath the head
-- one minimal hoodie shadow
-- one soft ground shadow
-- very subtle cream or warm-orange variation where necessary
+- almost none
+- flat or near-flat colors
+- only minimal soft shadow where necessary
 
 Do not use:
 
-- complex cel shading
+- detailed cel shading
 - multiple shadow layers
-- cinematic lighting
-- rim lighting
-- realistic reflections
+- realistic lighting
 - detailed fur shading
+- rim lighting
+- cinematic highlights
 - strong gradients
-- dramatic depth
+- three-dimensional rendering
+- realistic material textures
 
-Flat color has priority.
-
-## 12. Required Reference Views
-
-The final reference sheet must contain exactly four Moki views:
-
-1. front portrait
-2. three-quarter portrait
-3. side profile
-4. full-body front view
-
-### View 1 – Front Portrait
-
-Must show:
-
-- front-facing head and upper torso
-- round cheek shape
-- small black eyes
-- cat ears
-- cream muzzle
-- forehead stripes
-- blue hoodie
-
-Expression:
-
-- calm friendly smile
-
-### View 2 – Three-Quarter Portrait
-
-Must show:
-
-- three-quarter head and upper torso
-- consistent face construction
-- visible muzzle shape
-- visible ear relationship
-- blue hoodie
-
-Expression:
-
-- soft affectionate or slightly curious expression
-
-### View 3 – Side Profile
-
-Must show:
-
-- clear cat profile
-- rounded forehead
-- minimal muzzle projection
-- one visible cat ear
-- simple nose and mouth
-- blue hoodie
-- no fox-like muzzle
-
-Expression:
-
-- neutral or soft smile
-
-### View 4 – Full-Body Front
-
-Must show:
-
-- complete character
-- full hoodie
-- dark trousers
-- short rounded arms
-- short rounded legs
-- rounded paws
-- visibly chubby body
-- one orange cat tail
-- stable upright posture
-
-Expression:
-
-- calm friendly smile
-
-## 13. Reference-Sheet Composition
-
-Required composition:
-
-- one portrait-oriented reference sheet
-- exactly four distinct character views
-- clear visual separation between views
-- balanced spacing
-- consistent scale between portrait views
-- full-body view large enough to inspect proportions
-- no overlapping views
-- no decorative environment
-
-Preferred arrangement:
-
-- two portrait views in the upper area
-- side profile and full-body view in the lower area
-
-The arrangement may vary slightly when required for clarity.
-
-## 14. Background
-
-Required background:
-
-- plain warm off-white
-- uniform or nearly uniform
-- no developed room
-- no scenery
-- no decorative objects
-- no furniture
-- no patterns
-- no strong gradient
-
-A very soft ground shadow is allowed under the full-body view.
-
-## 15. Prohibited Content
-
-The image must contain:
-
-- no text
-- no character name
-- no labels
-- no arrows
-- no measurements
-- no speech bubbles
-- no dialogue
-- no captions
-- no panel numbers
-- no logos
-- no watermarks
-- no signature
-
-The image must not contain:
-
-- additional characters
-- duplicate limbs
-- duplicate tails
-- missing tail
-- human hands
-- human fingers
-- realistic feet
-- complex environment
-- detailed props
-- generated typography
-
-## 16. Species Rejection Rules
-
-Reject the result if Moki resembles:
-
-- a bear
-- a fox
-- a dog
-- a tiger
-- a lion
-- a rabbit
-- a realistic domestic cat
-
-Reject the result if:
-
-- the ears become round bear ears
-- the muzzle becomes long and fox-like
-- the tail becomes large and fluffy like a fox tail
-- cat whiskers are completely absent from every frontal view
-- the forehead markings are excessively detailed
-- Moki is not clearly orange
-
-## 17. Style Rejection Rules
-
-Reject the result if:
-
-- Moki appears thin
-- Moki appears tall
-- Moki appears muscular
-- Moki appears highly mature or realistic
-- the eyes are large and detailed
-- colored irises appear
-- the fur becomes realistic
-- the hoodie becomes highly detailed
-- shading becomes complex
-- the background becomes developed
-- the outlines become thin
-- the character becomes three-dimensional
-- the result resembles an existing branded character too closely
-
-## 18. Continuity Requirements
+## 19. Continuity Requirements
 
 All four views must preserve the same:
 
+- head size
 - head shape
 - cheek width
 - ear size
@@ -522,63 +621,152 @@ All four views must preserve the same:
 - hoodie color
 - hoodie construction
 - trouser color
+- body height
 - body width
-- chubby proportions
-- tail design
+- arm length
+- leg length
+- foot size
+- tail length
+- tail thickness
+- tail markings
+- outline thickness
+- shading level
 
-The reference sheet must depict one consistent character, not four interpretations.
+The reference must depict one consistent Moki, not four different interpretations.
 
-## 19. Canonical Generation Prompt
+## 20. Prohibited Content
 
-Create one portrait-oriented canonical character reference sheet for Moki, an original adult male-coded anthropomorphic orange cat in the plain_chubby_comic_v2 style.
+The reference sheet must contain:
 
-Moki must have a large rounded head, broad rounded cheeks, a compact visibly chubby body, short rounded arms and legs, simple rounded paws, small black oval eyes, a small warm-pink or muted-brown nose, a simple cream muzzle patch, up to three short whisker lines per side, two or three simple darker-orange forehead stripes, rounded triangular cat ears, and one medium-short softly curved orange cat tail.
+- no text
+- no character name
+- no view labels
+- no arrows
+- no measurements
+- no dimensions
+- no speech bubbles
+- no dialogue
+- no captions
+- no panel numbers
+- no logos
+- no watermarks
+- no signatures
 
-He wears a plain medium-blue hoodie with two short cream or white drawstrings and plain dark-charcoal trousers. His clothing must be simple, flat, unbranded, and minimally detailed.
+The reference sheet must not contain:
+
+- additional characters
+- duplicate characters within one position
+- human hands
+- individual human fingers
+- realistic anatomy
+- missing limbs
+- extra limbs
+- missing feet
+- extra feet
+- missing tail
+- extra tail
+- detailed props
+- decorative environments
+- generated typography
+
+## 21. Canonical Generation Prompt
+
+Create one portrait-oriented canonical full-body turnaround reference sheet for Moki, an original adult male-coded anthropomorphic orange cat in the `plain_chubby_comic_v2` style.
+
+Moki must have a large rounded head, broad rounded cheeks, a compact visibly chubby body, short rounded arms, short rounded legs, simple rounded paws and feet, small black oval eyes, a small warm-pink or muted-brown nose, a simple cream muzzle patch, simple whiskers, two or three simple darker-orange forehead stripes, rounded triangular cat ears, and exactly one medium-short softly curved orange cat tail.
+
+He wears a plain medium-blue hoodie with two short cream or white drawstrings and plain dark-charcoal trousers.
 
 Use thick smooth dark-warm-brown or dark-charcoal outlines, flat or near-flat colors, almost no shading, no realistic fur texture, no detailed anatomy, and a plain warm off-white background.
 
-Show exactly four consistent views of the same character:
+Show exactly four complete full-body views of the same character in a two-by-two arrangement:
 
-1. front portrait with a calm friendly smile
-2. three-quarter portrait with a soft affectionate or curious expression
-3. clean side profile with a clearly cat-like face
-4. full-body front view showing his compact chubby proportions, blue hoodie, dark trousers, rounded paws, and one orange cat tail
+1. upper left: full-body front view
+2. upper right: full-body three-quarter view
+3. lower left: full-body side view
+4. lower right: full-body back view
 
-Maintain identical facial construction, ear design, fur colors, forehead markings, clothing, body proportions, and tail design across all four views.
+Every view must show the complete character from the top of both ears to the bottom of both feet.
 
-The final design must feel plain, cute, chubby, iconic, highly repeatable, and suitable for a scalable relationship-comic asset system.
+Every view must include a complete head, complete torso, both arms, both legs, both feet, complete clothing, and exactly one tail.
 
-Do not include text, names, labels, arrows, measurements, speech bubbles, dialogue, captions, panel numbers, logos, watermarks, decorative environments, furniture, props, extra characters, human hands, extra limbs, extra tails, or realistic anatomy.
+The front, three-quarter, and side views must preserve the same simple facial construction. The back view must show no facial features.
 
-Do not make Moki look like a bear, fox, dog, tiger, realistic cat, detailed anime character, or three-dimensional rendered character.
+Maintain identical head shape, cat-ear design, eye construction, cream muzzle, forehead markings, orange fur color, blue hoodie, dark trousers, chubby body proportions, limb lengths, foot sizes, and tail design across all four views.
 
-## 20. Approval Checklist
+The result must feel extremely plain, cute, chubby, iconic, consistent, and easy to reproduce.
 
-Before approving the image, confirm:
+Do not include text, names, labels, arrows, measurements, speech bubbles, dialogue, captions, panel numbers, logos, watermarks, signatures, decorative environments, furniture, props, additional characters, human hands, human fingers, missing limbs, extra limbs, missing feet, extra feet, missing tails, extra tails, realistic anatomy, realistic fur, large anime eyes, complex shading, or three-dimensional rendering.
 
-- Moki is clearly an orange cat
-- Moki does not resemble a bear
-- Moki does not resemble a fox
-- Moki is visibly chubby
-- Moki has small black eyes
-- Moki has a cream muzzle
-- Moki has simple forehead stripes
-- Moki has cat whiskers
-- Moki has one orange cat tail
-- Moki wears a blue hoodie
-- Moki wears dark trousers
-- all four views depict the same character
-- the style is extremely plain
-- shading is minimal
-- the background is plain
-- there is no generated text
-- there are no additional characters
-- there are no anatomical errors
+Do not crop any head, ear, torso, arm, hand, leg, foot, or tail.
 
-## 21. Required Output Registration
+Do not make Moki resemble a bear, fox, dog, tiger, lion, rabbit, realistic cat, detailed anime character, or three-dimensional character.
 
-After approval, register the result as:
+## 22. Approval Checklist
+
+Before approval, verify:
+
+### Layout
+
+- exactly four views
+- front in the upper left
+- three-quarter in the upper right
+- side in the lower left
+- back in the lower right
+- all views are full-body
+- no portrait-only views
+- no additional views
+
+### Anatomy
+
+- complete head in every view
+- complete ears in every view
+- complete torso in every view
+- both arms present
+- both legs present
+- both feet present
+- exactly one tail
+- no missing limbs
+- no additional limbs
+- no missing feet
+- no additional feet
+- no additional tails
+
+### Identity
+
+- clearly an orange cat
+- visibly chubby
+- rounded triangular cat ears
+- cream muzzle
+- simple whiskers
+- simple forehead stripes
+- small black eyes
+- medium-short orange cat tail
+- blue hoodie
+- dark trousers
+
+### Style
+
+- plain
+- minimal
+- thick outlines
+- almost no shading
+- no realistic fur
+- no complex environment
+- no generated text
+
+### Continuity
+
+- same character in all four views
+- same body height
+- same body width
+- same ear construction
+- same clothing
+- same markings
+- same tail design
+- same limb proportions
+
+## 23. Approved Output Registration
 
 Reference ID:
 
@@ -588,7 +776,7 @@ Filename:
 
 `moki_standard_reference_v2.png`
 
-Supabase path:
+Required Supabase path:
 
 `canonical/moki/moki_standard_reference_v2.png`
 
@@ -604,10 +792,22 @@ Outfit ID:
 
 `blue_hoodie_dark_trousers_v2`
 
-Final status after approval:
+Generation status:
+
+`generated`
+
+User approval status:
+
+`approved`
+
+Storage status:
+
+`not_uploaded`
+
+Current reference status:
+
+`approved_pending_upload`
+
+Final status after successful upload and registration:
 
 `approved_canonical`
-
-Current status before generation:
-
-`pending_generation`
