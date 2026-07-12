@@ -1,7 +1,7 @@
 # Canonical Reference Prompt – Luma v2
 
-Status: active
-Version: 2.1
+Status: active_canonical
+Version: 2.2
 Project phase: phase_1
 Style ID: plain_chubby_comic_v2
 Character ID: fox_luma_01
@@ -9,13 +9,20 @@ Reference ID: ref_luma_standard_v2
 Reference type: individual canonical full-body turnaround sheet
 Generation specification status: approved
 Reference generation status: generated
-Reference approval status: approved_pending_upload
+Reference review status: passed
+Reference approval status: approved
+Reference storage status: uploaded
+Reference storage verification: passed
+Current reference status: approved_canonical
+Canonical eligibility: eligible
+Production eligibility: eligible
+Last updated: 2026-07-12
 
 ## 1. Purpose
 
-This document defines the binding visual-generation specification for Luma's canonical v2 reference.
+This document defines the binding canonical visual specification for Luma.
 
-The approved reference establishes:
+The approved canonical reference establishes:
 
 - Luma's canonical face
 - Luma's canonical snow-white fox identity
@@ -29,15 +36,29 @@ The approved reference establishes:
 - Luma's back silhouette
 - consistency across complete full-body views
 
-The approved reference replaces:
+The active canonical reference is:
+
+`ref_luma_standard_v2`
+
+The active canonical file is:
+
+`luma_standard_reference_v2.png`
+
+The verified canonical storage path is:
+
+`assets-public/canonical/luma/luma_standard_reference_v2.png`
+
+The canonical reference replaces:
 
 `ref_luma_standard_v1`
 
-The deprecated character identity:
+The deprecated Luma character identity is:
 
 `cat_luma_01`
 
-must not be used for new generation.
+The active Luma character identity is:
+
+`fox_luma_01`
 
 The previous portrait-based reference-sheet structure is no longer active.
 
@@ -66,6 +87,10 @@ Standard outfit ID:
 Canonical reference ID:
 
 `ref_luma_standard_v2`
+
+Relative scale:
+
+approximately `0.94`
 
 ## 3. Binding Style
 
@@ -97,38 +122,38 @@ Required visual properties:
 - small black eyes
 - minimal facial detail
 - minimal clothing detail
-- plain warm off-white background
-- no developed environment
+- minimal background detail
+- high visual consistency
 
 The deprecated style must not be used:
 
 `bright_plain_comic_v1`
 
-## 4. Binding Turnaround Layout
+## 4. Canonical Turnaround Layout
 
-The canonical reference sheet must contain exactly four complete full-body views:
+The canonical reference sheet contains exactly four complete full-body views:
 
 1. full-body front view
 2. full-body three-quarter view
 3. full-body side view
 4. full-body back view
 
-Required position order:
+Binding position order:
 
 - front view: upper left
 - three-quarter view: upper right
 - side view: lower left
 - back view: lower right
 
-No portrait-only or bust views are permitted in the primary canonical turnaround.
+No portrait-only or bust views form part of the primary canonical turnaround.
 
-Separate expression or portrait sheets may be created later as optional references.
+Separate expression or portrait sheets may be created later as optional derivative references.
 
 ## 5. Complete-Body Visibility Rule
 
-Every turnaround view must show Luma completely from the top of both ears to the bottom of both feet.
+Every canonical turnaround view must show Luma completely from the top of the ears to the bottom of the feet.
 
-Each view must include:
+Each view must contain:
 
 - complete head
 - complete ears
@@ -151,7 +176,7 @@ No view may be cropped at:
 - the feet
 - the tail
 
-Reject the sheet immediately if:
+Reject derivative generations if:
 
 - one leg is missing
 - one arm is missing
@@ -163,7 +188,8 @@ Reject the sheet immediately if:
 - an extra limb appears
 - an extra tail appears
 - multiple fox tails appear
-- the character is shown only as a portrait or bust
+- the tail type changes
+- the character is shown only as a portrait or bust when a full body is required
 
 ## 6. Body Construction
 
@@ -176,7 +202,7 @@ Luma must have:
 - short rounded arms
 - short rounded legs
 - simple rounded paws
-- rounded compact feet
+- compact rounded feet
 - exactly one large fluffy snow-white fox tail
 - upright anthropomorphic posture
 
@@ -189,7 +215,7 @@ Target impression:
 - friendly
 - visibly chubby
 
-The body must not be:
+The body must not become:
 
 - thin
 - tall
@@ -200,44 +226,61 @@ The body must not be:
 - strongly humanoid
 - child-sized
 
-Luma is an adult character, but her visual design remains plain and cute.
+Luma is an adult character presented through an intentionally plain and cute visual design.
+
+Luma must remain:
+
+- only slightly shorter than Moki
+- only slightly narrower than Moki
+- equally chubby
+- clearly adult-sized beside Moki
 
 ## 7. Head and Face
 
-Required head shape:
+Binding head shape:
 
 - large
 - rounded
-- slightly wider at the cheeks
+- broad at the cheeks
 - soft outward fox-cheek silhouette
 - subtle taper toward the muzzle
 - minimal muzzle projection
 
-Required facial construction:
+Binding facial construction:
 
-- two small black oval eyes
-- optional one tiny white highlight per eye
-- small pale-pink nose
-- small curved mouth
+- two small black eyes
+- small black or very dark nose
+- small open friendly mouth
 - soft pink cheek blush
-- optional tiny eyelash accent
+- pale-pink inner-ear areas
+- no prominent cat whiskers
 - no realistic lips
-- no visible detailed teeth
+- no detailed teeth
 - no realistic facial anatomy
 
-The optional eyelash accent must remain:
+The canonical front and three-quarter views use a small open smile.
 
-- minimal
-- simple
-- consistent
-- secondary to the eye shape
+Production expressions may vary only within the approved face system.
 
-Default expression:
+Allowed expression variations include:
 
-- friendly
-- playful
-- affectionate
-- slightly cheeky
+- affectionate smile
+- playful smile
+- cheeky smile
+- surprised small mouth
+- slightly worried expression
+- eyes gently closed
+- subtle blush increase
+
+Expression changes must not alter:
+
+- eye size
+- eye placement
+- muzzle shape
+- head shape
+- nose position
+- ear construction
+- species identity
 
 The back view must contain no facial features.
 
@@ -245,7 +288,7 @@ The back view must contain no facial features.
 
 Luma must be immediately readable as a fox.
 
-Required fox features:
+Binding fox features:
 
 - two clearly pointed fox ears
 - pale-pink inner-ear areas
@@ -253,7 +296,7 @@ Required fox features:
 - subtle fox-like muzzle taper
 - exactly one large fluffy snow-white fox tail
 
-The ears must be:
+The ears must remain:
 
 - clearly fox-like
 - pointed
@@ -262,26 +305,31 @@ The ears must be:
 - free of dark tips
 - free of detailed fur edges
 
-The tail must be:
+The tail must remain:
 
 - large
 - fluffy
 - softly curved
 - clearly fox-like
 - snow white
+- substantially larger and fuller than Moki's cat tail
 - free of dark tips
 - limited to exactly one tail
 
-Luma must not have:
+Luma must not receive:
 
 - rounded cat ears
 - prominent cat whiskers
 - a thin cat-like tail
-- orange or red fox coloring
+- orange fur
+- red fur
+- grey primary fur
+- brown primary fur
 - dark ear tips
 - a dark tail tip
 - dog-like features
 - rabbit-like features
+- multiple tails
 
 ## 9. Snow-White Fur System
 
@@ -291,7 +339,7 @@ snow white
 
 Allowed secondary tone:
 
-very light warm white or pale cream used only for minimal shading
+very light warm white used only for minimal separation or shading
 
 Required snow-white areas:
 
@@ -307,7 +355,6 @@ Required snow-white areas:
 Allowed pale-pink areas:
 
 - inner ears
-- nose
 - cheek blush
 
 Do not add:
@@ -315,7 +362,7 @@ Do not add:
 - orange fur
 - red fur
 - brown fur
-- grey fur
+- grey primary fur
 - black fur markings
 - beige primary fur
 - facial patches
@@ -327,27 +374,31 @@ Do not add:
 - realistic fur texture
 - detailed hair strands
 
-Luma must remain visibly snow white in every view.
+Luma must remain visibly snow white in every production image.
 
-Do not darken Luma's primary fur to improve contrast.
+Do not recolor Luma's fur to improve contrast.
 
 Contrast must instead be created through:
 
 - thick dark outlines
-- warm off-white background
-- pink hoodie
+- background separation
+- the pink hoodie
 - minimal soft shadow
 - clear silhouette spacing
 
 ## 10. Eye System
 
-Required eyes:
+Binding eyes:
 
-- small black oval or circular eyes
-- consistent size
-- consistent spacing
-- optional single tiny white highlight
-- optional minimal eyelash accent
+- small
+- black
+- oval or softly rounded
+- consistently spaced
+- minimally detailed
+
+A tiny white highlight may be used only when it matches the canonical appearance.
+
+Minimal eyelash accents may be used only when they remain consistent with the canonical character.
 
 Do not use:
 
@@ -362,20 +413,18 @@ Do not use:
 - eye makeup
 - human-like eyes
 
-The eyes must remain simple and substantially smaller than in the deprecated v1 design.
-
 ## 11. Standard Outfit
 
 Outfit ID:
 
 `pink_hoodie_dark_trousers_v2`
 
-Required clothing:
+Binding clothing:
 
 - plain coral-pink or soft-pink hoodie
 - simple rounded hood
 - two short cream or white drawstrings
-- plain dark-charcoal trousers
+- plain dark trousers
 
 Allowed minimal details:
 
@@ -400,37 +449,29 @@ Do not add:
 - dresses
 - complex seams
 - detailed folds
-- alternative outfits
+- unapproved alternative outfits
 
-The same outfit construction must be preserved across all four views.
+The same outfit construction must be preserved across all views and production scenes unless a separately approved outfit reference is used.
 
-The back view must clearly show:
+## 12. Canonical Front View
 
-- the back of the hoodie
-- the complete hood
-- the complete trousers
-- both legs
-- both feet
-- the correct fox-tail placement
-
-## 12. View 1 – Full-Body Front View
-
-Required position:
+Binding position in the canonical sheet:
 
 upper left
 
-Required orientation:
+Binding orientation:
 
 front-facing
 
-Must show:
+Required characteristics:
 
-- complete head
+- complete rounded head
 - both pointed fox ears
-- small black eyes
 - pale-pink inner ears
-- pale-pink nose
-- soft pink cheek blush
+- small black eyes
+- small dark nose
+- small open friendly mouth
+- pink cheek blush
 - complete pink hoodie
 - both arms
 - complete dark trousers
@@ -438,11 +479,7 @@ Must show:
 - both feet
 - one large snow-white fox tail where naturally visible
 
-Required expression:
-
-friendly playful smile
-
-Required posture:
+Binding posture:
 
 - upright
 - balanced
@@ -452,59 +489,54 @@ Required posture:
 
 Luma must remain clearly readable as a fox from the front.
 
-## 13. View 2 – Full-Body Three-Quarter View
+## 13. Canonical Three-Quarter View
 
-Required position:
+Binding position in the canonical sheet:
 
 upper right
 
-Required orientation:
+Binding orientation:
 
-approximately three-quarter angle
+three-quarter angle
 
-Must show:
+Required characteristics:
 
 - complete head
 - both pointed ears where perspective permits
-- consistent face construction
+- consistent facial construction
 - subtle fox muzzle taper
 - complete pink hoodie
 - both arms
 - complete dark trousers
 - both legs
 - both feet
-- one large snow-white fox tail
+- exactly one large snow-white fox tail
 
-Required expression:
-
-affectionate or slightly cheeky expression
-
-Required posture:
+Binding posture:
 
 - upright
 - simple
 - stable
-- no dramatic movement
 - no complex limb overlap
 
 The tail must remain large, fluffy, and clearly fox-like.
 
-## 14. View 3 – Full-Body Side View
+## 14. Canonical Side View
 
-Required position:
+Binding position in the canonical sheet:
 
 lower left
 
-Required orientation:
+Binding orientation:
 
 clean side profile
 
-Must show:
+Required characteristics:
 
 - complete side silhouette
 - clearly pointed fox ear
 - subtle fox-like muzzle
-- pale-pink nose
+- small dark nose
 - complete pink hoodie
 - complete arm construction
 - complete dark trousers
@@ -512,11 +544,7 @@ Must show:
 - complete feet
 - exactly one large fluffy snow-white fox tail
 
-Required expression:
-
-neutral or soft smile
-
-The side view must not have:
+The side view must not develop:
 
 - a flat cat-like muzzle
 - rounded cat ears
@@ -527,21 +555,20 @@ The side view must not have:
 - distorted hoodie construction
 - orange or grey fur
 
-## 15. View 4 – Full-Body Back View
+## 15. Canonical Back View
 
-Required position:
+Binding position in the canonical sheet:
 
 lower right
 
-Required orientation:
+Binding orientation:
 
-direct back view or controlled slight back angle
+back view
 
-Must show:
+Required characteristics:
 
 - complete back of the head
 - both pointed fox ears
-- pale-pink inner ears only where perspective naturally permits
 - no facial features
 - complete hoodie hood
 - complete back of the hoodie
@@ -551,8 +578,6 @@ Must show:
 - both feet
 - exactly one large fluffy snow-white fox tail
 
-The tail may overlap the trousers or one leg slightly but must remain fully readable as one tail.
-
 The back view must not contain:
 
 - eyes
@@ -560,60 +585,44 @@ The back view must not contain:
 - mouth
 - front-facing muzzle
 - cat whiskers
-- additional tail
+- additional tails
 - multiple fox tails
-- missing leg
+- missing legs
 - cropped feet
 - dark tail tip
 
-## 16. Reference-Sheet Composition
+## 16. Canonical Reference Composition
 
-Required output:
+The approved reference consists of:
 
 - one portrait-oriented reference sheet
 - exactly four complete Luma views
 - two-by-two visual arrangement
 - balanced spacing
-- consistent scale
-- no overlapping characters
-- no panel labels
-- no decorative framing
+- consistent character scale
+- no overlapping views
+- no labels
 - no developed environment
 
-Required arrangement:
+Binding arrangement:
 
 - upper left: full-body front
 - upper right: full-body three-quarter
 - lower left: full-body side
 - lower right: full-body back
 
-Each view must be large enough to evaluate:
+## 17. Background System
 
-- anatomy
-- proportions
-- clothing
-- ears
-- face
-- muzzle
-- tail
-- feet
-- silhouette
-
-## 17. Background
-
-Required background:
+Canonical reference background:
 
 - plain warm off-white
-- slightly darker or warmer than Luma's snow-white fur
+- slightly warmer or darker than Luma's snow-white fur
 - uniform or nearly uniform
 - free of decorative objects
 
-Allowed:
+Production backgrounds may contain approved minimal environments.
 
-- one minimal soft ground shadow per full-body view
-- one very light separation shadow around the tail where necessary
-
-Do not add:
+The character reference itself must not contain:
 
 - furniture
 - rooms
@@ -626,11 +635,9 @@ Do not add:
 - strong gradients
 - cinematic lighting
 
-Luma must remain clearly visible against the background.
-
 ## 18. Outline and Shading System
 
-Required outlines:
+Binding outlines:
 
 - thick
 - smooth
@@ -640,11 +647,11 @@ Required outlines:
 
 Outer outlines may be slightly thicker than interior lines.
 
-Required shading:
+Binding shading:
 
-- almost none
 - flat or near-flat colors
-- only minimal soft shadow where necessary
+- almost no shading
+- minimal soft shadow only where necessary
 
 Do not use:
 
@@ -660,7 +667,7 @@ Do not use:
 
 ## 19. Continuity Requirements
 
-All four views must preserve the same:
+All production depictions must preserve the canonical:
 
 - head size
 - head shape
@@ -670,7 +677,6 @@ All four views must preserve the same:
 - ear placement
 - eye size
 - eye spacing
-- eyelash accent
 - nose shape
 - muzzle shape
 - fur color
@@ -682,36 +688,35 @@ All four views must preserve the same:
 - arm length
 - leg length
 - foot size
+- paw color
 - tail length
 - tail width
 - tail shape
 - outline thickness
 - shading level
 
-The reference must depict one consistent Luma, not four different interpretations.
+The canonical reference depicts one fixed Luma identity.
+
+Production images may change:
+
+- posture
+- arm position
+- leg position
+- gaze direction
+- facial expression
+- camera angle
+- scene location
+
+Production images must not reinterpret the character design.
 
 ## 20. Prohibited Content
 
-The reference sheet must contain:
+Canonical and production generations must not introduce:
 
-- no text
-- no character name
-- no view labels
-- no arrows
-- no measurements
-- no dimensions
-- no speech bubbles
-- no dialogue
-- no captions
-- no panel numbers
-- no logos
-- no watermarks
-- no signatures
-
-The reference sheet must not contain:
-
-- additional characters
-- duplicate characters within one position
+- character redesign
+- species changes
+- clothing redesign
+- unapproved outfits
 - human hands
 - individual human fingers
 - realistic anatomy
@@ -722,74 +727,136 @@ The reference sheet must not contain:
 - missing tail
 - extra tail
 - multiple fox tails
-- detailed props
-- decorative environments
-- generated typography
+- thin cat-like tail
+- orange or red fox coloring
+- dark ear tips
+- dark tail tip
+- prominent cat whiskers
+- detailed fur texture
+- complex shading
+- generated typography inside production images
 
-## 21. Species Rejection Rules
+Reference and production images must not embed:
 
-Reject the result if Luma resembles:
+- dialogue
+- speech bubbles
+- captions
+- character names
+- panel numbers
+- logos
+- watermarks
+- signatures
 
-- a cat
-- a dog
-- a bear
-- a rabbit
-- a wolf
-- an orange fox
-- a red fox
-- a realistic wild fox
+Text and speech bubbles are added by the rendering system, not by the image-generation model.
 
-Reject the result if:
+## 21. Canonical Production Anchor
 
-- the ears become rounded cat ears
-- the ears become rounded bear ears
-- the tail becomes thin and cat-like
-- the tail becomes orange, red, grey, brown, or dark-tipped
-- cat whiskers become prominent
-- the muzzle becomes completely cat-like
-- the muzzle becomes long and realistic
-- Luma is not clearly snow white
-- Luma becomes child-sized
+All automated Luma generation must use:
+
+Reference ID:
+
+`ref_luma_standard_v2`
+
+Character ID:
+
+`fox_luma_01`
+
+Style ID:
+
+`plain_chubby_comic_v2`
+
+Outfit ID:
+
+`pink_hoodie_dark_trousers_v2`
+
+Storage bucket:
+
+`assets-public`
+
+Storage path:
+
+`canonical/luma/luma_standard_reference_v2.png`
+
+Full storage key:
+
+`assets-public/canonical/luma/luma_standard_reference_v2.png`
+
+Current status:
+
+`approved_canonical`
+
+Production eligibility:
+
+`eligible`
+
+The deprecated reference must never be selected:
+
+`ref_luma_standard_v1`
+
+The deprecated character ID must never be selected:
+
+`cat_luma_01`
+
+## 22. Production Generation Instruction
+
+When generating Luma for a production scene:
+
+- use `ref_luma_standard_v2` as the binding visual identity
+- preserve the exact canonical face system
+- preserve the exact snow-white fur system
+- preserve the pointed fox ears
+- preserve the subtle fox muzzle
+- preserve the compact chubby proportions
+- preserve exactly one large fluffy snow-white fox tail
+- preserve the pink hoodie and dark trousers unless another outfit is formally approved
+- preserve thick rounded outlines
+- preserve minimal shading
+- preserve complete anatomy
+- keep Luma slightly shorter and narrower than Moki
+- keep Luma equally chubby and clearly adult-sized
+
+Scene-specific instructions may control:
+
+- expression
+- pose
+- gaze
+- camera framing
+- interaction with Moki
+- interaction with approved props
+- approved environment
+
+Scene instructions must not override canonical identity.
+
+## 23. Production Rejection Rules
+
+Reject a generated production image if:
+
+- Luma no longer matches the canonical face
 - Luma becomes thin
+- Luma becomes tall
+- Luma becomes child-sized
+- Luma becomes substantially smaller than Moki
+- Luma develops rounded cat ears
+- Luma develops prominent cat whiskers
+- Luma develops a thin cat-like tail
+- Luma develops orange, red, grey, or brown primary fur
+- Luma develops dark ear tips
+- Luma develops a dark tail tip
+- Luma's tail is missing
+- Luma receives multiple tails
+- the hoodie changes color
+- the trousers change color without approval
+- a limb is missing
+- a limb is duplicated
+- a foot is missing
+- human fingers appear
+- realistic fur appears
+- shading becomes substantially more detailed
+- embedded text appears
 
-## 22. Canonical Generation Prompt
+## 24. Canonical Approval Checklist
 
-Create one portrait-oriented canonical full-body turnaround reference sheet for Luma, an original adult female-coded anthropomorphic snow-white fox in the `plain_chubby_comic_v2` style.
-
-Luma must have a large rounded head, soft outward fox cheeks, a compact visibly chubby body, short rounded arms, short rounded legs, simple rounded paws and feet, small black oval eyes, a small pale-pink nose, a small simple curved mouth, soft pink cheek blush, optional tiny eyelash accents, two clearly pointed fox ears with pale-pink inner-ear areas, a subtle fox-like muzzle taper, and exactly one large fluffy snow-white fox tail.
-
-She wears a plain coral-pink or soft-pink hoodie with two short cream or white drawstrings and plain dark-charcoal trousers.
-
-Use thick smooth dark-warm-brown or dark-charcoal outlines, flat or near-flat colors, almost no shading, no realistic fur texture, no detailed anatomy, and a plain warm off-white background that remains visually distinct from her snow-white fur.
-
-Show exactly four complete full-body views of the same character in a two-by-two arrangement:
-
-1. upper left: full-body front view
-2. upper right: full-body three-quarter view
-3. lower left: full-body side view
-4. lower right: full-body back view
-
-Every view must show the complete character from the top of both ears to the bottom of both feet.
-
-Every view must include a complete head, complete torso, both arms, both legs, both feet, complete clothing, and exactly one large fluffy snow-white fox tail.
-
-The front, three-quarter, and side views must preserve the same simple facial construction. The back view must show no facial features.
-
-Maintain identical head shape, fox-ear design, eye construction, pale-pink nose, muzzle shape, snow-white fur color, pink hoodie, dark trousers, chubby body proportions, limb lengths, foot sizes, and fox-tail design across all four views.
-
-The result must feel extremely plain, cute, chubby, iconic, consistent, and easy to reproduce.
-
-Do not include text, names, labels, arrows, measurements, speech bubbles, dialogue, captions, panel numbers, logos, watermarks, signatures, decorative environments, furniture, props, additional characters, human hands, human fingers, missing limbs, extra limbs, missing feet, extra feet, missing tails, extra tails, multiple fox tails, realistic anatomy, realistic fur, large anime eyes, complex shading, or three-dimensional rendering.
-
-Do not crop any head, ear, torso, arm, paw, leg, foot, or tail.
-
-Do not make Luma resemble a cat, dog, bear, rabbit, wolf, orange fox, red fox, realistic wild fox, detailed anime character, or three-dimensional character.
-
-Do not add orange, red, brown, grey, or black primary fur, dark ear tips, dark tail tips, stripes, spots, facial patches, prominent cat whiskers, or a thin cat-like tail.
-
-## 23. Approval Checklist
-
-Before approval, verify:
+The approved canonical reference has passed the following checks.
 
 ### Layout
 
@@ -798,19 +865,19 @@ Before approval, verify:
 - three-quarter in the upper right
 - side in the lower left
 - back in the lower right
-- all views are full-body
+- all views are complete full-body views
 - no portrait-only views
 - no additional views
 
 ### Anatomy
 
-- complete head in every view
-- complete ears in every view
-- complete torso in every view
+- complete heads
+- complete ears
+- complete torsos
 - both arms present
 - both legs present
 - both feet present
-- exactly one fox tail
+- exactly one correct fox tail
 - no missing limbs
 - no additional limbs
 - no missing feet
@@ -826,22 +893,23 @@ Before approval, verify:
 - clearly adult-sized
 - pointed fox ears
 - pale-pink inner ears
-- pale-pink nose
-- soft pink cheek blush
 - small black eyes
+- small dark nose
+- soft pink cheek blush
 - large fluffy snow-white fox tail
+- white paws and feet
 - pink hoodie
 - dark trousers
 
 ### Species Exclusions
 
-- no cat ears
+- no rounded cat ears
 - no cat-like thin tail
 - no prominent cat whiskers
 - no orange fur
 - no red fur
-- no grey fur
-- no brown fur
+- no grey primary fur
+- no brown primary fur
 - no dark ear tips
 - no dark tail tip
 
@@ -850,6 +918,7 @@ Before approval, verify:
 - plain
 - minimal
 - thick outlines
+- flat or near-flat colors
 - almost no shading
 - no realistic fur
 - no complex environment
@@ -866,7 +935,16 @@ Before approval, verify:
 - same tail design
 - same limb proportions
 
-## 24. Approved Output Registration
+### Storage
+
+- required filename used
+- required bucket used
+- required path used
+- uploaded file opens correctly
+- uploaded file matches the approved image
+- storage verification passed
+
+## 25. Canonical Registration
 
 Reference ID:
 
@@ -876,9 +954,17 @@ Filename:
 
 `luma_standard_reference_v2.png`
 
-Required Supabase path:
+Supabase bucket:
+
+`assets-public`
+
+Supabase path:
 
 `canonical/luma/luma_standard_reference_v2.png`
+
+Full storage key:
+
+`assets-public/canonical/luma/luma_standard_reference_v2.png`
 
 Style ID:
 
@@ -896,18 +982,38 @@ Generation status:
 
 `generated`
 
+Formal review status:
+
+`passed`
+
 User approval status:
 
 `approved`
 
+Approval date:
+
+`2026-07-12`
+
 Storage status:
 
-`not_uploaded`
+`uploaded`
+
+Storage verification:
+
+`passed`
+
+Storage verification date:
+
+`2026-07-12`
 
 Current reference status:
 
-`approved_pending_upload`
-
-Final status after successful upload and registration:
-
 `approved_canonical`
+
+Canonical eligibility:
+
+`eligible`
+
+Production eligibility:
+
+`eligible`
