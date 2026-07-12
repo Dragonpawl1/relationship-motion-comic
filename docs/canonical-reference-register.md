@@ -1,7 +1,7 @@
 # Canonical Reference Register – Moki & Luma
 
 Status: active
-Version: 2.0
+Version: 2.1
 Project phase: phase_1
 Active style ID: plain_chubby_comic_v2
 Character system: Moki & Luma v2
@@ -66,6 +66,17 @@ It must not be used.
 The reference is retained only for historical traceability.
 
 It must not be used for production.
+
+### approved_pending_upload
+
+The generated reference has been explicitly approved by the user but has not yet been uploaded and registered in canonical storage.
+
+It must not be used by automated production workflows until:
+
+- the final file has been uploaded
+- the required storage path has been confirmed
+- the register has been updated
+- the status has been changed to `approved_canonical`
 
 ## 3. Active Character System
 
@@ -302,7 +313,7 @@ Historical retention:
 
 `retain_for_traceability`
 
-## 7. Required Moki Reference v2
+## 7. Moki Reference v2
 
 Reference ID:
 
@@ -326,7 +337,7 @@ Outfit ID:
 
 Reference type:
 
-individual canonical character sheet
+individual canonical full-body turnaround sheet
 
 Required filename:
 
@@ -336,56 +347,96 @@ Required Supabase path:
 
 `canonical/moki/moki_standard_reference_v2.png`
 
-Required views:
+Binding layout:
 
-1. front portrait
-2. three-quarter portrait
-3. side profile
-4. full-body front view
+1. full-body front view
+2. full-body three-quarter view
+3. full-body side view
+4. full-body back view
+
+Binding position order:
+
+- front view: upper left
+- three-quarter view: upper right
+- side view: lower left
+- back view: lower right
 
 Required background:
 
 plain warm off-white
 
-Required content:
+Approved visual characteristics:
 
 - orange cat
-- visibly chubby body
+- visibly chubby compact body
 - small black eyes
-- simple forehead markings
-- blue hoodie
+- rounded triangular cat ears
+- cream muzzle
+- simple whiskers
+- simple darker-orange forehead stripes
+- medium-short orange cat tail
+- plain blue hoodie
 - dark trousers
-- orange cat tail
 - thick rounded outlines
 - flat or near-flat colors
 - minimal shading
 
-Forbidden content:
+Approved anatomy conditions:
 
-- text
-- labels
-- character name
-- speech bubbles
-- logos
-- watermarks
-- detailed environment
-- detailed anime eyes
-- human hands
-- realistic anatomy
+- complete head in every view
+- complete torso in every view
+- both arms present
+- both legs present
+- both feet present
+- exactly one tail
+- no cropped body parts
+- no additional limbs
+- no additional tails
+- no human hands
+
+Approved content conditions:
+
+- no text
+- no names
+- no view labels
+- no arrows
+- no measurements
+- no speech bubbles
+- no logos
+- no watermarks
+- no decorative environment
+
+Generation status:
+
+`generated`
+
+User approval status:
+
+`approved`
+
+Storage status:
+
+`not_uploaded`
 
 Current status:
 
-`pending_generation`
+`approved_pending_upload`
 
-Approval status:
+Canonical eligibility:
 
-`not_reviewed`
+`blocked_until_storage_registration`
 
-Generation eligibility:
+Required next action:
 
-`not_yet_canonical`
+Upload the approved image as:
 
-## 8. Required Luma Reference v2
+`canonical/moki/moki_standard_reference_v2.png`
+
+After successful upload and registration, change the current status to:
+
+`approved_canonical`
+
+## 8. Luma Reference v2
 
 Reference ID:
 
@@ -409,7 +460,7 @@ Outfit ID:
 
 Reference type:
 
-individual canonical character sheet
+individual canonical full-body turnaround sheet
 
 Required filename:
 
@@ -419,61 +470,103 @@ Required Supabase path:
 
 `canonical/luma/luma_standard_reference_v2.png`
 
-Required views:
+Binding layout:
 
-1. front portrait
-2. three-quarter portrait
-3. side profile
-4. full-body front view
+1. full-body front view
+2. full-body three-quarter view
+3. full-body side view
+4. full-body back view
+
+Binding position order:
+
+- front view: upper left
+- three-quarter view: upper right
+- side view: lower left
+- back view: lower right
 
 Required background:
 
 plain warm off-white
 
-Required content:
+Approved visual characteristics:
 
 - snow-white fox
-- visibly chubby body
-- pointed fox ears
+- visibly chubby compact body
 - small black eyes
+- pointed fox ears
+- pale-pink inner ears
 - pale-pink nose
-- optional minimal eyelash accents
-- pink hoodie
+- soft pink cheek blush
+- one large fluffy snow-white fox tail
+- plain pink hoodie
 - dark trousers
-- one large snow-white fox tail
 - thick rounded outlines
 - flat or near-flat colors
 - minimal shading
 
-Forbidden content:
+Approved anatomy conditions:
 
-- cat ears
-- thin cat tail
-- orange or red primary fur
-- dark ear tips
-- dark tail tip
-- text
-- labels
-- character name
-- speech bubbles
-- logos
-- watermarks
-- detailed environment
-- detailed anime eyes
-- human hands
-- realistic anatomy
+- complete head in every view
+- complete torso in every view
+- both arms present
+- both legs present
+- both feet present
+- exactly one fox tail
+- no cropped body parts
+- no additional limbs
+- no additional tails
+- no human hands
+
+Approved species conditions:
+
+- clearly readable as a fox
+- no cat-like thin tail
+- no rounded cat ears
+- no orange, red, grey, or brown primary fur
+- no dark ear tips
+- no dark tail tip
+
+Approved content conditions:
+
+- no text
+- no names
+- no view labels
+- no arrows
+- no measurements
+- no speech bubbles
+- no logos
+- no watermarks
+- no decorative environment
+
+Generation status:
+
+`generated`
+
+User approval status:
+
+`approved`
+
+Storage status:
+
+`not_uploaded`
 
 Current status:
 
-`pending_generation`
+`approved_pending_upload`
 
-Approval status:
+Canonical eligibility:
 
-`not_reviewed`
+`blocked_until_storage_registration`
 
-Generation eligibility:
+Required next action:
 
-`not_yet_canonical`
+Upload the approved image as:
+
+`canonical/luma/luma_standard_reference_v2.png`
+
+After successful upload and registration, change the current status to:
+
+`approved_canonical`
 
 ## 9. Required Couple-Scale Reference v2
 
@@ -558,24 +651,33 @@ Forbidden content:
 - detailed furniture
 - complex lighting
 - character redesign
+Generation status:
+
+`generated`
 
 Current status:
 
-`pending_generation`
+`pending_review`
 
 Approval status:
 
-`not_reviewed`
+`not_formally_reviewed`
 
-Generation eligibility:
+Storage status:
 
-`blocked_until_individual_v2_approval`
+`not_uploaded`
+
+Canonical eligibility:
+
+`blocked_until_review_and_storage_registration`
 
 Execution note:
 
 This reference corresponds to the previously planned Step 18.
 
-Step 18 has not yet been executed.
+Step 18 has been executed through generation of the couple-scale v2 sheet.
+
+Formal review and storage registration remain pending.
 
 The couple-scale reference may only be generated after both of the following references are approved:
 
@@ -586,9 +688,9 @@ The couple-scale reference may only be generated after both of the following ref
 
 One approved composite couple-scale sheet may satisfy all three required couple-reference functions when it clearly contains:
 
-- standing scale comparison
-- seated scale comparison
-- standard couple two-shot
+- standing scale comparison: `pending_review`
+- seated scale comparison: `pending_review`
+- standard couple two-shot: `pending_review`
 
 The three functions must be reviewed independently.
 
@@ -733,29 +835,49 @@ Channel configuration updated:
 
 `pending`
 
-Moki generation prompt v2 updated:
-
-`pending`
-
-Luma generation prompt v2 updated:
-
-`pending`
-
-Couple-scale prompt v2 updated:
-
-`pending`
-
 Moki canonical reference v2 generated:
+
+`yes`
+
+Moki canonical reference v2 approved:
+
+`yes`
+
+Moki canonical reference v2 uploaded:
 
 `no`
 
 Luma canonical reference v2 generated:
 
+`yes`
+
+Luma canonical reference v2 approved:
+
+`yes`
+
+Luma canonical reference v2 uploaded:
+
+`no`
+
+Couple-scale reference v2 generated:
+
+`yes`
+
+Couple-scale reference v2 reviewed:
+
+`no`
+
+Couple-scale reference v2 uploaded:
+
 `no`
 
 Step 18 executed:
 
-`no`
+`yes`
+
+Step 18 approval:
+
+`pending_review`
 
 Character freeze:
 
@@ -763,21 +885,12 @@ Character freeze:
 
 ## 17. Binding Reference Summary
 
-Active directional reference:
-
-`ref_style_direction_plain_chubby_v2`
-
-Deprecated canonical references:
-
-- `ref_moki_standard_v1`
-- `ref_luma_standard_v1`
-
-Required new individual references:
+Approved individual references pending upload:
 
 - `ref_moki_standard_v2`
 - `ref_luma_standard_v2`
 
-Required couple reference:
+Generated couple reference pending formal review:
 
 - `ref_couple_scale_v2`
 
