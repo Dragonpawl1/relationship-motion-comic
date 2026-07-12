@@ -688,7 +688,7 @@ Moki: “Maybe because we share it.”
 Conflict level:
 
 ```text
-none_or_emotional_distance_only
+none
 ```
 
 Required ending tone:
