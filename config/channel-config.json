@@ -1,299 +1,368 @@
 {
-  "config_version": "2.2",
+  "config_version": "2.0",
+  "status": "active",
   "project": {
-    "project_name": "relationship-motion-comic",
+    "project_id": "relationship_motion_comic",
     "channel_name": "Moki & Luma",
-    "environment": "dev",
-    "phase": "phase_1",
-    "status": "configured"
-  },
-  "runtime_stack": {
-    "workflow_engine": "make",
-    "story_generation": "openai",
-    "database": "supabase",
-    "asset_storage": "supabase_storage",
-    "video_renderer": "json2video",
-    "publishing_gateway": "zernio"
-  },
-  "market": {
+    "project_phase": "phase_1",
     "language": "en",
-    "target_market": "international",
-    "target_audience_age_min": 18,
-    "target_audience_age_max": 34,
-    "dialogue_language_style": "simple_international_english",
-    "avoid_regional_slang": true
+    "character_system": "Moki & Luma v2",
+    "character_freeze": "not_active"
   },
-  "video": {
-    "format": "short_form_vertical",
-    "width": 1080,
-    "height": 1920,
-    "aspect_ratio": "9:16",
-    "minimum_duration_seconds": 22,
-    "maximum_duration_seconds": 32,
-    "default_scene_count": 4,
-    "minimum_scene_count": 3,
-    "maximum_scene_count": 5,
-    "scene_count_distribution": {
-      "3": 0.1,
-      "4": 0.8,
-      "5": 0.1
-    },
-    "voice_over_enabled": false,
-    "dialogue_format": "speech_bubbles",
-    "background_music_required": true
-  },
-  "characters": {
-    "couple_name": "Moki & Luma",
-    "relationship_type": "established_adult_romantic_couple",
-    "moki": {
-      "display_name": "Moki",
-      "internal_id": "cat_moki_01",
-      "adult": true,
-      "character_type": "male_coded_anthropomorphic_cat",
-      "fur_color_id": "vivid_warm_amber_orange",
-      "body_profile": "soft_rounded_slightly_broader",
-      "outfits": {
-        "standard": "blue_hoodie_neutral_trousers",
-        "sleepwear": "dark_blue_pajama_shirt",
-        "bathroom": "blue_waist_towel"
-      },
-      "personality_tags": [
-        "caring",
-        "patient",
-        "slightly_clumsy",
-        "emotionally_warm",
-        "playful",
-        "occasionally_cheeky"
-      ]
-    },
-    "luma": {
-      "display_name": "Luma",
-      "internal_id": "cat_luma_01",
-      "adult": true,
-      "character_type": "female_coded_anthropomorphic_cat",
-      "fur_color_id": "warm_soft_ivory",
-      "body_profile": "soft_rounded_slightly_smaller",
-      "outfits": {
-        "standard": "pink_hoodie_neutral_trousers",
-        "sleepwear": "soft_pink_pajama_shirt",
-        "bathroom": "soft_pink_chest_towel"
-      },
-      "personality_tags": [
-        "expressive",
-        "playful",
-        "loving",
-        "slightly_dramatic",
-        "emotionally_direct",
-        "confidently_cheeky"
-      ]
-    }
-  },
-  "locations": {
-    "version": "v1",
-    "allowed": [
-      "bedroom",
-      "living_room",
-      "kitchen",
-      "car",
-      "bathroom"
-    ]
-  },
-  "content_distribution": {
-    "distribution_window_videos": 10,
-    "target_counts_per_window": {
-      "sweet_everyday": 4,
-      "cheeky_romantic": 3,
-      "light_misunderstanding": 3
-    },
-    "fallback_weights": {
-      "sweet_everyday": 0.4,
-      "cheeky_romantic": 0.3,
-      "light_misunderstanding": 0.3
-    },
-    "conflict_required": false
-  },
-  "story_categories": {
-    "allowed": [
-      "sweet_everyday",
-      "cheeky_romantic",
-      "light_misunderstanding"
-    ],
-    "default_category": "sweet_everyday"
-  },
-  "story_rules": {
-    "primary_goal": "relatable_established_couple_moment",
-    "audience_reaction_goal": "that_is_exactly_us",
-    "complex_plot_required": false,
-    "hook_required": true,
-    "conflict_required": false,
-    "positive_ending_required": true,
-    "final_emotional_states_required": [
-      "affectionate",
-      "playful",
-      "safe",
-      "connected"
-    ],
-    "allowed_ending_types": [
-      "kiss",
-      "hug",
-      "cuddle",
-      "shared_laughter",
-      "playful_comeback",
-      "cheeky_reply",
-      "affectionate_smile",
-      "apology_and_hug",
-      "romantic_reveal",
-      "loving_surrender",
-      "mutual_blushing",
-      "emotional_reassurance",
-      "falling_asleep_together"
-    ]
-  },
-  "dialogue": {
-    "language": "en",
-    "preferred_bubbles_per_scene": 1,
-    "maximum_bubbles_per_scene": 2,
-    "preferred_words_per_bubble_min": 3,
-    "preferred_words_per_bubble_max": 12,
-    "long_monologues_allowed": false,
-    "explicit_sexual_wording_allowed": false,
-    "cruel_insults_allowed": false
-  },
-  "visual_style": {
-    "style_id": "bright_plain_comic_v1",
-    "style_status": "approved_for_canonical_reference_generation",
-    "rendering_mode": "bright_plain_digital_comic",
-    "photorealism": false,
-    "realistic_3d_rendering": false,
-    "character_design": "cute_adult_anthropomorphic_cats",
-    "shape_language": "soft_rounded",
-    "linework": "clean_readable_outlines",
-    "shading": "soft_cel_shading",
-    "color_direction": "vivid_saturated_warm",
-    "facial_expression_priority": "high",
-    "mobile_readability_priority": "high",
-    "speech_bubble_space_required": true,
-    "production_images_include_text": false,
-    "production_images_include_speech_bubbles": false,
-    "original_character_design_required": true,
-    "copy_existing_character_ip_allowed": false
-  },
-  "motion": {
-    "phase_1_complexity": "static_or_light",
-    "default_motion": "slow_zoom_in",
-    "fallback_motion_order": [
-      "static",
-      "slow_zoom_in",
-      "slow_zoom_out"
-    ],
-    "allowed_level_1_motion": [
-      "static",
-      "slow_zoom_in",
-      "slow_zoom_out",
-      "slow_pan_left",
-      "slow_pan_right",
-      "slow_pan_up",
-      "slow_pan_down",
-      "short_reaction_shake"
-    ],
-    "allowed_level_2_motion": [
-      "bathroom_steam",
-      "kitchen_steam",
-      "moving_car_background",
-      "subtle_car_bounce",
-      "curtain_movement",
-      "light_screen_glow",
-      "subtle_light_change",
-      "small_blanket_overlay"
-    ],
-    "allowed_level_3_sequences": [
-      "short_kiss_sequence",
-      "short_hug_sequence",
-      "surprised_reaction_sequence",
-      "embarrassed_reaction_sequence",
-      "playful_lean_sequence",
-      "blanket_pull_sequence"
-    ],
-    "complex_character_animation_allowed": false,
-    "character_rigging_allowed": false,
-    "lip_sync_allowed": false,
-    "walking_cycles_allowed": false,
-    "renderer_may_invent_missing_motion": false
-  },
-  "transitions": {
-    "default": "hard_cut",
-    "allowed": [
-      "hard_cut",
-      "short_fade",
-      "short_crossfade",
-      "quick_zoom_transition"
-    ],
-    "minimum_duration_seconds": 0.15,
-    "maximum_duration_seconds": 0.5
-  },
-  "intimacy": {
-    "content_level": "cheeky_romantic_non_explicit",
-    "adult_characters_only": true,
-    "clear_consent_required": true,
-    "mutual_attraction_required": true,
-    "emotionally_safe_required": true,
-    "implied_intimacy_allowed": true,
-    "kissing_allowed": true,
-    "hugging_allowed": true,
-    "cuddling_allowed": true,
-    "playful_staring_allowed": true,
-    "towels_allowed": true,
-    "pajamas_allowed": true,
-    "blankets_allowed": true,
-    "bathroom_steam_allowed": true,
-    "visible_nudity_allowed": false,
-    "explicit_body_details_allowed": false,
-    "explicit_sexual_actions_allowed": false,
-    "explicit_sexual_dialogue_allowed": false,
-    "coercion_allowed": false,
-    "serious_voyeurism_allowed": false
-  },
-  "music": {
-    "commercial_license_required": true,
-    "background_loop_required": true,
-    "platform_music_library_dependency": false,
-    "optional_sound_effects_enabled": false
-  },
-  "publishing": {
-    "targets": [
+  "platforms": {
+    "active": [
       "tiktok",
       "instagram_reels",
       "youtube_shorts"
     ],
-    "automatic_publishing_enabled": false,
-    "development_visibility": "private_or_unlisted",
-    "production_visibility": "public",
-    "ai_labeling_prepared": true
+    "master_video_format": {
+      "width_px": 1080,
+      "height_px": 1920,
+      "aspect_ratio": "9:16"
+    }
   },
-  "content_boundaries": {
-    "real_persons_allowed": false,
-    "minors_allowed": false,
-    "underage_appearing_characters_allowed": false,
-    "violence_allowed": false,
-    "abuse_allowed": false,
-    "stalking_allowed": false,
-    "confirmed_cheating_allowed": false,
-    "toxic_relationship_glorification_allowed": false,
-    "explicit_sexual_content_allowed": false,
-    "self_harm_allowed": false,
-    "hate_content_allowed": false,
-    "medical_claims_allowed": false,
-    "dangerous_challenges_allowed": false,
-    "dark_endings_allowed": false,
-    "unresolved_conflict_allowed": false
+  "visual_style": {
+    "active_style_id": "plain_chubby_comic_v2",
+    "status": "approved_for_canonical_reference_v2_generation",
+    "deprecated_style_ids": [
+      "bright_plain_comic_v1"
+    ],
+    "required_traits": [
+      "plain",
+      "minimal",
+      "chubby",
+      "rounded",
+      "thick_clean_outlines",
+      "small_black_eyes",
+      "flat_or_near_flat_colors",
+      "minimal_shading",
+      "minimal_background_detail",
+      "mobile_readable"
+    ]
   },
-  "system_priorities": [
-    "consistency_over_complexity",
-    "automation_over_manual_work",
-    "scalability_over_single_perfect_video",
-    "relatability_over_complicated_storytelling",
-    "readability_over_motion",
-    "reliability_over_additional_features",
-    "validation_before_scaling"
-  ]
+  "characters": {
+    "moki": {
+      "character_id": "cat_moki_01",
+      "species": "anthropomorphic_orange_cat",
+      "adult_coded": true,
+      "body_type": "chubby_compact",
+      "relative_scale": 1.0,
+      "primary_fur_color": "warm_vivid_orange",
+      "eye_style": "small_black_oval",
+      "standard_outfit_id": "blue_hoodie_dark_trousers_v2",
+      "canonical_reference_id": "ref_moki_standard_v2",
+      "canonical_reference_status": "pending_generation",
+      "deprecated_reference_ids": [
+        "ref_moki_standard_v1"
+      ]
+    },
+    "luma": {
+      "character_id": "fox_luma_01",
+      "species": "anthropomorphic_snow_white_fox",
+      "adult_coded": true,
+      "body_type": "chubby_compact",
+      "relative_scale": 0.94,
+      "primary_fur_color": "snow_white",
+      "eye_style": "small_black_oval",
+      "standard_outfit_id": "pink_hoodie_dark_trousers_v2",
+      "canonical_reference_id": "ref_luma_standard_v2",
+      "canonical_reference_status": "pending_generation",
+      "deprecated_character_ids": [
+        "cat_luma_01"
+      ],
+      "deprecated_reference_ids": [
+        "ref_luma_standard_v1"
+      ]
+    }
+  },
+  "canonical_references": {
+    "directional_reference": {
+      "reference_id": "ref_style_direction_plain_chubby_v2",
+      "status": "approved_directional",
+      "canonical_eligibility": "directional_only"
+    },
+    "required_individual_references": [
+      "ref_moki_standard_v2",
+      "ref_luma_standard_v2"
+    ],
+    "required_couple_reference": "ref_couple_scale_v2",
+    "couple_reference_status": "blocked_until_individual_v2_approval",
+    "character_freeze_requirements": [
+      "ref_moki_standard_v2",
+      "ref_luma_standard_v2",
+      "ref_couple_scale_v2:standing_scale_comparison",
+      "ref_couple_scale_v2:seated_scale_comparison",
+      "ref_couple_scale_v2:standard_couple_two_shot"
+    ]
+  },
+  "content": {
+    "primary_category_distribution": {
+      "sweet_everyday": 0.4,
+      "cheeky_romantic": 0.3,
+      "light_misunderstanding": 0.3
+    },
+    "temporary_long_distance": {
+      "enabled": true,
+      "classification": "cross_category_secondary_tag",
+      "secondary_tag_id": "temporary_long_distance",
+      "minimum_share": 0.05,
+      "maximum_share": 0.1,
+      "is_primary_category": false
+    },
+    "story_duration_seconds": {
+      "minimum": 22,
+      "default": 26,
+      "maximum": 32
+    },
+    "scene_count": {
+      "minimum": 3,
+      "default": 4,
+      "maximum": 5
+    },
+    "positive_ending_required": true,
+    "adult_established_couple_context_required": true,
+    "dialogue": {
+      "language": "en",
+      "preferred_words_per_bubble_minimum": 2,
+      "preferred_words_per_bubble_maximum": 10,
+      "hard_preferred_words_per_bubble_maximum": 12,
+      "preferred_bubbles_per_scene_minimum": 0,
+      "preferred_bubbles_per_scene_maximum": 2,
+      "preferred_total_bubbles_for_four_scenes_minimum": 4,
+      "preferred_total_bubbles_for_four_scenes_maximum": 7
+    }
+  },
+  "approved_story_archetypes": {
+    "waiting_by_the_door": {
+      "recommended_primary_categories": [
+        "sweet_everyday",
+        "light_misunderstanding"
+      ],
+      "secondary_tags": [
+        "waiting",
+        "reunion",
+        "domestic",
+        "workday",
+        "travel",
+        "physical_affection"
+      ],
+      "conflict_level": "very_light",
+      "conflict_type": "timing_mismatch",
+      "resolution_type": "reunion",
+      "ending_tone": "affectionate_reunion",
+      "location_ids": [
+        "apartment_entrance",
+        "front_door_interior",
+        "simple_hallway",
+        "hotel_room_entrance"
+      ],
+      "prop_ids": [
+        "simple_clock",
+        "phone",
+        "keys",
+        "simple_bag",
+        "snack_bag",
+        "small_gift"
+      ]
+    },
+    "stealing_the_warm_sofa_spot": {
+      "recommended_primary_categories": [
+        "cheeky_romantic",
+        "light_misunderstanding"
+      ],
+      "secondary_tags": [
+        "sofa",
+        "cozy",
+        "domestic",
+        "playful",
+        "physical_affection",
+        "shared_routine"
+      ],
+      "conflict_level": "very_light",
+      "conflict_type": "shared_space_dispute",
+      "resolution_type": "making_room",
+      "ending_tone": "cozy_affection",
+      "location_ids": [
+        "living_room_sofa",
+        "simple_couch",
+        "bedroom_seating_area"
+      ],
+      "prop_ids": [
+        "blanket",
+        "pillow",
+        "mug",
+        "remote_control",
+        "snack_bowl"
+      ]
+    },
+    "shared_moon_long_distance": {
+      "recommended_primary_categories": [
+        "sweet_everyday"
+      ],
+      "required_secondary_tags": [
+        "temporary_long_distance"
+      ],
+      "secondary_tags": [
+        "nighttime",
+        "message",
+        "romantic",
+        "emotional_reassurance",
+        "travel",
+        "phone_interaction"
+      ],
+      "conflict_level": "none",
+      "conflict_type": "temporary_distance",
+      "resolution_type": "reassuring_message",
+      "ending_tone": "romantic_reassurance",
+      "location_ids": [
+        "moki_night_window",
+        "luma_night_window",
+        "simple_hotel_room",
+        "temporary_remote_room",
+        "moon_view"
+      ],
+      "prop_ids": [
+        "phone",
+        "mug",
+        "pillow",
+        "simple_curtain",
+        "small_travel_bag"
+      ],
+      "same_moon_visual_required": true
+    }
+  },
+  "taxonomy": {
+    "approved_primary_category_ids": [
+      "sweet_everyday",
+      "cheeky_romantic",
+      "light_misunderstanding"
+    ],
+    "approved_scene_function_ids": [
+      "setup",
+      "development",
+      "turn",
+      "reaction",
+      "resolution"
+    ],
+    "approved_conflict_level_ids": [
+      "none",
+      "very_light",
+      "light"
+    ],
+    "approved_ending_tone_ids": [
+      "warm",
+      "cozy",
+      "romantic",
+      "playful",
+      "reassuring",
+      "affectionate",
+      "cheeky_affectionate",
+      "quietly_emotional",
+      "affectionate_reunion",
+      "cozy_affection",
+      "romantic_reassurance"
+    ]
+  },
+  "production_images": {
+    "width_px": 1080,
+    "height_px": 1920,
+    "aspect_ratio": "9:16",
+    "one_image_per_scene": true,
+    "characters_are_primary_focus": true,
+    "negative_space_for_speech_bubbles_required": true,
+    "embedded_text_forbidden": true,
+    "forbidden_embedded_elements": [
+      "speech_bubbles",
+      "dialogue",
+      "captions",
+      "panel_numbers",
+      "character_names",
+      "logos",
+      "watermarks",
+      "generated_text"
+    ],
+    "concept_comic_allowed_for_review_only": true,
+    "concept_comic_allowed_as_final_video_asset": false
+  },
+  "backgrounds": {
+    "complexity": "plain_minimal",
+    "maximum_important_props_per_scene": 3,
+    "allowed_background_situations": [
+      "front_door_or_apartment_entrance",
+      "simple_hallway",
+      "simple_sofa",
+      "simple_bedroom",
+      "simple_bed",
+      "simple_kitchen",
+      "simple_bathroom",
+      "simple_car_interior",
+      "simple_cafe",
+      "park_bench",
+      "train_platform",
+      "simple_hotel_room",
+      "simple_nighttime_window",
+      "simple_moonlit_sky",
+      "two_matching_remote_rooms"
+    ]
+  },
+  "motion": {
+    "supported": [
+      "static_hold",
+      "slow_zoom",
+      "slow_pan",
+      "slight_shake",
+      "fade",
+      "crossfade",
+      "two_frame_reaction",
+      "simple_blush_change",
+      "simple_eye_close_change",
+      "minimal_environmental_overlay"
+    ],
+    "unsupported": [
+      "lip_sync",
+      "character_rigging",
+      "realistic_walking",
+      "full_body_animation",
+      "complex_hand_animation",
+      "vehicle_animation",
+      "crowd_animation",
+      "realistic_physics",
+      "advanced_camera_motion"
+    ]
+  },
+  "generation_guards": {
+    "blocked_style_ids": [
+      "bright_plain_comic_v1"
+    ],
+    "blocked_character_ids": [
+      "cat_luma_01"
+    ],
+    "blocked_reference_ids": [
+      "ref_moki_standard_v1",
+      "ref_luma_standard_v1"
+    ],
+    "reject_if_unapproved_outfit_required": true,
+    "reject_if_unapproved_asset_required": true,
+    "reject_if_positive_ending_missing": true,
+    "reject_if_scene_count_outside_range": true,
+    "reject_if_complex_animation_required": true,
+    "reject_if_embedded_text_requested": true
+  },
+  "migration_status": {
+    "decision_log": "completed",
+    "visual_style_lock": "completed",
+    "character_design_spec": "completed",
+    "character_brief": "completed",
+    "content_bible": "completed",
+    "story_taxonomy": "completed",
+    "canonical_reference_register": "completed",
+    "channel_config": "completed_with_this_commit",
+    "moki_prompt_v2": "pending",
+    "luma_prompt_v2": "pending",
+    "couple_scale_prompt_v2": "pending",
+    "moki_reference_v2_generated": false,
+    "luma_reference_v2_generated": false,
+    "step_18_executed": false,
+    "character_freeze": "not_active"
+  }
 }
