@@ -1,5 +1,5 @@
 {
-  "config_version": "2.0",
+  "config_version": "2.1",
   "status": "active",
   "project": {
     "project_id": "relationship_motion_comic",
@@ -51,7 +51,10 @@
       "eye_style": "small_black_oval",
       "standard_outfit_id": "blue_hoodie_dark_trousers_v2",
       "canonical_reference_id": "ref_moki_standard_v2",
-      "canonical_reference_status": "pending_generation",
+      "canonical_reference_generation_status": "generated",
+      "canonical_reference_approval_status": "approved",
+      "canonical_reference_storage_status": "not_uploaded",
+      "canonical_reference_status": "approved_pending_upload",
       "deprecated_reference_ids": [
         "ref_moki_standard_v1"
       ]
@@ -66,7 +69,10 @@
       "eye_style": "small_black_oval",
       "standard_outfit_id": "pink_hoodie_dark_trousers_v2",
       "canonical_reference_id": "ref_luma_standard_v2",
-      "canonical_reference_status": "pending_generation",
+      "canonical_reference_generation_status": "generated",
+      "canonical_reference_approval_status": "approved",
+      "canonical_reference_storage_status": "not_uploaded",
+      "canonical_reference_status": "approved_pending_upload",
       "deprecated_character_ids": [
         "cat_luma_01"
       ],
@@ -81,18 +87,50 @@
       "status": "approved_directional",
       "canonical_eligibility": "directional_only"
     },
-    "required_individual_references": [
-      "ref_moki_standard_v2",
-      "ref_luma_standard_v2"
-    ],
-    "required_couple_reference": "ref_couple_scale_v2",
-    "couple_reference_status": "blocked_until_individual_v2_approval",
+    "individual_references": {
+      "ref_moki_standard_v2": {
+        "character_id": "cat_moki_01",
+        "generation_status": "generated",
+        "approval_status": "approved",
+        "storage_status": "not_uploaded",
+        "current_status": "approved_pending_upload",
+        "canonical_eligibility": "blocked_until_storage_registration",
+        "required_filename": "moki_standard_reference_v2.png",
+        "required_storage_path": "canonical/moki/moki_standard_reference_v2.png"
+      },
+      "ref_luma_standard_v2": {
+        "character_id": "fox_luma_01",
+        "generation_status": "generated",
+        "approval_status": "approved",
+        "storage_status": "not_uploaded",
+        "current_status": "approved_pending_upload",
+        "canonical_eligibility": "blocked_until_storage_registration",
+        "required_filename": "luma_standard_reference_v2.png",
+        "required_storage_path": "canonical/luma/luma_standard_reference_v2.png"
+      }
+    },
+    "couple_reference": {
+      "reference_id": "ref_couple_scale_v2",
+      "generation_status": "generated",
+      "approval_status": "not_formally_reviewed",
+      "storage_status": "not_uploaded",
+      "current_status": "pending_review",
+      "canonical_eligibility": "blocked_until_review_and_storage_registration",
+      "required_filename": "couple_scale_reference_v2.png",
+      "required_storage_path": "canonical/couple/couple_scale_reference_v2.png",
+      "function_status": {
+        "standing_scale_comparison": "pending_review",
+        "standard_couple_two_shot": "pending_review",
+        "seated_scale_comparison": "pending_review"
+      }
+    },
     "character_freeze_requirements": [
-      "ref_moki_standard_v2",
-      "ref_luma_standard_v2",
-      "ref_couple_scale_v2:standing_scale_comparison",
-      "ref_couple_scale_v2:seated_scale_comparison",
-      "ref_couple_scale_v2:standard_couple_two_shot"
+      "ref_moki_standard_v2:approved_canonical",
+      "ref_luma_standard_v2:approved_canonical",
+      "ref_couple_scale_v2:standing_scale_comparison:approved",
+      "ref_couple_scale_v2:standard_couple_two_shot:approved",
+      "ref_couple_scale_v2:seated_scale_comparison:approved",
+      "ref_couple_scale_v2:approved_canonical"
     ]
   },
   "content": {
@@ -341,6 +379,10 @@
       "ref_moki_standard_v1",
       "ref_luma_standard_v1"
     ],
+    "allowed_canonical_reference_statuses_for_automated_production": [
+      "approved_canonical"
+    ],
+    "reject_if_reference_status_not_allowed": true,
     "reject_if_unapproved_outfit_required": true,
     "reject_if_unapproved_asset_required": true,
     "reject_if_positive_ending_missing": true,
@@ -357,12 +399,20 @@
     "story_taxonomy": "completed",
     "canonical_reference_register": "completed",
     "channel_config": "completed_with_this_commit",
-    "moki_prompt_v2": "pending",
-    "luma_prompt_v2": "pending",
-    "couple_scale_prompt_v2": "pending",
-    "moki_reference_v2_generated": false,
-    "luma_reference_v2_generated": false,
-    "step_18_executed": false,
+    "moki_prompt_v2": "completed",
+    "luma_prompt_v2": "completed",
+    "couple_scale_prompt_v2": "completed",
+    "moki_reference_v2_generated": true,
+    "moki_reference_v2_approved": true,
+    "moki_reference_v2_uploaded": false,
+    "luma_reference_v2_generated": true,
+    "luma_reference_v2_approved": true,
+    "luma_reference_v2_uploaded": false,
+    "couple_scale_reference_v2_generated": true,
+    "couple_scale_reference_v2_reviewed": false,
+    "couple_scale_reference_v2_uploaded": false,
+    "step_18_executed": true,
+    "step_18_approval": "pending_review",
     "character_freeze": "not_active"
   }
 }
