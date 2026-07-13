@@ -1,5 +1,5 @@
 {
-  "config_version": "2.5",
+  "config_version": "2.6",
   "status": "development",
   "last_updated": "2026-07-13",
   "project": {
@@ -11,15 +11,12 @@
     "character_freeze": "active",
     "canonical_system_status": "active",
     "story_contract_status": "completed",
+    "database_model_status": "completed_schema_not_applied",
     "automation_deployment_status": "not_deployed",
-    "runtime_production_status": "canonical_and_story_contract_ready_automation_not_deployed"
+    "runtime_production_status": "canonical_story_and_database_contracts_ready_automation_not_deployed"
   },
   "platforms": {
-    "active": [
-      "tiktok",
-      "instagram_reels",
-      "youtube_shorts"
-    ],
+    "active": ["tiktok", "instagram_reels", "youtube_shorts"],
     "master_video_format": {
       "width_px": 1080,
       "height_px": 1920,
@@ -29,9 +26,7 @@
   "visual_style": {
     "active_style_id": "plain_chubby_comic_v2",
     "status": "approved_canonical_active",
-    "deprecated_style_ids": [
-      "bright_plain_comic_v1"
-    ],
+    "deprecated_style_ids": ["bright_plain_comic_v1"],
     "required_traits": [
       "plain",
       "minimal",
@@ -97,10 +92,7 @@
       "production_eligibility": "eligible"
     },
     "ref_couple_scale_v2": {
-      "character_ids": [
-        "cat_moki_01",
-        "fox_luma_01"
-      ],
+      "character_ids": ["cat_moki_01", "fox_luma_01"],
       "filename": "couple_scale_reference_v2.png",
       "storage_bucket": "assets-public",
       "storage_path": "canonical/couple/couple_scale_reference_v2.png",
@@ -126,10 +118,7 @@
     "status": "active",
     "activated_on": "2026-07-13",
     "frozen_style_id": "plain_chubby_comic_v2",
-    "frozen_character_ids": [
-      "cat_moki_01",
-      "fox_luma_01"
-    ],
+    "frozen_character_ids": ["cat_moki_01", "fox_luma_01"],
     "frozen_reference_ids": [
       "ref_moki_standard_v2",
       "ref_luma_standard_v2",
@@ -155,16 +144,8 @@
       "maximum_share": 0.1,
       "is_primary_category": false
     },
-    "story_duration_seconds": {
-      "minimum": 22,
-      "default": 26,
-      "maximum": 32
-    },
-    "scene_count": {
-      "minimum": 3,
-      "default": 4,
-      "maximum": 5
-    },
+    "story_duration_seconds": {"minimum": 22, "default": 26, "maximum": 32},
+    "scene_count": {"minimum": 3, "default": 4, "maximum": 5},
     "positive_ending_required": true,
     "adult_established_couple_context_required": true,
     "dialogue": {
@@ -178,32 +159,22 @@
   },
   "approved_story_archetypes": {
     "waiting_by_the_door": {
-      "permitted_primary_categories": [
-        "sweet_everyday",
-        "light_misunderstanding"
-      ],
+      "permitted_primary_categories": ["sweet_everyday", "light_misunderstanding"],
       "conflict_level": "very_light",
       "conflict_type": "timing_mismatch",
       "resolution_type": "reunion",
       "ending_tone": "affectionate_reunion"
     },
     "stealing_the_warm_sofa_spot": {
-      "permitted_primary_categories": [
-        "cheeky_romantic",
-        "light_misunderstanding"
-      ],
+      "permitted_primary_categories": ["cheeky_romantic", "light_misunderstanding"],
       "conflict_level": "very_light",
       "conflict_type": "shared_space_dispute",
       "resolution_type": "making_room",
       "ending_tone": "cozy_affection"
     },
     "shared_moon_long_distance": {
-      "permitted_primary_categories": [
-        "sweet_everyday"
-      ],
-      "required_secondary_tags": [
-        "temporary_long_distance"
-      ],
+      "permitted_primary_categories": ["sweet_everyday"],
+      "required_secondary_tags": ["temporary_long_distance"],
       "conflict_level": "none",
       "conflict_type": "temporary_distance",
       "resolution_type": "reassuring_message",
@@ -224,11 +195,7 @@
       "reaction",
       "resolution"
     ],
-    "approved_conflict_level_ids": [
-      "none",
-      "very_light",
-      "light"
-    ]
+    "approved_conflict_level_ids": ["none", "very_light", "light"]
   },
   "story_contract": {
     "status": "completed",
@@ -254,6 +221,26 @@
     "novelty_validation_required": true,
     "canonical_reference_order_required": true,
     "contract_audit": "passed"
+  },
+  "database_model": {
+    "status": "completed_schema_not_applied",
+    "config_version": "1.0",
+    "provider": "supabase_postgresql",
+    "schema_path": "sql/schema.sql",
+    "config_path": "config/database-config.json",
+    "canonical_seed_path": "sql/seed_canonical_assets.sql",
+    "verification_path": "sql/verify_wp07.sql",
+    "static_validator_path": "tests/wp07/validate_data_model.py",
+    "documentation_path": "docs/wp07-supabase-data-model.md",
+    "architecture_addendum_path": "docs/architecture-wp07-addendum.md",
+    "decision_addendum_path": "docs/decision-log-wp07-addendum.md",
+    "audit_path": "docs/wp07-data-model-audit.md",
+    "table_count": 15,
+    "row_level_security": "enabled_in_schema",
+    "anon_access": "none",
+    "public_publish_state_available": false,
+    "supabase_deployment_status": "not_applied",
+    "runtime_validation_status": "pending_after_apply"
   },
   "production_images": {
     "width_px": 1080,
@@ -289,11 +276,7 @@
       "simple_eye_close_change",
       "minimal_environmental_overlay"
     ],
-    "supported_transitions": [
-      "cut",
-      "crossfade",
-      "fade"
-    ],
+    "supported_transitions": ["cut", "crossfade", "fade"],
     "unsupported": [
       "lip_sync",
       "character_rigging",
@@ -307,24 +290,15 @@
     ]
   },
   "generation_guards": {
-    "blocked_style_ids": [
-      "bright_plain_comic_v1"
-    ],
-    "blocked_character_ids": [
-      "cat_luma_01"
-    ],
-    "blocked_reference_ids": [
-      "ref_moki_standard_v1",
-      "ref_luma_standard_v1"
-    ],
+    "blocked_style_ids": ["bright_plain_comic_v1"],
+    "blocked_character_ids": ["cat_luma_01"],
+    "blocked_reference_ids": ["ref_moki_standard_v1", "ref_luma_standard_v1"],
     "required_canonical_reference_ids": [
       "ref_moki_standard_v2",
       "ref_luma_standard_v2",
       "ref_couple_scale_v2"
     ],
-    "allowed_canonical_reference_statuses_for_automated_production": [
-      "approved_canonical"
-    ],
+    "allowed_canonical_reference_statuses_for_automated_production": ["approved_canonical"],
     "require_storage_verification_passed": true,
     "require_character_freeze_active": true,
     "reject_if_reference_status_not_allowed": true,
@@ -347,8 +321,11 @@
     "development_mode": true,
     "public_publishing_allowed": false,
     "current_gate_status": "blocked_pending_e2e_validation",
-    "binding_decision": "Decision 033",
-    "decision_path": "docs/decision-log-wp06-addendum.md",
+    "binding_decision": "Decision 033 and Decision 040",
+    "decision_paths": [
+      "docs/decision-log-wp06-addendum.md",
+      "docs/decision-log-wp07-addendum.md"
+    ],
     "allowed_development_modes": [
       "private",
       "unlisted",
@@ -364,13 +341,15 @@
       "platform_post_id_persistence_active",
       "retry_and_failure_paths_validated"
     ],
+    "database_private_approval_guard": "PRIVATE_TEST_APPROVAL_REQUIRED",
     "final_public_publishing_blocker": "wp10_private_end_to_end_test"
   },
   "workflow_activation": {
     "canonical_asset_selection": "enabled",
     "character_freeze_enforcement": "enabled",
     "story_generation_contract": "completed",
-    "story_generation_runtime": "configured_pending_wp09",
+    "database_schema": "completed_not_applied",
+    "story_generation_runtime": "configured_pending_wp07_apply_and_wp09",
     "scene_image_generation": "configured_pending_wp09",
     "video_rendering": "configured_pending_wp08_wp09",
     "social_publishing": "blocked_pending_e2e_validation",
@@ -380,7 +359,7 @@
   "work_package_status": {
     "WP05": "completed",
     "WP06": "completed",
-    "WP07": "pending_supabase_data_model",
+    "WP07": "completed_schema_not_applied",
     "WP08": "pending_json2video_template",
     "WP09": "pending_make_automation",
     "WP10": "pending_private_end_to_end_test",
@@ -389,13 +368,14 @@
   "migration_status": {
     "main_decision_log": "completed_through_WP05",
     "wp06_decision_addendum": "active",
+    "wp07_decision_addendum": "active",
     "visual_style_lock": "active_canonical",
     "character_design_spec": "approved_canonical_frozen",
     "character_brief": "completed",
     "content_bible": "wp06_reconciled",
     "story_taxonomy": "completed",
     "canonical_reference_register": "active",
-    "channel_config": "wp06_reconciled",
+    "channel_config": "wp07_reconciled",
     "moki_prompt_v2": "active_canonical",
     "luma_prompt_v2": "active_canonical",
     "couple_scale_prompt_v2": "active_canonical",
@@ -414,6 +394,13 @@
     "wp06_story_validator": "completed",
     "wp06_story_contract_audit": "passed",
     "parallel_placeholder_contracts": "removed",
+    "wp07_database_config": "completed_schema_not_applied",
+    "wp07_relational_schema": "completed",
+    "wp07_canonical_asset_seed": "completed",
+    "wp07_transactional_verification": "ready_not_run",
+    "wp07_static_validator": "completed_not_run_in_ci",
+    "wp07_data_model_audit": "passed_repository_review",
+    "supabase_schema_application": "pending_manual_application",
     "automated_production": "not_deployed",
     "public_publishing": "blocked_pending_e2e_validation"
   }
