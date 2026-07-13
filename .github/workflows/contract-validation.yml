@@ -1,0 +1,112 @@
+name: Contract validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wp06-story-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install WP06 validator dependency
+        run: pip install -r tests/wp06/requirements.txt
+
+      - name: Validate WP06 story contract
+        run: python tests/wp06/validate_story_contract.py
+
+  wp07-static-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate WP07 repository contract
+        run: python tests/wp07/validate_data_model.py
+
+  wp07-postgresql-contract:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: relationship_motion_comic_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d relationship_motion_comic_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: relationship_motion_comic_test
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Supabase-compatible database roles and auth schema
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          create schema if not exists auth;
+          create schema if not exists extensions;
+
+          do $$
+          begin
+            if not exists (select 1 from pg_roles where rolname = 'anon') then
+              create role anon nologin;
+            end if;
+            if not exists (select 1 from pg_roles where rolname = 'authenticated') then
+              create role authenticated nologin;
+            end if;
+            if not exists (select 1 from pg_roles where rolname = 'service_role') then
+              create role service_role nologin bypassrls;
+            end if;
+          end;
+          $$;
+
+          create table if not exists auth.users (
+            id uuid primary key
+          );
+
+          create or replace function auth.uid()
+          returns uuid
+          language sql
+          stable
+          as $$
+            select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+          $$;
+          SQL
+
+      - name: Apply WP07 schema
+        run: psql -v ON_ERROR_STOP=1 -f sql/schema.sql
+
+      - name: Seed canonical asset registry
+        run: psql -v ON_ERROR_STOP=1 -f sql/seed_canonical_assets.sql
+
+      - name: Run transactional WP07 verification
+        run: psql -v ON_ERROR_STOP=1 -f sql/verify_wp07.sql
