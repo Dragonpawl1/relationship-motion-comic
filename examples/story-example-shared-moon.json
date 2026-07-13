@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "story_id": "story_shared_moon_long_distance_pilot_001",
+  "status": "generated",
+  "language": "en",
+  "title": "Same Moon",
+  "logline": "Moki and Luma spend one night in different places, discover they are watching the same moon, and feel close again.",
+  "primary_category": "sweet_everyday",
+  "secondary_tags": ["temporary_long_distance", "nighttime", "message", "emotional_reassurance"],
+  "archetype_id": "shared_moon_long_distance",
+  "conflict_level": "none",
+  "conflict_type": "temporary_distance",
+  "resolution_type": "reassuring_message",
+  "ending_tone": "romantic_reassurance",
+  "duration_seconds": 26,
+  "scene_count": 4,
+  "positive_ending": true,
+  "temporary_long_distance": true,
+  "canonical_system": {
+    "style_id": "plain_chubby_comic_v2",
+    "character_ids": ["cat_moki_01", "fox_luma_01"],
+    "reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+    "character_freeze": "active"
+  },
+  "production_constraints": {
+    "aspect_ratio": "9:16",
+    "width_px": 1080,
+    "height_px": 1920,
+    "one_image_per_scene": true,
+    "embedded_text_forbidden": true,
+    "renderer_added_text_required": true,
+    "complete_anatomy_required": true,
+    "adult_couple_context_required": true
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "scene_number": 1,
+      "function": "setup",
+      "duration_seconds": 6,
+      "location_id": "moki_night_window",
+      "time_of_day": "night",
+      "emotional_beat": "Moki quietly misses Luma while looking through a simple nighttime window.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "center",
+          "pose": "standing fully visible beside a simple window with his phone lowered at his side",
+          "expression": "worried_light",
+          "gaze_target": "moon"
+        }
+      ],
+      "dialogue": [],
+      "image_brief": {
+        "shot_type": "wide_full_body",
+        "composition": "Full-body Moki beside a simple nighttime window, with the moon visible and uncluttered space above for later text overlays.",
+        "action": "Moki looks toward the moon while holding his phone loosely, conveying quiet temporary distance.",
+        "background": "Minimal dark-blue room, simple window, and one clear moon with no city landmarks.",
+        "negative_space": "upper_left",
+        "lighting": "moonlit_minimal",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["phone", "simple_curtain"],
+      "motion": {"type": "slow_zoom", "direction": "in", "intensity": "very_subtle"},
+      "transition_out": "crossfade",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    },
+    {
+      "scene_id": "scene_2",
+      "scene_number": 2,
+      "function": "development",
+      "duration_seconds": 6,
+      "location_id": "luma_night_window",
+      "time_of_day": "night",
+      "emotional_beat": "Luma is in a matching temporary room and is already looking at the same moon.",
+      "characters": [
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "center",
+          "pose": "standing fully visible beside a matching window with her large single white tail readable",
+          "expression": "soft_smile",
+          "gaze_target": "moon"
+        }
+      ],
+      "dialogue": [
+        {"speaker_character_id": "fox_luma_01", "text": "Are you looking too?", "delivery": "quiet", "bubble_anchor": "upper_right", "bubble_order": 1}
+      ],
+      "image_brief": {
+        "shot_type": "wide_full_body",
+        "composition": "Full-body Luma beside a matching nighttime window, with the same moon direction and clear upper-right negative space.",
+        "action": "Luma looks at the moon and sends a short message from her phone.",
+        "background": "Minimal temporary room visually matched to Moki's scene, without landmarks or readable signs.",
+        "negative_space": "upper_right",
+        "lighting": "moonlit_minimal",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["phone", "small_travel_bag", "simple_curtain"],
+      "motion": {"type": "minimal_environmental_overlay", "direction": "none", "intensity": "very_subtle"},
+      "transition_out": "cut",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    },
+    {
+      "scene_id": "scene_3",
+      "scene_number": 3,
+      "function": "turn",
+      "duration_seconds": 6,
+      "location_id": "temporary_remote_room",
+      "time_of_day": "night",
+      "emotional_beat": "Moki answers that he is already sharing the same quiet ritual.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "split_left",
+          "pose": "standing beside his window while raising the phone slightly",
+          "expression": "soft_smile",
+          "gaze_target": "phone"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "split_right",
+          "pose": "standing beside her window while holding her phone near her chest",
+          "expression": "affectionate",
+          "gaze_target": "phone"
+        }
+      ],
+      "dialogue": [
+        {"speaker_character_id": "cat_moki_01", "text": "Always.", "delivery": "reassuring", "bubble_anchor": "upper_left", "bubble_order": 1}
+      ],
+      "image_brief": {
+        "shot_type": "split_screen_full_body",
+        "composition": "Balanced full-body split screen with Moki on the left and Luma on the right, both windows aligned around the same moon motif.",
+        "action": "Both hold their phones and smile as they realize they are sharing the same moment.",
+        "background": "Two matching minimal rooms with one visually consistent moon connection and no geographic detail.",
+        "negative_space": "split_top",
+        "lighting": "moonlit_minimal",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["phone", "simple_curtain"],
+      "motion": {"type": "simple_blush_change", "direction": "none", "intensity": "very_subtle"},
+      "transition_out": "crossfade",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    },
+    {
+      "scene_id": "scene_4",
+      "scene_number": 4,
+      "function": "resolution",
+      "duration_seconds": 8,
+      "location_id": "moon_view",
+      "time_of_day": "night",
+      "emotional_beat": "The shared moon becomes a reassuring symbol of closeness until they reunite.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "split_left",
+          "pose": "standing relaxed by the window with his phone held close",
+          "expression": "affectionate",
+          "gaze_target": "moon"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "split_right",
+          "pose": "standing relaxed by her window with her single fox tail visible",
+          "expression": "eyes_gently_closed",
+          "gaze_target": "moon"
+        }
+      ],
+      "dialogue": [
+        {"speaker_character_id": "fox_luma_01", "text": "It feels closer tonight.", "delivery": "quiet", "bubble_anchor": "upper_right", "bubble_order": 1},
+        {"speaker_character_id": "cat_moki_01", "text": "Because we share it.", "delivery": "reassuring", "bubble_anchor": "upper_left", "bubble_order": 2}
+      ],
+      "image_brief": {
+        "shot_type": "split_screen_full_body",
+        "composition": "Soft full-body split-screen ending with Moki left, Luma right, and one shared moon visually connecting both simple rooms.",
+        "action": "Both characters relax and smile toward the same moon, ending on emotional reassurance.",
+        "background": "Minimal moonlit windows with matching shapes and no identifiable city or landmark.",
+        "negative_space": "split_top",
+        "lighting": "moonlit_minimal",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["phone", "simple_curtain"],
+      "motion": {"type": "slow_zoom", "direction": "out", "intensity": "subtle"},
+      "transition_out": "fade",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    }
+  ]
+}
