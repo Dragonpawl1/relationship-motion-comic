@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "story_id": "story_stealing_warm_sofa_spot_pilot_001",
+  "status": "generated",
+  "language": "en",
+  "title": "The Warm Spot",
+  "logline": "Moki leaves the sofa for a moment, Luma steals the warm place, and their argument becomes an excuse to cuddle closer.",
+  "primary_category": "cheeky_romantic",
+  "secondary_tags": ["sofa", "cozy", "domestic", "playful", "physical_affection"],
+  "archetype_id": "stealing_the_warm_sofa_spot",
+  "conflict_level": "very_light",
+  "conflict_type": "shared_space_dispute",
+  "resolution_type": "making_room",
+  "ending_tone": "cozy_affection",
+  "duration_seconds": 26,
+  "scene_count": 4,
+  "positive_ending": true,
+  "temporary_long_distance": false,
+  "canonical_system": {
+    "style_id": "plain_chubby_comic_v2",
+    "character_ids": ["cat_moki_01", "fox_luma_01"],
+    "reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+    "character_freeze": "active"
+  },
+  "production_constraints": {
+    "aspect_ratio": "9:16",
+    "width_px": 1080,
+    "height_px": 1920,
+    "one_image_per_scene": true,
+    "embedded_text_forbidden": true,
+    "renderer_added_text_required": true,
+    "complete_anatomy_required": true,
+    "adult_couple_context_required": true
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "scene_number": 1,
+      "function": "setup",
+      "duration_seconds": 6,
+      "location_id": "living_room_sofa",
+      "time_of_day": "evening",
+      "emotional_beat": "Moki is completely comfortable in the best warm place on the sofa.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "center",
+          "pose": "sitting fully visible on the left side of a simple sofa with relaxed rounded posture",
+          "expression": "soft_smile",
+          "gaze_target": "camera"
+        }
+      ],
+      "dialogue": [
+        {"speaker_character_id": "cat_moki_01", "text": "Perfect spot.", "delivery": "warm", "bubble_anchor": "upper_left", "bubble_order": 1}
+      ],
+      "image_brief": {
+        "shot_type": "medium_full_body",
+        "composition": "Moki seated fully visible on a plain sofa, with his orange cat tail readable and generous empty space above.",
+        "action": "Moki settles into the warm sofa cushion with a satisfied smile.",
+        "background": "Minimal living room with one simple sofa and no wall decorations.",
+        "negative_space": "top_band",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["pillow"],
+      "motion": {"type": "static_hold", "direction": "none", "intensity": "very_subtle"},
+      "transition_out": "cut",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    },
+    {
+      "scene_id": "scene_2",
+      "scene_number": 2,
+      "function": "development",
+      "duration_seconds": 6,
+      "location_id": "living_room_sofa",
+      "time_of_day": "evening",
+      "emotional_beat": "Luma notices the empty warm cushion the instant Moki steps away.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "left",
+          "pose": "walking only one small step away from the sofa while holding a mug and remaining fully readable",
+          "expression": "neutral",
+          "gaze_target": "prop"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "right",
+          "pose": "standing beside the sofa and leaning toward the newly empty cushion",
+          "expression": "cheeky",
+          "gaze_target": "prop"
+        }
+      ],
+      "dialogue": [
+        {"speaker_character_id": "fox_luma_01", "text": "Interesting.", "delivery": "cheeky", "bubble_anchor": "upper_right", "bubble_order": 1}
+      ],
+      "image_brief": {
+        "shot_type": "two_shot_full_body",
+        "composition": "Moki stepping left with a mug while Luma stands beside the sofa on the right, both fully visible with correct relative scale.",
+        "action": "Luma watches the empty warm cushion as Moki takes one simple step away.",
+        "background": "Plain sofa and minimal living-room floor with no unnecessary objects.",
+        "negative_space": "upper_right",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["mug", "pillow"],
+      "motion": {"type": "slow_pan", "direction": "right", "intensity": "very_subtle"},
+      "transition_out": "cut",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    },
+    {
+      "scene_id": "scene_3",
+      "scene_number": 3,
+      "function": "turn",
+      "duration_seconds": 6,
+      "location_id": "living_room_sofa",
+      "time_of_day": "evening",
+      "emotional_beat": "Moki returns to find Luma proudly occupying the exact place he left.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "left",
+          "pose": "standing beside the sofa with the mug held safely in one paw",
+          "expression": "mock_annoyed",
+          "gaze_target": "luma"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "right",
+          "pose": "sitting fully visible in Moki's former spot with her single white fox tail curled beside her",
+          "expression": "cheeky",
+          "gaze_target": "moki"
+        }
+      ],
+      "dialogue": [
+        {"speaker_character_id": "cat_moki_01", "text": "That was my spot.", "delivery": "mock_annoyed", "bubble_anchor": "upper_left", "bubble_order": 1},
+        {"speaker_character_id": "fox_luma_01", "text": "It was empty.", "delivery": "cheeky", "bubble_anchor": "upper_right", "bubble_order": 2}
+      ],
+      "image_brief": {
+        "shot_type": "seated_two_shot",
+        "composition": "Moki standing on the left and Luma seated on the right side of the sofa, with both bodies and both correct tails readable.",
+        "action": "Moki points his gaze at the cushion while Luma sits proudly in the warm place.",
+        "background": "Simple sofa against a plain warm wall.",
+        "negative_space": "top_band",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["mug", "pillow"],
+      "motion": {"type": "two_frame_reaction", "direction": "none", "intensity": "subtle"},
+      "transition_out": "crossfade",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    },
+    {
+      "scene_id": "scene_4",
+      "scene_number": 4,
+      "function": "resolution",
+      "duration_seconds": 8,
+      "location_id": "living_room_sofa",
+      "time_of_day": "evening",
+      "emotional_beat": "They solve the dispute by sharing the small space and cuddling closer.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "left",
+          "pose": "sitting fully visible beside Luma with one arm in a gentle side cuddle",
+          "expression": "affectionate",
+          "gaze_target": "luma"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "right",
+          "pose": "sitting close against Moki with her single white fox tail visible beside the sofa",
+          "expression": "affectionate",
+          "gaze_target": "moki"
+        }
+      ],
+      "dialogue": [
+        {"speaker_character_id": "cat_moki_01", "text": "Move over.", "delivery": "playful", "bubble_anchor": "upper_left", "bubble_order": 1},
+        {"speaker_character_id": "fox_luma_01", "text": "Closer.", "delivery": "warm", "bubble_anchor": "upper_right", "bubble_order": 2}
+      ],
+      "image_brief": {
+        "shot_type": "seated_two_shot",
+        "composition": "Moki and Luma seated closely on the same sofa cushion, preserving the subtle height difference and complete readable anatomy.",
+        "action": "They lean together in a warm side cuddle while sharing the formerly disputed spot.",
+        "background": "Minimal sofa scene with one pillow and no additional decoration.",
+        "negative_space": "top_band",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["pillow", "mug"],
+      "motion": {"type": "slow_zoom", "direction": "in", "intensity": "subtle"},
+      "transition_out": "fade",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 3
+      }
+    }
+  ]
+}
