@@ -1,80 +1,159 @@
 # System Architecture – Moki & Luma
 
 Status: configured_not_deployed
-Version: 1.1
-Implementation phase: WP06
+Version: 1.2
+Implementation phase: WP08
 Last updated: 2026-07-13
 Canonical system status: active
 Story contract status: completed
+Supabase data-model status: completed_schema_not_applied
+JSON2Video rendering-contract status: completed_template_not_deployed
 Automation deployment status: not_deployed
 Public publishing status: blocked_pending_e2e_validation
 
 ## 1. Purpose
 
-This document defines the phase 1 technical architecture for the automated Moki & Luma short-form video production system.
+This document defines the Phase 1 architecture for the automated Moki & Luma short-form video-production system.
 
 It governs the integration between:
 
+- GitHub
 - Make
 - OpenAI API
 - Supabase Database
 - Supabase Storage
+- scene-image generation
 - JSON2Video
+- manual review
 - Zernio
-- GitHub
+- TikTok
+- Instagram Reels
+- YouTube Shorts
 
-The canonical visual system and WP06 story-generation contract are complete. Database, renderer, automation, approval, and publishing integrations remain undeployed until their later work packages are completed.
+The canonical visual system, WP06 story contract, WP07 database contract, and WP08 renderer contract are complete in the repository.
+
+The live database, provider connections, Make scenarios, private publishing test, and public publishing remain undeployed.
 
 ## 2. Binding Architecture Principles
 
-The system must prioritize:
+The system prioritizes:
 
 1. consistency over complexity
 2. validation before execution
 3. idempotency before retries
 4. private testing before public publishing
-5. reusable assets before unnecessary regeneration
+5. reusable assets before unnecessary generation
 6. explicit status transitions
 7. complete auditability
 8. graceful fallback instead of complex animation
-9. manual approval before public launch
-10. low phase 1 operating cost
+9. manual approval before publishing tests
+10. low Phase 1 operating cost
 
 No component may bypass:
 
-- the canonical reference rules
-- the WP06 story schemas
+- canonical character rules
+- WP06 story and scene schemas
 - semantic cross-field validation
-- the positive-ending requirement
-- the development publishing gate
+- positive-ending requirements
+- WP07 persistence constraints
+- approved-asset requirements
+- WP08 render-input validation
+- render idempotency
+- manual approval
 - duplicate-post protection
+- the development publishing gate
 
-## 3. Canonical WP06 Story Engine
+## 3. Sources of Truth
 
-The binding WP06 implementation consists of:
+### GitHub
 
-- contract: `docs/story-generation-contract.md`
-- engine configuration: `config/story-engine-config.json`
-- story schema: `schemas/story.schema.json`
-- scene schema: `schemas/scene.schema.json`
-- system prompt: `prompts/story-generator-system.md`
-- user template: `prompts/story-generator-user-template.md`
-- waiting example: `examples/story-example-waiting-by-the-door.json`
-- sofa example: `examples/story-example-sofa-spot.json`
-- shared-moon example: `examples/story-example-shared-moon.json`
-- validator: `tests/wp06/validate_story_contract.py`
-- audit: `docs/wp06-story-contract-audit.md`
+Source of truth for:
 
-These paths are canonical.
+- architecture
+- decisions
+- content rules
+- JSON Schemas
+- prompts
+- SQL schema
+- renderer configuration
+- deterministic payload builders
+- validators
+- fixtures
+- audit records
 
-The following former placeholder paths are not active contracts and must not be used:
+### Supabase Database
 
-- `config/story-schema.json`
-- `prompts/story-system.md`
+Operational source of truth for:
 
-## 4. Current Readiness State
+- idempotency
+- stories
+- scenes
+- generation runs
+- validation results
+- story fingerprints
+- asset records
+- scene-asset selections
+- render jobs
+- render outputs
+- approval decisions
+- publish jobs
+- platform posts
+- workflow errors
 
-### Ready
+### Supabase Storage
+
+Binary source of truth for:
+
+- canonical reference images
+- scene images
+- approved audio
+- rendered MP4 files
+
+### External Providers
+
+OpenAI and JSON2Video are execution providers, not authoritative workflow databases.
+
+## 4. Canonical Repository Contracts
+
+### WP06 – Story Generation
+
+- `docs/story-generation-contract.md`
+- `config/story-engine-config.json`
+- `schemas/story.schema.json`
+- `schemas/scene.schema.json`
+- `prompts/story-generator-system.md`
+- `prompts/story-generator-user-template.md`
+- `tests/wp06/validate_story_contract.py`
+- `docs/wp06-story-contract-audit.md`
+
+### WP07 – Supabase Data Model
+
+- `sql/schema.sql`
+- `sql/seed_canonical_assets.sql`
+- `sql/verify_wp07.sql`
+- `config/database-config.json`
+- `tests/wp07/validate_data_model.py`
+- `docs/wp07-supabase-data-model.md`
+- `docs/architecture-wp07-addendum.md`
+- `docs/wp07-data-model-audit.md`
+
+### WP08 – JSON2Video Rendering
+
+- `config/render-engine-config.json`
+- `schemas/render-input.schema.json`
+- `renderers/json2video/build_render_payload.py`
+- `templates/json2video/movie-template-v1.json`
+- `examples/render-input-waiting-by-the-door.json`
+- `tests/wp08/validate_render_contract.py`
+- `docs/wp08-json2video-rendering-contract.md`
+- `docs/architecture-wp08-addendum.md`
+- `docs/wp08-rendering-audit.md`
+
+Deprecated or placeholder paths must not be treated as alternate active contracts.
+
+## 5. Current Readiness State
+
+### Completed in Repository
 
 - canonical Moki reference
 - canonical Luma reference
@@ -85,114 +164,119 @@ The following former placeholder paths are not active contracts and must not be 
 - content categories
 - story taxonomy
 - motion limits
-- Supabase storage buckets
 - WP05 consistency audit
 - WP06 story-generation contract
 - WP06 story and scene schemas
-- WP06 prompts
-- WP06 representative examples
+- WP06 prompts and examples
+- WP06 validator and audit
+- WP07 relational schema
+- WP07 constraints, indexes, and RLS
+- WP07 canonical asset seed
+- WP07 verification scripts
+- WP08 render-input schema
+- WP08 deterministic JSON2Video builder
+- WP08 speech-bubble and safe-area system
+- WP08 motion and transition mappings
+- WP08 validator and audit
 
 ### Not Yet Deployed
 
-- Supabase relational schema
+- WP07 schema in the live Supabase project
 - Make production scenarios
 - automatic story generation
-- asset-selection service
+- automatic asset resolution
 - scene-image generation workflow
-- JSON2Video production template
-- render polling
-- approval queue
+- JSON2Video provider connection
+- live JSON2Video render
+- render webhook or polling runtime
+- approval interface
 - Zernio publishing workflow
-- duplicate-post protection
-- platform-post persistence
-- end-to-end monitoring
+- private end-to-end test
+- public publishing
 
-## 5. High-Level Flow
-
-The binding phase 1 flow is:
+## 6. End-to-End Phase 1 Flow
 
 ```text
 Make Scheduler or Manual Trigger
-→ Create reserved_story_id, request_id, and idempotency_key
-→ Select target category and archetype
-→ Load recent-story exclusion context
-→ Build OpenAI request from system prompt and user template
-→ Resolve story and scene schemas into one API-ready bundle
+→ create request_id, reserved_story_id, and workflow idempotency key
+→ claim workflow idempotency in Supabase
+→ select category and archetype
+→ load recent-story exclusion context
+→ build OpenAI request
+→ resolve relative JSON Schema references
 → OpenAI structured story generation
-→ JSON parsing
-→ Story-schema and scene-schema validation
-→ Semantic cross-field validation
-→ Novelty validation
-→ Canonical-reference validation
-→ Persist story and scenes in Supabase
-→ Resolve reusable scene assets
-→ Generate missing scene assets when permitted
-→ Validate and store scene assets
-→ Build JSON2Video render payload
-→ Submit render request
-→ Poll render status
-→ Store rendered video in Supabase Storage
-→ Run automated quality checks
-→ Create manual approval item
-→ Private or unlisted publishing test through Zernio
-→ Persist platform post identifiers
-→ End-to-end audit
-→ Public publishing gate decision
+→ parse JSON
+→ validate story and scenes
+→ run semantic, canonical, dialogue, visual, and novelty checks
+→ persist generation run and validation results
+→ persist story and normalized scenes
+→ transition story to persisted
+→ resolve reusable approved scene assets
+→ generate missing scene assets when allowed
+→ validate and register scene assets
+→ select one approved primary image per scene
+→ transition story to assets_ready
+→ claim render idempotency key
+→ construct WP08 render-input object
+→ validate render input
+→ build deterministic JSON2Video movie payload
+→ store exact render request payload
+→ submit JSON2Video movie
+→ persist provider project ID immediately
+→ receive webhook or poll bounded status endpoint
+→ transfer completed MP4 to Supabase Storage
+→ register render asset and output
+→ run automated render quality checks
+→ create manual approval record
+→ reviewer approves private test, requests changes, or rejects
+→ private or unlisted Zernio publishing test
+→ persist external platform post ID
+→ run WP10 end-to-end audit
+→ later evaluate WP11 public launch gate
 ```
 
-Public publishing is not part of the active development path until the WP10 gate has passed.
+No direct path from rendering to public publishing exists.
 
-## 6. Component Responsibilities
+## 7. Component Responsibilities
 
-### 6.1 GitHub
+### 7.1 GitHub
 
-GitHub is the source of truth for:
+GitHub stores all binding implementation contracts and tests.
 
-- binding documentation
-- JSON schemas
-- prompts
-- renderer templates
-- SQL migrations
-- workflow specifications
-- test examples
-- validators
-- audit records
+Runtime secrets must not be committed.
 
-Runtime secrets must not be committed to GitHub.
+### 7.2 Make
 
-### 6.2 Make
+Make is the Phase 1 orchestrator.
 
-Make is the phase 1 workflow orchestrator.
-
-Make is responsible for:
+Responsibilities:
 
 - scheduling
-- manual test triggers
-- reserved story-ID creation
-- request-ID creation
-- idempotency-key creation
+- manual triggers
+- identity and idempotency creation
 - category and archetype selection
-- loading recent production context
-- bundling relative JSON Schema references
-- calling OpenAI
-- parsing and validating output
-- one repair attempt when permitted
-- one complete regeneration attempt when permitted
-- writing to Supabase
-- calling asset-generation services
-- calling JSON2Video
-- polling asynchronous jobs
-- creating approval records
-- calling Zernio after approval
+- OpenAI request assembly
+- schema bundling
+- provider calls
+- validation routing
+- Supabase persistence
+- asset resolution
+- scene-image generation calls
+- WP08 render-input assembly
+- payload-builder invocation
+- JSON2Video submission
+- webhook handling or polling
+- output transfer
+- approval-record creation
+- Zernio calls after approval
 - retry handling
-- error routing
-- status updates
+- workflow-error persistence
 
-Make must not invent undocumented status values or bypass a failed validation.
+Make must not invent undocumented states or bypass validation failures.
 
-### 6.3 OpenAI API
+### 7.3 OpenAI API
 
-OpenAI is responsible only for structured creative generation within the binding WP06 contract.
+OpenAI generates creative structured story content within the WP06 contract.
 
 OpenAI may generate:
 
@@ -201,39 +285,38 @@ OpenAI may generate:
 - story metadata
 - scene sequence
 - concise English dialogue
-- structured image briefs
+- image briefs
 - emotional beats
-- motion selections
-- transition selections
+- approved motion IDs
+- approved transition IDs
 
-OpenAI must not decide:
+OpenAI may not decide:
 
-- whether a story is accepted despite validation failure
-- whether an unapproved reference may be used
-- whether a duplicate story may proceed
-- whether a video is published
+- whether invalid output is accepted
+- whether unapproved assets are used
+- whether duplicate content proceeds
+- whether a render is approved
+- whether anything is published
 
-The system prompt and user template are separate binding inputs.
+### 7.4 Supabase Database
 
-### 6.4 Supabase Database
+The database enforces:
 
-Supabase Database will become the operational source of truth for:
+- workflow state
+- referential integrity
+- idempotency
+- duplicate protection
+- persistence readiness
+- asset identity
+- render revisions
+- approval history
+- private-publishing gate
+- platform-post persistence
+- error auditability
 
-- stories
-- scenes
-- assets
-- generation attempts
-- render jobs
-- render outputs
-- approval decisions
-- publish jobs
-- platform posts
-- workflow errors
-- idempotency records
+The canonical schema is implemented in WP07 but remains unapplied to the live project.
 
-The relational schema is implemented in WP07.
-
-### 6.5 Supabase Storage
+### 7.5 Supabase Storage
 
 Binding buckets:
 
@@ -241,74 +324,101 @@ Binding buckets:
 - `audio-public`
 - `renders-public`
 
-Approved canonical asset keys:
+Canonical keys:
 
-- `assets-public/canonical/moki/moki_standard_reference_v2.png`
-- `assets-public/canonical/luma/luma_standard_reference_v2.png`
-- `assets-public/canonical/couple/couple_scale_reference_v2.png`
+```text
+assets-public/canonical/moki/moki_standard_reference_v2.png
+assets-public/canonical/luma/luma_standard_reference_v2.png
+assets-public/canonical/couple/couple_scale_reference_v2.png
+```
 
-Recommended production paths:
+Production path patterns:
 
 ```text
 assets-public/scenes/{story_id}/{scene_number}/{asset_id}.png
-renders-public/{story_id}/{render_id}.mp4
+renders-public/{story_id}/{render_job_id}.mp4
 audio-public/background/{audio_asset_id}.mp3
 ```
 
-File replacement under an immutable asset ID is forbidden.
+Replacing a binary under an immutable approved asset identity is forbidden.
 
-### 6.6 JSON2Video
+### 7.6 Scene-Image Generation
 
-JSON2Video is responsible for:
+Scene-image generation receives:
 
-- assembling 1080 × 1920 videos
-- applying predefined camera motion
-- adding speech bubbles and captions
-- applying approved transitions
-- adding the licensed background loop
-- returning render status
-- returning the rendered output
+- approved canonical visual references
+- scene composition
+- location
+- pose
+- expression
+- props
+- negative-space requirement
+- full-body and anatomy requirements
+
+Generated images must not contain:
+
+- speech bubbles
+- dialogue
+- captions
+- panel numbers
+- character names
+- logos
+- watermarks
+- readable generated text
+
+### 7.7 JSON2Video
+
+JSON2Video receives one deterministic v2 movie payload.
+
+Responsibilities:
+
+- assemble 1080 × 1920 scenes
+- apply supported image motion
+- render HTML speech bubbles
+- apply approved transitions
+- mix approved optional background audio
+- return project state and MP4 output
 
 JSON2Video must not be expected to create missing character animation.
 
-The binding template is implemented in WP08.
+### 7.8 Manual Review
 
-### 6.7 Zernio
-
-Zernio is the publishing gateway.
-
-During development, Zernio may be used only for:
-
-- private tests
-- unlisted tests
-- explicitly approved manual publishing tests
-
-Automatic public publishing remains blocked until the WP10 gate passes.
-
-### 6.8 Manual Approval
-
-The reviewer must be able to inspect:
+The reviewer inspects:
 
 - story JSON
 - validation results
 - scene images
-- final video
+- rendered video
+- dialogue readability
+- visual identity
 - publishing metadata
-- target platforms
-- duplicate-check result
+- target platform and visibility
+- duplicate-check status
 
-Allowed approval states:
+Allowed decisions:
 
 - `pending_review`
 - `approved_private_test`
 - `changes_required`
 - `rejected`
 
-A future `approved_public` state must remain unavailable until a later decision activates public publishing.
+Public approval is unavailable.
 
-## 7. Canonical Inputs
+### 7.9 Zernio
 
-Every production story must use:
+Zernio is the publishing gateway.
+
+During development it may be used only for:
+
+- private tests
+- unlisted tests
+- explicitly approved manual publishing tests
+
+Automatic public publishing remains blocked.
+
+## 8. Canonical Inputs
+
+Every story and render uses:
 
 - style ID: `plain_chubby_comic_v2`
 - Moki character ID: `cat_moki_01`
@@ -318,115 +428,117 @@ Every production story must use:
 - couple reference ID: `ref_couple_scale_v2`
 - character freeze: `active`
 
-The system must reject:
+Reference order is binding:
 
-- deprecated style IDs
-- deprecated character IDs
-- deprecated reference IDs
-- references without passed storage verification
-- canonical reference-order violations
-- unapproved outfits
+1. `ref_moki_standard_v2`
+2. `ref_luma_standard_v2`
+3. `ref_couple_scale_v2`
 
-## 8. Story Request Assembly
+Deprecated IDs, unverified references, and unapproved outfits are rejected.
 
-Before generation, Make supplies:
+## 9. Story Request Assembly
 
-- `reserved_story_id`
-- `requested_archetype_id`
-- `requested_primary_category`
-- `requested_secondary_tags_json`
-- `requested_duration_seconds`
-- `requested_scene_count`
-- `novelty_seed`
-- `recent_story_summaries_json`
+Before OpenAI generation, Make supplies:
+
+- reserved story ID
+- requested archetype
+- requested category
+- requested secondary tags
+- requested duration
+- requested scene count
+- novelty seed
+- recent-story exclusion context
 - optional creative constraint
 
-The requested category, archetype, duration, scene count, and reserved story ID are binding.
+These requested values are binding.
 
-## 9. Schema Delivery
+## 10. Story Schema Delivery
 
 The repository story schema references:
 
 `scene.schema.json`
 
-Before the OpenAI request, Make must resolve the relative reference and produce a self-contained schema bundle.
+Make must resolve the relative reference into a self-contained API schema before calling OpenAI.
 
-An unresolved external schema reference must not be sent to the generation endpoint.
+An unresolved external reference must not be sent to the generation endpoint.
 
-Repository schemas remain separately versioned as the binding sources.
+## 11. Story Validation Pipeline
 
-## 10. Validation Pipeline
-
-Every candidate passes through:
+Every candidate passes:
 
 1. JSON syntax validation
-2. `schemas/story.schema.json`
-3. `schemas/scene.schema.json`
+2. story schema validation
+3. scene schema validation
 4. semantic cross-field validation
 5. canonical-reference validation
 6. dialogue validation
 7. visual-producibility validation
 8. novelty validation
 
-Semantic checks include:
+Required semantic checks include:
 
-- `scene_count` equals `scenes.length`
-- scene IDs are `scene_1` through `scene_n`
-- scene numbers are 1 through n
-- final scene function is `resolution`
-- scene durations sum exactly to total duration
-- dialogue contains no more than 12 words per bubble
+- scene count equals array length
+- scene IDs are consecutive
+- scene numbers are consecutive
+- final scene is a resolution
+- scene durations equal story duration
+- maximum 12 words per bubble
 - bubble order is consecutive
-- dialogue speakers appear in the scene character plan
-- canonical references use the binding order
-- prop count does not exceed three
-- long-distance Boolean and tag agree
-- archetype metadata matches the approved mapping
-- no deprecated value is active
-- the ending is positive
+- dialogue speaker appears in scene
+- canonical references use binding order
+- maximum three props
+- long-distance tag and Boolean agree
+- archetype metadata matches taxonomy
+- positive ending exists
+- deprecated values are absent
 
-Failure at any required layer blocks acceptance.
+Failure blocks acceptance.
 
-## 11. Generation Retry Policy
+## 12. Story Generation Retry Policy
 
-Maximum automatic generation attempts:
+Maximum attempts:
 
 `3`
 
-Recommended sequence:
+Sequence:
 
 1. initial generation
-2. one structured repair attempt
-3. one complete regeneration attempt
-4. route persistent failure to `validation_failed`
+2. one structured repair
+3. one complete regeneration
+4. persistent failure becomes `validation_failed`
 
-The original reserved story ID and idempotency key must be retained.
+The original story ID and idempotency identity remain unchanged.
 
-## 12. Identity and Idempotency
+## 13. Identity and Idempotency
 
-Every workflow execution requires:
+Workflow identity requires:
 
-- `request_id`
-- `idempotency_key`
-- `reserved_story_id`
-- `generation_run_id`
+- request ID
+- workflow idempotency key
+- reserved story ID
+- generation run ID
 
-Every renderer request requires:
+Render identity requires:
 
-- `render_job_id`
-- `render_idempotency_key`
+- render job ID
+- render idempotency key
+- render revision
+- renderer template version
 
-Every publishing request requires:
+Publish identity requires:
 
-- `publish_job_id`
-- `publish_idempotency_key`
+- publish job ID
+- publish idempotency key
 - target platform
+- publish revision
 
-Duplicate keys must return the existing record rather than create a second job.
+Duplicate keys return or continue an existing operation when the request hash matches.
 
-## 13. Story State Machine
+Conflicting payload reuse fails.
 
-Allowed development story states:
+## 14. Story State Machine
+
+Binding development states:
 
 ```text
 draft_request
@@ -449,19 +561,43 @@ rejected
 archived
 ```
 
-Future public states remain inactive until the public publishing gate passes.
+Database transition rules define permitted edges.
 
-## 14. Scene Asset Resolution
+Future public states are absent.
+
+## 15. Supabase Data Model
+
+Binding tables:
+
+- `idempotency_keys`
+- `story_status_transitions`
+- `stories`
+- `scenes`
+- `generation_runs`
+- `validation_results`
+- `story_fingerprints`
+- `assets`
+- `scene_assets`
+- `render_jobs`
+- `render_outputs`
+- `approval_decisions`
+- `publish_jobs`
+- `platform_posts`
+- `workflow_errors`
+
+A story may enter `persisted` only when its normalized scenes match its declared count, sequence, total duration, and resolution requirement.
+
+## 16. Scene-Asset Resolution
 
 Resolution order:
 
-1. search for an exact approved scene asset
-2. search for a compatible approved derivative asset
-3. use a permitted static fallback
-4. generate a new asset only when allowed
-5. reject the scene when no compliant asset can be produced
+1. exact approved scene asset
+2. compatible approved derivative
+3. permitted static fallback
+4. new generation when allowed
+5. rejection when no compliant asset can be produced
 
-Asset matching must consider:
+Matching considers:
 
 - characters
 - outfits
@@ -469,78 +605,186 @@ Asset matching must consider:
 - pose
 - emotional state
 - props
-- camera framing
+- framing
 - negative space
 - motion capability
 - canonical references
 
-No selected asset may contain generated dialogue or speech bubbles.
+Only one passed primary image may be selected per scene.
 
-## 15. Scene Image Validation
+## 17. Scene-Image Validation
 
-A scene image must be rejected when it contains:
+Reject scene images containing:
 
-- incorrect character identity
+- incorrect identity
 - incorrect species markers
 - incorrect outfit
 - incorrect tail
-- missing limbs or feet
-- duplicated limbs or tails
+- missing or duplicated anatomy
 - child-sized Luma
 - invalid relative scale
-- complex unapproved shading
+- unapproved shading complexity
 - embedded text
-- a background too complex for the scene
+- excessive background complexity
 
-A failed image must not be passed to rendering.
+A failed image never reaches rendering.
 
-## 16. Render Assembly and Polling
+## 18. WP08 Render Input
 
-The render builder receives only validated stories and validated assets.
+The deterministic builder receives one object matching:
 
-Required render inputs:
+`schemas/render-input.schema.json`
 
-- story ID
-- scene order
-- scene durations
-- scene asset URLs
-- dialogue overlay plan
-- bubble anchors and order
-- motion IDs
-- transitions
-- approved background audio
-- output resolution
-- safe-area template ID
+It includes:
 
-The exact render payload must be stored before submission.
+- complete validated story
+- current accepted story database state
+- render identity and revision
+- one approved HTTPS primary image per scene
+- optional approved alternate image
+- optional approved environmental overlay
+- optional approved background audio
+- webhook strategy
+- render options
 
-Renderer polling must:
+Provider credentials are not part of the object.
 
-- persist the external job ID immediately
-- use bounded polling intervals
-- stop after a configured maximum duration
-- preserve provider errors
-- check idempotency before creating another job
+## 19. JSON2Video Movie Construction
 
-## 17. Automated Quality Gates
+Binding movie properties:
 
-Before manual review, the system must confirm:
+```text
+resolution: custom
+width: 1080
+height: 1920
+quality: high
+cache: true by default
+```
 
-- video exists
-- width is 1080
-- height is 1920
-- duration is 22–32 seconds
-- scene count is 3–5
-- dialogue overlays exist where required
-- audio asset is approved
-- output belongs to the correct story and render revision
-- no duplicate render output is selected
+Each scene contains:
 
-Narrative and visual quality still require human review in phase 1.
+- primary image at z-index 0
+- optional alternate image at z-index 1
+- optional environmental overlay at z-index 5
+- dialogue bubbles at z-index 20
 
-## 18. Publishing Gate
+The exact provider payload is persisted before submission.
 
-Current public publishing status:
+## 20. Speech Bubbles and Safe Areas
+
+Dialogue is rendered as HTML, not inside scene images.
+
+Bubble rules:
+
+- white rounded fill
+- character-specific border and tail
+- dark rounded bold text
+- maximum 12 words
+- escaped HTML
+- fixed safe-area anchors
+
+Accent colors:
+
+- Moki: `#4C86C6`
+- Luma: `#E982A1`
+
+Safe margins:
+
+- left 64 pixels
+- top 120 pixels
+- right 184 pixels
+- bottom 300 pixels
+
+The scene image must preserve matching negative space.
+
+## 21. Motion and Fallbacks
+
+Supported mappings:
+
+- static hold → static image
+- slow zoom → native image zoom
+- slow pan → native image pan
+- slight shake → subtle keyframes
+- reaction, blush, or eye-close change → approved alternate image
+- environmental motion → approved overlay
+
+When an optional alternate or overlay is absent, the scene uses the approved static primary image.
+
+No component invents complex character animation.
+
+## 22. Transitions
+
+- cut → no transition object
+- crossfade → 0.3-second fade xfade
+- fade → 0.45-second fade xfade
+- final scene → no outgoing transition; final visual fades out
+
+WP10 measures actual provider-rendered duration.
+
+## 23. Background Audio
+
+Background audio is disabled by default.
+
+When enabled it requires:
+
+- approved asset
+- `audio-public` bucket
+- HTTPS URL
+- volume no greater than 0.25
+
+Default volume is 0.12.
+
+Voiceover is disabled in Phase 1.
+
+## 24. Render Submission and Polling
+
+Movie creation is treated as non-idempotent.
+
+Before submission:
+
+1. claim render idempotency key
+2. search existing render job
+3. reuse existing provider project when present
+4. create only when absent
+5. persist returned provider project ID immediately
+
+Preferred completion mechanism:
+
+`JSON2Video Dashboard webhook connection ID`
+
+Fallback polling:
+
+- every 5 seconds
+- maximum 600 seconds
+- terminal states done, error, timeout
+
+## 25. Render Output and Quality Gate
+
+Completed MP4 path:
+
+```text
+renders-public/{story_id}/{render_job_id}.mp4
+```
+
+Before manual review, confirm:
+
+- provider status done
+- MP4 exists
+- width 1080
+- height 1920
+- duration 22–32 seconds
+- story and render correlation matches
+- scene count 3–5
+- bubbles are readable
+- bubbles do not cover faces
+- approved audio only
+- no duplicate selected output
+
+Narrative and visual acceptance remains manual.
+
+## 26. Publishing Gate
+
+Current status:
 
 `blocked_pending_e2e_validation`
 
@@ -554,145 +798,145 @@ Permitted development modes:
 - unlisted
 - manual review without publishing
 
-Before public publishing can be activated, all conditions from Decision 033 must pass.
+A publish job cannot be submitted without an `approved_private_test` decision.
 
-The final blocker is:
+Final blocker:
 
 `wp10_private_end_to_end_test`
 
-No workflow may route directly from rendering to public publishing.
-
-## 19. Duplicate Protection
-
-Duplicate protection is required at three levels.
+## 27. Duplicate Protection
 
 ### Story
 
-Compare:
+- exact composite fingerprint uniqueness
+- recent semantic novelty check
 
-- title
-- logline
-- archetype
-- role assignment
-- dialogue punchline
-- scene sequence
-- resolution
+### Scene Asset
+
+- one selected passed primary image per scene
 
 ### Render
 
-One active render job per:
-
-- story ID
-- render revision
-- template version
+- one active render per story, revision, and template
+- one selected output per render job
 
 ### Publish
 
-One active or successful publish job per:
+- one active publish job per render, platform, and revision
+- unique external post ID per platform
 
-- render ID
-- platform
-- publish revision
+## 28. Error Handling
 
-A platform post ID must be persisted before publishing is considered complete.
+Every workflow error records:
 
-## 20. Error Handling
-
-Every error record must contain:
-
-- error ID
 - timestamp
 - workflow stage
 - request ID
-- story ID when available
-- scene ID when available
-- provider
-- provider job ID when available
+- story and scene when available
+- provider and provider job ID
 - error code
 - sanitized message
 - retryable flag
 - attempt number
-- resolution status
+- resolution state
 
-Secrets and raw authentication headers must never be persisted.
+Secrets and raw authentication headers are never persisted.
 
-## 21. Security and Versioning
+## 29. Security and Versioning
 
-Secrets must remain in protected provider or Make configuration.
+Secrets remain in Make, Supabase protected configuration, or provider settings.
 
-Every production record must preserve:
+Historical records preserve:
 
 - story schema version
 - scene schema version
 - prompt version
-- story-engine config version
+- story-engine version
 - channel-config version
+- database schema contract
 - canonical reference IDs
-- renderer template version
+- render template version
+- render revision
 - Make scenario version
 
-A later change must not silently alter an approved historical record.
+Later changes must not silently reinterpret approved historical records.
 
-## 22. Work-Package Boundaries
+## 30. Automated Repository Validation
+
+`.github/workflows/contract-validation.yml` covers:
+
+- WP06 story validation
+- WP07 static data-model validation
+- PostgreSQL schema application
+- canonical asset seed
+- transactional database verification
+- WP08 render-input validation
+- deterministic JSON2Video payload construction
+- speech-bubble safe areas
+- motion and transition mapping
+
+Repository validation does not consume provider credits.
+
+## 31. Work-Package Status
+
+### WP05 – completed
+
+Canonical character system and freeze.
 
 ### WP06 – completed
 
-- story-generation contract
-- story and scene schemas
-- story-engine configuration
-- system prompt and user template
-- representative examples
-- architecture
-- publishing safety decision
-- contract validator and audit
+Story-generation contract, schemas, prompts, examples, validator, and audit.
 
-### WP07
+### WP07 – completed_schema_not_applied
 
-- Supabase relational schema
-- constraints
-- indexes
-- policies
-- test records
+Relational data model, security, constraints, idempotency, seed, and verification assets.
 
-### WP08
+Operational prerequisite before WP09 deployment:
 
-- JSON2Video template
-- safe areas
-- speech bubbles
-- transitions
-- background music
+`apply_and_verify_wp07_in_supabase`
 
-### WP09
+### WP08 – completed_template_not_deployed
 
-- Make automation
-- provider integrations
-- retries
-- idempotency
-- approval queue
+Render-input contract, deterministic payload builder, speech bubbles, safe areas, motions, transitions, audio, webhook contract, validator, and audit.
 
-### WP10
+### WP09 – next
 
-- private end-to-end test
-- duplicate protection test
-- private or unlisted publishing test
-- activation audit
+Make scenario architecture and provider integrations.
 
-### WP11
+### WP10 – pending
 
-- public launch gate
-- platform activation
-- monitored publishing
+Private end-to-end generation, rendering, approval, and publishing test.
 
-## 23. Completion State
+### WP11 – pending
 
-WP06 architecture and story contract:
+Public launch decision and monitored activation.
+
+## 32. Completion State
+
+Canonical visual system:
 
 `completed`
+
+WP06 story contract:
+
+`completed`
+
+WP07 database repository contract:
+
+`completed_schema_not_applied`
+
+WP08 renderer repository contract:
+
+`completed_template_not_deployed`
 
 Automation deployment:
 
 `not_deployed`
 
+Public publishing:
+
+`blocked_pending_e2e_validation`
+
 Next work package:
 
-`WP07 – Supabase Data Model`
+`WP09 – Make Automation`
