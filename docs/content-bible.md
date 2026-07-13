@@ -1,20 +1,22 @@
 # Content Bible – Moki & Luma
 
 Status: active
-Version: 2.1
+Version: 2.2
 Project phase: phase_1
 Last updated: 2026-07-13
 Language: English
 Style ID: plain_chubby_comic_v2
 Character system: Moki & Luma v2
 Character freeze: active
-Runtime production status: active
+Canonical system status: active
+Automation deployment status: not_deployed
+Public publishing status: blocked_pending_e2e_validation
 
 ## 1. Purpose
 
 This document defines the binding content rules for Moki & Luma stories and short-form videos.
 
-It governs story concepts, categories, scene structure, dialogue, emotional tone, relationship behavior, production-image requirements, motion limits, and publishing consistency.
+It governs story concepts, categories, scene structure, dialogue, emotional tone, relationship behavior, production-image requirements, motion limits, structured-output requirements, and publishing safety.
 
 ## 2. Core Concept
 
@@ -45,6 +47,14 @@ All three references have status:
 
 Written prompts must not reinterpret the canonical character designs.
 
+Binding identities:
+
+- style: `plain_chubby_comic_v2`
+- Moki: `cat_moki_01`
+- Luma: `fox_luma_01`
+- Moki outfit: `blue_hoodie_dark_trousers_v2`
+- Luma outfit: `pink_hoodie_dark_trousers_v2`
+
 ## 4. Primary Categories
 
 Every story receives exactly one primary category.
@@ -56,6 +66,8 @@ Target distribution:
 - `light_misunderstanding`: 30 percent
 
 These are long-term publishing targets rather than strict daily quotas.
+
+The workflow selects the target category before story generation. The story generator must not override it.
 
 ## 5. Temporary Long Distance
 
@@ -69,7 +81,21 @@ Target share:
 
 approximately 5–10 percent.
 
-Long-distance stories must communicate trust, affection, emotional closeness, and anticipation of reunion. They must not communicate abandonment, distrust, surveillance, infidelity, or permanent separation.
+Long-distance stories must communicate:
+
+- trust
+- affection
+- emotional closeness
+- reassurance
+- anticipation of reunion
+
+They must not communicate:
+
+- abandonment
+- distrust
+- surveillance
+- infidelity
+- permanent separation
 
 ## 6. Approved Core Archetypes
 
@@ -83,7 +109,9 @@ For `shared_moon_long_distance`, the binding conflict level is:
 
 `none`
 
-The invalid legacy value `none_or_emotional_distance_only` must not be used.
+The invalid legacy value must not be used:
+
+`none_or_emotional_distance_only`
 
 ## 7. Story Structure
 
@@ -109,12 +137,20 @@ Approved scene-function IDs:
 
 Every story must include a resolution.
 
+The final scene must use:
+
+`resolution`
+
 Typical four-scene sequence:
 
 1. setup
 2. development
-3. turn
+3. turn or reaction
 4. resolution
+
+Scene indexes must begin at 1 and remain sequential.
+
+The sum of all scene durations must equal the story duration exactly.
 
 ## 8. Conflict
 
@@ -124,12 +160,19 @@ Approved conflict levels:
 - `very_light`
 - `light`
 
-Allowed conflict is limited to small timing issues, harmless misunderstandings, missed hints, shared-space disputes, forgotten minor items, or temporary distance.
+Allowed conflict is limited to:
+
+- small timing issues
+- harmless misunderstandings
+- missed hints
+- shared-space disputes
+- forgotten minor items
+- temporary distance
 
 Forbidden:
 
 - betrayal
-- infidelity
+- confirmed infidelity
 - abuse
 - humiliation
 - manipulation
@@ -155,6 +198,20 @@ Approved resolution directions include:
 - small gift
 - food sharing
 
+Approved ending-tone IDs:
+
+- `affectionate_reunion`
+- `cozy_affection`
+- `romantic_reassurance`
+- `shared_laughter`
+- `playful_affection`
+- `affectionate_resolution`
+- `simple_apology`
+- `honest_clarification`
+- `romantic_reveal`
+- `mutual_blushing`
+- `falling_asleep_together`
+
 ## 10. Dialogue
 
 Dialogue language:
@@ -165,7 +222,7 @@ Preferred words per bubble:
 
 2–10
 
-Preferred hard maximum:
+Hard preferred maximum:
 
 12
 
@@ -186,7 +243,40 @@ Dialogue should be:
 - suitable for mobile viewing
 - consistent with an established adult couple
 
-## 11. Production Images
+A dialogue speaker must be present in the same scene.
+
+## 11. Locations and Props
+
+Approved location IDs:
+
+- `apartment_entrance`
+- `simple_hallway`
+- `living_room_sofa`
+- `bedroom`
+- `bed`
+- `kitchen`
+- `bathroom`
+- `car_interior`
+- `cafe`
+- `park_bench`
+- `train_platform`
+- `hotel_room`
+- `nighttime_window`
+- `moonlit_sky`
+- `remote_room_moki`
+- `remote_room_luma`
+
+Background complexity:
+
+`plain_minimal`
+
+Maximum important props per scene:
+
+3
+
+Environments must remain secondary to the characters.
+
+## 12. Production Images
 
 Master format:
 
@@ -212,7 +302,17 @@ Generated images must not contain:
 
 Concept comics may be used for review only and must not be used as final video assets.
 
-## 12. Visual Continuity
+Each scene declares one asset strategy:
+
+- `existing_only`
+- `prefer_existing`
+- `generate_if_missing`
+
+Default strategy:
+
+`prefer_existing`
+
+## 13. Visual Continuity
 
 Moki must preserve:
 
@@ -242,48 +342,29 @@ Relative scale:
 
 Luma must remain equally chubby and clearly adult-sized.
 
-## 13. Backgrounds and Props
+Every required full-body character must preserve:
 
-Background complexity:
-
-`plain_minimal`
-
-Maximum important props per scene:
-
-3
-
-Approved environment types include:
-
-- apartment entrance
-- simple hallway
-- simple sofa
-- simple bedroom
-- simple bed
-- simple kitchen
-- simple bathroom
-- simple car interior
-- simple café
-- park bench
-- train platform
-- simple hotel room
-- nighttime window
-- moonlit sky
-- matching temporary remote rooms
+- complete head
+- complete torso
+- two arms
+- two legs
+- two feet
+- exactly one correct tail
 
 ## 14. Motion
 
-Supported:
+Supported motion IDs:
 
-- static hold
-- slow zoom
-- slow pan
-- slight shake
-- fade
-- crossfade
-- two-frame reaction
-- simple blush change
-- simple eye-close change
-- minimal environmental overlay
+- `static_hold`
+- `slow_zoom`
+- `slow_pan`
+- `slight_shake`
+- `fade`
+- `crossfade`
+- `two_frame_reaction`
+- `simple_blush_change`
+- `simple_eye_close_change`
+- `minimal_environmental_overlay`
 
 Unsupported:
 
@@ -296,6 +377,15 @@ Unsupported:
 - crowd animation
 - realistic physics
 - advanced camera motion
+
+Allowed transition IDs:
+
+- `hard_cut`
+- `short_fade`
+- `short_crossfade`
+- `quick_zoom_transition`
+
+Readability has priority over motion.
 
 ## 15. Content Safety
 
@@ -317,6 +407,12 @@ Forbidden:
 - parent-child framing
 - owner-pet framing
 - abusive relationship behavior
+- violence
+- stalking
+- self-harm
+- hate content
+- dangerous challenges
+- medical claims
 
 ## 16. Generation Rejection Rules
 
@@ -335,8 +431,133 @@ Reject a story or scene when:
 - anatomy cannot remain complete
 - Luma appears child-sized
 - relationship behavior is unsafe
+- JSON Schema validation fails
+- cross-field business validation fails
+- a duplicate story is detected
+- an outfit does not match the present character
+- a dialogue speaker is absent from the scene
 
-## 17. Workflow Status
+## 17. Structured Story Contract
+
+Binding schema:
+
+`config/story-schema.json`
+
+Schema version:
+
+`1.0`
+
+Binding story prompt:
+
+`prompts/story-system.md`
+
+Prompt version:
+
+`1.0`
+
+Binding architecture:
+
+`docs/architecture.md`
+
+Every generated story must pass:
+
+1. JSON parsing
+2. JSON Schema validation
+3. cross-field business validation
+4. duplicate check
+5. canonical reference check
+
+The schema rejects unknown properties and restricts:
+
+- categories
+- secondary tags
+- conflict levels
+- ending tones
+- character IDs
+- outfit IDs
+- reference IDs
+- location IDs
+- motion IDs
+- transition IDs
+- asset strategies
+
+Cross-field validation must confirm:
+
+- scene count equals scene-array length
+- scene indexes are sequential
+- scene durations sum to total duration
+- final scene is a resolution
+- dialogue speakers are present
+- outfits match characters
+- references match characters
+- couple scenes use the couple-scale reference
+- embedded text is forbidden
+- complete anatomy is required
+
+WP06 story-contract audit:
+
+`passed`
+
+## 18. Story Contract Fixtures
+
+Validated representative fixtures:
+
+- `tests/wp06/waiting-by-the-door.json`
+- `tests/wp06/stealing-the-warm-sofa-spot.json`
+- `tests/wp06/shared-moon-long-distance.json`
+
+Repeatable validator:
+
+`tests/wp06/validate_story_contract.py`
+
+Validation result:
+
+`passed`
+
+These files test the contract. They do not constitute final rendered or published content.
+
+## 19. Development Publishing Gate
+
+Binding decision:
+
+`Decision 033 – Development Publishing Gate`
+
+Decision file:
+
+`docs/decision-log-wp06-addendum.md`
+
+Public publishing allowed:
+
+`false`
+
+Current status:
+
+`blocked_pending_e2e_validation`
+
+Permitted development modes:
+
+- private
+- unlisted
+- manual review without publishing
+
+Public publishing remains blocked until all of the following have passed:
+
+- story output validation
+- asset-selection validation
+- speech-bubble readability validation
+- private or unlisted end-to-end test
+- duplicate-post protection
+- manual approval gate
+- platform-post ID persistence
+- retry and failure-path validation
+
+Final public-publishing blocker:
+
+`wp10_private_end_to_end_test`
+
+No workflow may route directly from render completion to public publishing during development.
+
+## 20. Workflow Status
 
 Canonical asset selection:
 
@@ -346,26 +567,38 @@ Character-freeze enforcement:
 
 `enabled`
 
-Story generation:
+Story generation contract:
 
-`enabled`
+`configured`
 
-Scene image generation:
+Story generation deployment:
 
-`enabled`
+`configured_pending_wp09`
 
-Video rendering:
+Scene-image generation deployment:
 
-`enabled`
+`configured_pending_wp09`
+
+Video-rendering deployment:
+
+`configured_pending_wp08_wp09`
+
+Automated production deployment:
+
+`not_deployed`
 
 Social publishing:
 
-`enabled`
+`blocked_pending_e2e_validation`
 
 WP05 consistency audit:
 
 `passed`
 
-Final activation blocker:
+WP06 story-contract audit:
 
-`none`
+`passed`
+
+Next work package:
+
+`WP07 – Supabase Data Model`
