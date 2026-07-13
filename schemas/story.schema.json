@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://relationship-motion-comic.local/schemas/story.schema.json",
+  "title": "Moki & Luma Story",
+  "description": "Binding structured output contract for one short-form Moki & Luma story.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "story_id",
+    "status",
+    "language",
+    "title",
+    "logline",
+    "primary_category",
+    "secondary_tags",
+    "archetype_id",
+    "conflict_level",
+    "conflict_type",
+    "resolution_type",
+    "ending_tone",
+    "duration_seconds",
+    "scene_count",
+    "positive_ending",
+    "temporary_long_distance",
+    "canonical_system",
+    "production_constraints",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "story_id": {"type": "string", "pattern": "^story_[a-z0-9][a-z0-9_]{5,95}$"},
+    "status": {"const": "generated"},
+    "language": {"const": "en"},
+    "title": {"type": "string", "minLength": 3, "maxLength": 80},
+    "logline": {"type": "string", "minLength": 20, "maxLength": 220},
+    "primary_category": {"enum": ["sweet_everyday", "cheeky_romantic", "light_misunderstanding"]},
+    "secondary_tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "cozy", "domestic", "romantic", "playful", "reunion",
+          "temporary_long_distance", "waiting", "sofa", "bedtime", "food",
+          "message", "workday", "travel", "comfort", "surprise",
+          "shared_routine", "mild_jealousy", "sleepy", "seasonal", "rainy_day",
+          "nighttime", "phone_interaction", "physical_affection", "emotional_reassurance"
+        ]
+      }
+    },
+    "archetype_id": {"enum": ["waiting_by_the_door", "stealing_the_warm_sofa_spot", "shared_moon_long_distance"]},
+    "conflict_level": {"enum": ["none", "very_light", "light"]},
+    "conflict_type": {
+      "enum": [
+        "no_conflict", "timing_mismatch", "missed_hint", "small_forgetting",
+        "wrong_assumption", "shared_space_dispute", "food_dispute", "blanket_dispute",
+        "message_misinterpretation", "attention_request", "temporary_distance",
+        "playful_jealousy", "same_plan_collision"
+      ]
+    },
+    "resolution_type": {
+      "enum": [
+        "hug", "kiss", "cuddle", "shared_laughter", "simple_apology",
+        "small_gift", "food_sharing", "making_room", "honest_clarification",
+        "reunion", "reassuring_message", "mutual_realization"
+      ]
+    },
+    "ending_tone": {
+      "enum": [
+        "warm", "cozy", "romantic", "playful", "reassuring", "affectionate",
+        "cheeky_affectionate", "quietly_emotional", "affectionate_reunion",
+        "cozy_affection", "romantic_reassurance"
+      ]
+    },
+    "duration_seconds": {"type": "integer", "minimum": 22, "maximum": 32},
+    "scene_count": {"type": "integer", "minimum": 3, "maximum": 5},
+    "positive_ending": {"const": true},
+    "temporary_long_distance": {"type": "boolean"},
+    "canonical_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["style_id", "character_ids", "reference_ids", "character_freeze"],
+      "properties": {
+        "style_id": {"const": "plain_chubby_comic_v2"},
+        "character_ids": {
+          "type": "array",
+          "prefixItems": [{"const": "cat_moki_01"}, {"const": "fox_luma_01"}],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "reference_ids": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "ref_moki_standard_v2"},
+            {"const": "ref_luma_standard_v2"},
+            {"const": "ref_couple_scale_v2"}
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "character_freeze": {"const": "active"}
+      }
+    },
+    "production_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aspect_ratio", "width_px", "height_px", "one_image_per_scene",
+        "embedded_text_forbidden", "renderer_added_text_required",
+        "complete_anatomy_required", "adult_couple_context_required"
+      ],
+      "properties": {
+        "aspect_ratio": {"const": "9:16"},
+        "width_px": {"const": 1080},
+        "height_px": {"const": 1920},
+        "one_image_per_scene": {"const": true},
+        "embedded_text_forbidden": {"const": true},
+        "renderer_added_text_required": {"const": true},
+        "complete_anatomy_required": {"const": true},
+        "adult_couple_context_required": {"const": true}
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {"$ref": "scene.schema.json"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"temporary_long_distance": {"const": true}}},
+      "then": {"properties": {"secondary_tags": {"contains": {"const": "temporary_long_distance"}}}}
+    },
+    {
+      "if": {"properties": {"archetype_id": {"const": "shared_moon_long_distance"}}},
+      "then": {
+        "properties": {
+          "primary_category": {"const": "sweet_everyday"},
+          "conflict_level": {"const": "none"},
+          "conflict_type": {"const": "temporary_distance"},
+          "resolution_type": {"const": "reassuring_message"},
+          "ending_tone": {"const": "romantic_reassurance"},
+          "temporary_long_distance": {"const": true},
+          "secondary_tags": {"contains": {"const": "temporary_long_distance"}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"temporary_long_distance": {"const": false}}},
+      "then": {
+        "properties": {
+          "secondary_tags": {"not": {"contains": {"const": "temporary_long_distance"}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"archetype_id": {"const": "waiting_by_the_door"}}},
+      "then": {
+        "properties": {
+          "primary_category": {"enum": ["sweet_everyday", "light_misunderstanding"]},
+          "conflict_level": {"const": "very_light"},
+          "conflict_type": {"const": "timing_mismatch"},
+          "resolution_type": {"const": "reunion"},
+          "ending_tone": {"const": "affectionate_reunion"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"archetype_id": {"const": "stealing_the_warm_sofa_spot"}}},
+      "then": {
+        "properties": {
+          "primary_category": {"enum": ["cheeky_romantic", "light_misunderstanding"]},
+          "conflict_level": {"const": "very_light"},
+          "conflict_type": {"const": "shared_space_dispute"},
+          "resolution_type": {"const": "making_room"},
+          "ending_tone": {"const": "cozy_affection"}
+        }
+      }
+    }
+  ]
+}
