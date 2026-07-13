@@ -1,2 +1,425 @@
-Status: not configured
-Version: 0.1
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Dragonpawl1/relationship-motion-comic/config/story-schema.json",
+  "title": "Moki & Luma Story Contract",
+  "description": "Strict machine-readable story contract for WP06 phase 1 production.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "story_id",
+    "title",
+    "primary_category",
+    "secondary_tags",
+    "archetype_id",
+    "conflict_level",
+    "duration_seconds",
+    "scene_count",
+    "ending_tone",
+    "caption",
+    "hashtags",
+    "canonical_references",
+    "quality_guards",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "story_id": {
+      "type": "string",
+      "pattern": "^story_[a-z0-9]{12}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "primary_category": {
+      "type": "string",
+      "enum": [
+        "sweet_everyday",
+        "cheeky_romantic",
+        "light_misunderstanding"
+      ]
+    },
+    "secondary_tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "temporary_long_distance"
+        ]
+      }
+    },
+    "archetype_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,63}$"
+    },
+    "conflict_level": {
+      "type": "string",
+      "enum": [
+        "none",
+        "very_light",
+        "light"
+      ]
+    },
+    "duration_seconds": {
+      "type": "integer",
+      "minimum": 22,
+      "maximum": 32
+    },
+    "scene_count": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 5
+    },
+    "ending_tone": {
+      "type": "string",
+      "enum": [
+        "affectionate_reunion",
+        "cozy_affection",
+        "romantic_reassurance",
+        "shared_laughter",
+        "playful_affection",
+        "affectionate_resolution",
+        "simple_apology",
+        "honest_clarification",
+        "romantic_reveal",
+        "mutual_blushing",
+        "falling_asleep_together"
+      ]
+    },
+    "caption": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 220
+    },
+    "hashtags": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^#[A-Za-z0-9_]{2,40}$"
+      }
+    },
+    "canonical_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style_id",
+        "moki_character_id",
+        "luma_character_id",
+        "moki_reference_id",
+        "luma_reference_id",
+        "couple_reference_id"
+      ],
+      "properties": {
+        "style_id": {
+          "const": "plain_chubby_comic_v2"
+        },
+        "moki_character_id": {
+          "const": "cat_moki_01"
+        },
+        "luma_character_id": {
+          "const": "fox_luma_01"
+        },
+        "moki_reference_id": {
+          "const": "ref_moki_standard_v2"
+        },
+        "luma_reference_id": {
+          "const": "ref_luma_standard_v2"
+        },
+        "couple_reference_id": {
+          "const": "ref_couple_scale_v2"
+        }
+      }
+    },
+    "quality_guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positive_ending",
+        "adult_established_couple",
+        "generated_text_forbidden",
+        "canonical_priority_enforced"
+      ],
+      "properties": {
+        "positive_ending": {
+          "const": true
+        },
+        "adult_established_couple": {
+          "const": true
+        },
+        "generated_text_forbidden": {
+          "const": true
+        },
+        "canonical_priority_enforced": {
+          "const": true
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    }
+  },
+  "$defs": {
+    "dialogue_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speaker",
+        "text"
+      ],
+      "properties": {
+        "speaker": {
+          "type": "string",
+          "enum": [
+            "moki",
+            "luma"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 90
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "motion_id"
+      ],
+      "properties": {
+        "motion_id": {
+          "type": "string",
+          "enum": [
+            "static_hold",
+            "slow_zoom",
+            "slow_pan",
+            "slight_shake",
+            "fade",
+            "crossfade",
+            "two_frame_reaction",
+            "simple_blush_change",
+            "simple_eye_close_change",
+            "minimal_environmental_overlay"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "none",
+            "in",
+            "out",
+            "left",
+            "right",
+            "up",
+            "down"
+          ]
+        },
+        "intensity": {
+          "type": "string",
+          "enum": [
+            "subtle",
+            "light"
+          ]
+        }
+      }
+    },
+    "asset_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "canonical_reference_ids",
+        "required_props",
+        "negative_space",
+        "embedded_text_allowed",
+        "complete_anatomy_required"
+      ],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "existing_only",
+            "prefer_existing",
+            "generate_if_missing"
+          ]
+        },
+        "canonical_reference_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "ref_moki_standard_v2",
+              "ref_luma_standard_v2",
+              "ref_couple_scale_v2"
+            ]
+          }
+        },
+        "required_props": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,47}$"
+          }
+        },
+        "negative_space": {
+          "type": "string",
+          "enum": [
+            "top_left",
+            "top_center",
+            "top_right",
+            "middle_left",
+            "middle_right",
+            "bottom_left",
+            "bottom_center",
+            "bottom_right"
+          ]
+        },
+        "embedded_text_allowed": {
+          "const": false
+        },
+        "complete_anatomy_required": {
+          "const": true
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_index",
+        "scene_function",
+        "duration_seconds",
+        "location_id",
+        "characters",
+        "outfit_ids",
+        "dialogue",
+        "image_prompt",
+        "negative_prompt",
+        "motion",
+        "transition_id",
+        "asset_requirements"
+      ],
+      "properties": {
+        "scene_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "scene_function": {
+          "type": "string",
+          "enum": [
+            "setup",
+            "development",
+            "turn",
+            "reaction",
+            "resolution"
+          ]
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 12
+        },
+        "location_id": {
+          "type": "string",
+          "enum": [
+            "apartment_entrance",
+            "simple_hallway",
+            "living_room_sofa",
+            "bedroom",
+            "bed",
+            "kitchen",
+            "bathroom",
+            "car_interior",
+            "cafe",
+            "park_bench",
+            "train_platform",
+            "hotel_room",
+            "nighttime_window",
+            "moonlit_sky",
+            "remote_room_moki",
+            "remote_room_luma"
+          ]
+        },
+        "characters": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "cat_moki_01",
+              "fox_luma_01"
+            ]
+          }
+        },
+        "outfit_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "blue_hoodie_dark_trousers_v2",
+              "pink_hoodie_dark_trousers_v2"
+            ]
+          }
+        },
+        "dialogue": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/dialogue_line"
+          }
+        },
+        "image_prompt": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 1800
+        },
+        "negative_prompt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1000
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        },
+        "transition_id": {
+          "type": "string",
+          "enum": [
+            "hard_cut",
+            "short_fade",
+            "short_crossfade",
+            "quick_zoom_transition"
+          ]
+        },
+        "asset_requirements": {
+          "$ref": "#/$defs/asset_requirements"
+        }
+      }
+    }
+  }
+}
