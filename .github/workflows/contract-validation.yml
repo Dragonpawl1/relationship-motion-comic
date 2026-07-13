@@ -110,3 +110,27 @@ jobs:
 
       - name: Run transactional WP07 verification
         run: psql -v ON_ERROR_STOP=1 -f sql/verify_wp07.sql
+
+  wp08-render-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install render validator dependency
+        run: pip install -r tests/wp06/requirements.txt
+
+      - name: Validate WP08 rendering contract
+        run: python tests/wp08/validate_render_contract.py
+
+      - name: Build deterministic JSON2Video fixture payload
+        run: |
+          python renderers/json2video/build_render_payload.py \
+            --input examples/render-input-waiting-by-the-door.json \
+            --output /tmp/json2video-render-payload.json
+          python -m json.tool /tmp/json2video-render-payload.json > /dev/null
