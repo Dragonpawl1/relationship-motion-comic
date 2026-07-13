@@ -1,5 +1,5 @@
 {
-  "config_version": "1.0",
+  "config_version": "1.1",
   "status": "completed_schema_not_applied",
   "last_updated": "2026-07-13",
   "project_id": "relationship_motion_comic",
@@ -55,6 +55,13 @@
   "decision_path": "docs/decision-log-wp07-addendum.md",
   "architecture_addendum_path": "docs/architecture-wp07-addendum.md",
   "data_model_documentation_path": "docs/wp07-supabase-data-model.md",
+  "downstream_render_contract": {
+    "status": "completed_template_not_deployed",
+    "config_path": "config/render-engine-config.json",
+    "builder_path": "renderers/json2video/build_render_payload.py",
+    "render_input_schema_path": "schemas/render-input.schema.json",
+    "template_id": "json2video_moki_luma_v1"
+  },
   "security": {
     "row_level_security_enabled": true,
     "anon_access": "none",
@@ -104,7 +111,8 @@
     "transactional_verification_script": "completed",
     "static_validator": "completed",
     "supabase_apply": "pending_manual_application",
-    "database_runtime_validation": "pending_after_apply"
+    "database_runtime_validation": "pending_after_apply",
+    "downstream_json2video_contract": "completed_template_not_deployed"
   },
-  "next_work_package": "WP08_json2video_rendering_template"
+  "next_work_package": "WP09_make_automation"
 }
