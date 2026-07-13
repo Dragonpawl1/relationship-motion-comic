@@ -1,5 +1,5 @@
 {
-  "config_version": "2.6",
+  "config_version": "2.7",
   "status": "development",
   "last_updated": "2026-07-13",
   "project": {
@@ -12,8 +12,9 @@
     "canonical_system_status": "active",
     "story_contract_status": "completed",
     "database_model_status": "completed_schema_not_applied",
+    "render_contract_status": "completed_template_not_deployed",
     "automation_deployment_status": "not_deployed",
-    "runtime_production_status": "canonical_story_and_database_contracts_ready_automation_not_deployed"
+    "runtime_production_status": "canonical_story_database_and_render_contracts_ready_automation_not_deployed"
   },
   "platforms": {
     "active": ["tiktok", "instagram_reels", "youtube_shorts"],
@@ -242,6 +243,32 @@
     "supabase_deployment_status": "not_applied",
     "runtime_validation_status": "pending_after_apply"
   },
+  "render_engine": {
+    "status": "completed_template_not_deployed",
+    "config_version": "1.0",
+    "provider": "json2video",
+    "provider_api_version": "v2",
+    "template_id": "json2video_moki_luma_v1",
+    "config_path": "config/render-engine-config.json",
+    "input_schema_path": "schemas/render-input.schema.json",
+    "builder_path": "renderers/json2video/build_render_payload.py",
+    "template_reference_path": "templates/json2video/movie-template-v1.json",
+    "example_input_path": "examples/render-input-waiting-by-the-door.json",
+    "validator_path": "tests/wp08/validate_render_contract.py",
+    "documentation_path": "docs/wp08-json2video-rendering-contract.md",
+    "architecture_addendum_path": "docs/architecture-wp08-addendum.md",
+    "decision_addendum_path": "docs/decision-log-wp08-addendum.md",
+    "audit_path": "docs/wp08-rendering-audit.md",
+    "width_px": 1080,
+    "height_px": 1920,
+    "aspect_ratio": "9:16",
+    "speech_bubble_renderer": "html_element",
+    "safe_area_system": "completed",
+    "motion_fallbacks": "completed",
+    "provider_connection_status": "not_deployed",
+    "live_render_status": "pending_WP10",
+    "public_publishing_allowed": false
+  },
   "production_images": {
     "width_px": 1080,
     "height_px": 1920,
@@ -315,16 +342,21 @@
     "require_scene_schema_validation": true,
     "require_semantic_story_validation": true,
     "require_novelty_validation": true,
-    "reject_if_story_duplicate_detected": true
+    "reject_if_story_duplicate_detected": true,
+    "require_approved_scene_assets_before_render": true,
+    "require_https_scene_asset_urls": true,
+    "require_render_input_validation": true,
+    "require_render_idempotency_claim": true
   },
   "publishing_safety": {
     "development_mode": true,
     "public_publishing_allowed": false,
     "current_gate_status": "blocked_pending_e2e_validation",
-    "binding_decision": "Decision 033 and Decision 040",
+    "binding_decision": "Decision 033, Decision 040, and Decision 049",
     "decision_paths": [
       "docs/decision-log-wp06-addendum.md",
-      "docs/decision-log-wp07-addendum.md"
+      "docs/decision-log-wp07-addendum.md",
+      "docs/decision-log-wp08-addendum.md"
     ],
     "allowed_development_modes": [
       "private",
@@ -349,9 +381,10 @@
     "character_freeze_enforcement": "enabled",
     "story_generation_contract": "completed",
     "database_schema": "completed_not_applied",
+    "rendering_contract": "completed_not_deployed",
     "story_generation_runtime": "configured_pending_wp07_apply_and_wp09",
     "scene_image_generation": "configured_pending_wp09",
-    "video_rendering": "configured_pending_wp08_wp09",
+    "video_rendering": "configured_pending_wp09",
     "social_publishing": "blocked_pending_e2e_validation",
     "automated_production_deployment": "not_deployed",
     "final_activation_blocker": "wp10_private_end_to_end_test"
@@ -360,7 +393,7 @@
     "WP05": "completed",
     "WP06": "completed",
     "WP07": "completed_schema_not_applied",
-    "WP08": "pending_json2video_template",
+    "WP08": "completed_template_not_deployed",
     "WP09": "pending_make_automation",
     "WP10": "pending_private_end_to_end_test",
     "WP11": "pending_public_launch_gate"
@@ -369,13 +402,14 @@
     "main_decision_log": "completed_through_WP05",
     "wp06_decision_addendum": "active",
     "wp07_decision_addendum": "active",
+    "wp08_decision_addendum": "active",
     "visual_style_lock": "active_canonical",
     "character_design_spec": "approved_canonical_frozen",
     "character_brief": "completed",
     "content_bible": "wp06_reconciled",
     "story_taxonomy": "completed",
     "canonical_reference_register": "active",
-    "channel_config": "wp07_reconciled",
+    "channel_config": "wp08_reconciled",
     "moki_prompt_v2": "active_canonical",
     "luma_prompt_v2": "active_canonical",
     "couple_scale_prompt_v2": "active_canonical",
@@ -401,6 +435,15 @@
     "wp07_static_validator": "completed_not_run_in_ci",
     "wp07_data_model_audit": "passed_repository_review",
     "supabase_schema_application": "pending_manual_application",
+    "wp08_render_engine_config": "completed_template_not_deployed",
+    "wp08_render_input_schema": "completed",
+    "wp08_payload_builder": "completed",
+    "wp08_reference_template": "completed",
+    "wp08_render_fixture": "completed",
+    "wp08_render_validator": "completed_not_observed_in_ci",
+    "wp08_rendering_audit": "passed_repository_review",
+    "json2video_connection": "not_deployed",
+    "json2video_live_render": "pending_WP10",
     "automated_production": "not_deployed",
     "public_publishing": "blocked_pending_e2e_validation"
   }
