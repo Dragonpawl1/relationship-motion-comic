@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://relationship-motion-comic.local/schemas/scene.schema.json",
+  "title": "Moki & Luma Scene",
+  "description": "Binding structured scene contract used by story generation and downstream production.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scene_id", "scene_number", "function", "duration_seconds", "location_id",
+    "time_of_day", "emotional_beat", "characters", "dialogue", "image_brief",
+    "prop_ids", "motion", "transition_out", "canonical_reference_ids",
+    "quality_requirements"
+  ],
+  "properties": {
+    "scene_id": {"type": "string", "pattern": "^scene_[1-5]$"},
+    "scene_number": {"type": "integer", "minimum": 1, "maximum": 5},
+    "function": {"enum": ["setup", "development", "turn", "reaction", "resolution"]},
+    "duration_seconds": {"type": "integer", "minimum": 3, "maximum": 10},
+    "location_id": {
+      "enum": [
+        "apartment_entrance", "front_door_interior", "simple_hallway",
+        "hotel_room_entrance", "living_room_sofa", "simple_couch",
+        "bedroom_seating_area", "simple_bedroom", "simple_bed", "simple_kitchen",
+        "simple_bathroom", "simple_car_interior", "simple_cafe", "park_bench",
+        "train_platform", "moki_night_window", "luma_night_window",
+        "simple_hotel_room", "temporary_remote_room", "moon_view"
+      ]
+    },
+    "time_of_day": {"enum": ["morning", "day", "evening", "night", "unspecified"]},
+    "emotional_beat": {"type": "string", "minLength": 10, "maxLength": 180},
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["character_id", "visual_presence", "screen_position", "pose", "expression", "gaze_target"],
+        "properties": {
+          "character_id": {"enum": ["cat_moki_01", "fox_luma_01"]},
+          "visual_presence": {"enum": ["on_screen", "off_screen_message", "off_screen_voice"]},
+          "screen_position": {"enum": ["left", "center", "right", "foreground", "background", "split_left", "split_right"]},
+          "pose": {"type": "string", "minLength": 5, "maxLength": 180},
+          "expression": {"enum": ["neutral", "soft_smile", "affectionate", "playful", "cheeky", "surprised", "confused", "embarrassed", "sleepy", "mock_annoyed", "apologetic", "worried_light", "eyes_gently_closed"]},
+          "gaze_target": {"enum": ["moki", "luma", "phone", "moon", "door", "camera", "prop", "off_screen", "down", "up", "unspecified"]}
+        }
+      }
+    },
+    "dialogue": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["speaker_character_id", "text", "delivery", "bubble_anchor", "bubble_order"],
+        "properties": {
+          "speaker_character_id": {"enum": ["cat_moki_01", "fox_luma_01"]},
+          "text": {"type": "string", "minLength": 1, "maxLength": 90},
+          "delivery": {"enum": ["neutral", "warm", "playful", "cheeky", "surprised", "mock_annoyed", "apologetic", "reassuring", "quiet"]},
+          "bubble_anchor": {"enum": ["upper_left", "upper_center", "upper_right", "middle_left", "middle_right"]},
+          "bubble_order": {"type": "integer", "minimum": 1, "maximum": 2}
+        }
+      }
+    },
+    "image_brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shot_type", "composition", "action", "background", "negative_space", "lighting", "generated_text_forbidden"],
+      "properties": {
+        "shot_type": {"enum": ["wide_full_body", "medium_full_body", "two_shot_full_body", "seated_two_shot", "split_screen_full_body"]},
+        "composition": {"type": "string", "minLength": 20, "maxLength": 360},
+        "action": {"type": "string", "minLength": 15, "maxLength": 360},
+        "background": {"type": "string", "minLength": 10, "maxLength": 260},
+        "negative_space": {"enum": ["upper_left", "upper_center", "upper_right", "top_band", "split_top", "left_side", "right_side"]},
+        "lighting": {"enum": ["soft_daylight", "warm_indoor", "soft_evening", "soft_night", "moonlit_minimal"]},
+        "generated_text_forbidden": {"const": true}
+      }
+    },
+    "prop_ids": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {"enum": ["simple_clock", "phone", "keys", "simple_bag", "snack_bag", "small_gift", "blanket", "pillow", "mug", "remote_control", "snack_bowl", "simple_curtain", "small_travel_bag"]}
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "direction", "intensity"],
+      "properties": {
+        "type": {"enum": ["static_hold", "slow_zoom", "slow_pan", "slight_shake", "two_frame_reaction", "simple_blush_change", "simple_eye_close_change", "minimal_environmental_overlay"]},
+        "direction": {"enum": ["none", "in", "out", "left", "right"]},
+        "intensity": {"enum": ["very_subtle", "subtle"]}
+      }
+    },
+    "transition_out": {"enum": ["cut", "crossfade", "fade"]},
+    "canonical_reference_ids": {
+      "type": "array",
+      "prefixItems": [
+        {"const": "ref_moki_standard_v2"},
+        {"const": "ref_luma_standard_v2"},
+        {"const": "ref_couple_scale_v2"}
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "quality_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_identity_required", "complete_anatomy_required", "correct_tail_required", "correct_outfit_required", "relative_scale_required", "embedded_text_forbidden", "maximum_important_props"],
+      "properties": {
+        "canonical_identity_required": {"const": true},
+        "complete_anatomy_required": {"const": true},
+        "correct_tail_required": {"const": true},
+        "correct_outfit_required": {"const": true},
+        "relative_scale_required": {"const": true},
+        "embedded_text_forbidden": {"const": true},
+        "maximum_important_props": {"type": "integer", "minimum": 0, "maximum": 3}
+      }
+    }
+  }
+}
