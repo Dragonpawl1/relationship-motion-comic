@@ -1,42 +1,79 @@
 # WP06 Story Contract Audit
 
 Status: passed
-Version: 1.0
+Version: 2.0
 Audit date: 2026-07-13
 Implementation phase: WP06
+Canonical contract state: one_active_contract
 Automation deployment status: not_deployed
 Public publishing status: blocked_pending_e2e_validation
 
 ## 1. Purpose
 
-This document records the formal WP06 audit of the system architecture, story JSON contract, structured story prompt, development publishing gate, and representative test fixtures.
+This document records the final WP06 audit of the recovered and reconciled story-generation system.
 
-WP06 establishes the contract required for later Supabase, renderer, Make, and publishing implementation. It does not claim that those integrations are already deployed.
+WP06 establishes the binding architecture and structured story contract required for later Supabase, JSON2Video, Make, and publishing implementation.
 
-## 2. Audited Files
+WP06 completion does not mean that the production automation is deployed.
+
+## 2. Audit Context
+
+A complete WP06 story-generation implementation was already present in the repository from earlier work whose chat context was no longer available.
+
+That implementation was recovered through repository inspection.
+
+During reconstruction, temporary parallel schema, prompt, and fixture paths were created. Maintaining two active contracts would create configuration drift.
+
+Decision 034 establishes one canonical WP06 contract and removes the temporary parallel files.
+
+## 3. Canonical Audited Files
 
 - `docs/architecture.md`
+- `docs/story-generation-contract.md`
 - `docs/decision-log-wp06-addendum.md`
+- `docs/content-bible.md`
+- `config/channel-config.json`
+- `config/story-engine-config.json`
+- `schemas/story.schema.json`
+- `schemas/scene.schema.json`
+- `prompts/story-generator-system.md`
+- `prompts/story-generator-user-template.md`
+- `examples/story-example-waiting-by-the-door.json`
+- `examples/story-example-sofa-spot.json`
+- `examples/story-example-shared-moon.json`
+- `tests/wp06/validate_story_contract.py`
+- `docs/wp06-story-contract-audit.md`
+
+## 4. Removed Parallel Paths
+
+The following temporary parallel files were removed:
+
 - `config/story-schema.json`
 - `prompts/story-system.md`
-- `tests/wp06/validate_story_contract.py`
 - `tests/wp06/waiting-by-the-door.json`
 - `tests/wp06/stealing-the-warm-sofa-spot.json`
 - `tests/wp06/shared-moon-long-distance.json`
 
-## 3. Architecture Audit
+Result:
+
+`passed`
+
+There is one active story contract, one active story schema, one active scene schema, one active system prompt, and one active user template.
+
+## 5. Architecture Audit
 
 Verified:
 
 - component responsibilities are defined
-- the end-to-end workflow is defined
-- validation occurs before persistence and rendering
-- canonical reference enforcement is required
+- the complete target workflow is defined
+- JSON and semantic validation occur before persistence
+- canonical-reference validation is required
+- schema bundling is defined
 - idempotency is required
-- duplicate protection is required
-- bounded retry behavior is defined
+- bounded retries are defined
 - error persistence is defined
-- manual approval is required
+- duplicate protection is required
+- manual review is required
 - private or unlisted testing precedes public publishing
 - work-package boundaries are defined
 
@@ -44,17 +81,18 @@ Result:
 
 `passed`
 
-## 4. Development Publishing Gate Audit
+## 6. Development Publishing Gate Audit
 
 Binding decision:
 
 `Decision 033 – Development Publishing Gate`
 
-Verified target states:
+Verified active states:
 
 - canonical asset selection: `enabled`
 - character-freeze enforcement: `enabled`
-- story generation: `configured_pending_wp09`
+- story-generation contract: `completed`
+- story-generation runtime: `configured_pending_wp09`
 - scene-image generation: `configured_pending_wp09`
 - video rendering: `configured_pending_wp08_wp09`
 - social publishing: `blocked_pending_e2e_validation`
@@ -69,223 +107,323 @@ Result:
 
 `passed`
 
-## 5. JSON Schema Audit
+## 7. Story Schema Audit
 
 Schema:
 
-`config/story-schema.json`
+`schemas/story.schema.json`
 
-Schema version:
+Schema dialect:
 
-`1.0`
+`JSON Schema 2020-12`
 
-JSON Schema dialect:
-
-`2020-12`
-
-Verified structural controls:
+Verified controls:
 
 - root object required
-- unknown top-level properties rejected
-- all required story fields defined
-- primary category restricted to approved IDs
-- temporary long-distance tag restricted to approved ID
-- conflict level restricted to approved IDs
+- unknown properties rejected
+- story status fixed to `generated`
+- language fixed to `en`
+- primary categories restricted
+- secondary tags restricted
+- archetypes restricted
+- conflict values restricted
+- resolution values restricted
 - duration restricted to 22–32 seconds
 - scene count restricted to 3–5
-- ending tone restricted to positive approved IDs
-- canonical IDs fixed with constant values
-- quality guards fixed to `true`
-- scenes restricted to approved fields
+- positive ending fixed to `true`
+- canonical style fixed
+- canonical character order fixed
+- canonical reference order fixed
+- character freeze fixed to `active`
+- production format fixed to 1080 × 1920 and 9:16
+- embedded text fixed to forbidden
+- complete anatomy fixed to required
+- scene array references the scene schema
+- archetype-specific conditional rules are present
+- long-distance tag and Boolean conditions are present
+
+Result:
+
+`passed`
+
+## 8. Scene Schema Audit
+
+Schema:
+
+`schemas/scene.schema.json`
+
+Verified controls:
+
+- unknown properties rejected
+- scene IDs restricted to `scene_1` through `scene_5`
+- scene numbers restricted to 1–5
+- scene functions restricted
+- scene duration restricted
 - location IDs restricted
 - character IDs restricted
-- outfit IDs restricted
-- motion IDs restricted
-- transition IDs restricted
-- asset strategies restricted
+- character directions structured
+- dialogue limited to two bubbles
+- dialogue speakers restricted to canonical IDs
+- image brief structured
 - generated image text fixed to forbidden
+- props limited to three
+- motion types restricted
+- transitions restricted
+- canonical reference order fixed
 - complete anatomy fixed to required
-- important props limited to three
+- correct tail fixed to required
+- correct outfit fixed to required
+- relative scale fixed to required
 
-Schema-definition validation result:
+Result:
 
 `passed`
 
-## 6. Cross-Field Business-Rule Audit
+## 9. Semantic Validation Audit
 
-The repeatable validator checks rules that JSON Schema cannot fully express by itself.
+The repeatable validator is:
 
-Verified checks:
+`tests/wp06/validate_story_contract.py`
 
-- `scene_count` equals scene-array length
-- scene indexes begin at 1 and are sequential
+It resolves the story schema's relative scene-schema reference for standalone validation and checks cross-field rules that JSON Schema does not fully express.
+
+Configured checks:
+
+- scene count equals scene-array length
+- scene numbers begin at 1 and remain consecutive
+- scene IDs are `scene_1` through `scene_n`
 - scene durations sum exactly to total duration
 - final scene function is `resolution`
-- shared-moon stories use `temporary_long_distance`
-- shared-moon conflict level is `none`
-- dialogue speakers are present in their scenes
-- dialogue does not exceed 12 words
-- outfit IDs match present characters
-- canonical reference IDs match present characters
-- couple scenes include `ref_couple_scale_v2`
-- important props do not exceed three
-- embedded text remains forbidden
+- canonical reference order is exact
+- archetype metadata matches the approved mapping
+- long-distance Boolean and tag agree
+- deprecated values are absent
+- character entries are unique per scene
+- dialogue bubble order is consecutive
+- dialogue does not exceed 12 words per bubble
+- dialogue speakers are present in the scene
+- prop count does not exceed three
+- generated text remains forbidden
 - complete anatomy remains required
 
-Result:
+Validator implementation review:
 
 `passed`
 
-## 7. Fixture Audit
+Continuous-integration execution status:
 
-### Fixture 1 – Waiting by the Door
+`not_configured`
 
-File:
+This means the validator is committed and ready to run, but this audit does not claim that a GitHub Actions job executed it.
 
-`tests/wp06/waiting-by-the-door.json`
+## 10. Representative Example Audit
 
-Verified:
-
-- primary category: `sweet_everyday`
-- archetype: `waiting_by_the_door`
-- conflict level: `very_light`
-- scene count: 4
-- duration: 26 seconds
-- final scene: `resolution`
-- ending tone: `affectionate_reunion`
-- schema validation: passed
-- cross-field validation: passed
-
-### Fixture 2 – Warm Sofa Spot
+### Waiting by the Door
 
 File:
 
-`tests/wp06/stealing-the-warm-sofa-spot.json`
+`examples/story-example-waiting-by-the-door.json`
 
-Verified:
+Verified by repository review:
 
-- primary category: `cheeky_romantic`
-- archetype: `stealing_the_warm_sofa_spot`
-- conflict level: `very_light`
-- scene count: 4
-- duration: 24 seconds
-- final scene: `resolution`
-- ending tone: `cozy_affection`
-- schema validation: passed
-- cross-field validation: passed
-
-### Fixture 3 – Shared Moon Long Distance
-
-File:
-
-`tests/wp06/shared-moon-long-distance.json`
-
-Verified:
-
-- primary category: `sweet_everyday`
-- secondary tag: `temporary_long_distance`
-- archetype: `shared_moon_long_distance`
-- conflict level: `none`
-- scene count: 4
-- duration: 28 seconds
-- final scene: `resolution`
-- ending tone: `romantic_reassurance`
-- schema validation: passed
-- cross-field validation: passed
-
-Combined validator result:
-
-```text
-PASS: 3 WP06 story fixtures are valid
-```
-
-## 8. Prompt Alignment Audit
-
-Verified prompt controls:
-
-- output is JSON only
-- output contract points to `config/story-schema.json`
-- caller-selected primary category is binding
-- caller-selected secondary tags are binding
-- recent stories are used for duplicate avoidance
-- canonical IDs are fixed
-- deprecated IDs are blocked
-- characters remain an adult established couple
-- category rules are defined
-- long-distance rules are defined
-- scene and duration limits are defined
-- final resolution is mandatory
-- positive ending is mandatory
-- dialogue limits are defined
-- image prompts forbid generated text
-- negative prompts require explicit continuity exclusions
-- motion and transition enums align with the schema
-- self-check covers schema and business rules
+- approved archetype mapping
+- valid category
+- four consecutive scenes
+- duration total: 26 seconds
+- final resolution scene
+- positive ending
+- canonical IDs and order
+- supported motion and transitions
+- renderer dialogue separated from image briefs
+- generated image text forbidden
 
 Result:
 
 `passed`
 
-## 9. Canonical Consistency Audit
+### Warm Sofa Spot
+
+File:
+
+`examples/story-example-sofa-spot.json`
+
+Verified by repository review:
+
+- approved archetype mapping
+- valid category
+- four consecutive scenes
+- duration total: 26 seconds
+- final resolution scene
+- positive ending
+- canonical IDs and order
+- supported motion and transitions
+- renderer dialogue separated from image briefs
+- generated image text forbidden
+
+Result:
+
+`passed`
+
+### Shared Moon Long Distance
+
+File:
+
+`examples/story-example-shared-moon.json`
+
+Verified by repository review:
+
+- primary category `sweet_everyday`
+- required secondary tag `temporary_long_distance`
+- conflict level `none`
+- approved long-distance metadata
+- four consecutive scenes
+- duration total: 26 seconds
+- final resolution scene
+- romantic reassurance ending
+- canonical IDs and order
+- generated image text forbidden
+
+Result:
+
+`passed`
+
+## 11. Prompt Audit
+
+### System Prompt
+
+File:
+
+`prompts/story-generator-system.md`
+
+Verified:
+
+- JSON-only output required
+- canonical identities fixed
+- canonical reference order fixed
+- deprecated values forbidden
+- adult established-couple context required
+- 3–5 scenes required
+- 22–32 seconds required
+- positive resolution required
+- dialogue limits defined
+- renderer dialogue separated from image generation
+- complete anatomy required
+- supported motion and transitions enforced
+
+Result:
+
+`passed`
+
+### User Template
+
+File:
+
+`prompts/story-generator-user-template.md`
+
+Verified runtime variables:
+
+- reserved story ID
+- requested archetype
+- requested category
+- requested secondary tags
+- requested duration
+- requested scene count
+- novelty seed
+- recent-story exclusion context
+- optional creative constraint
+
+Result:
+
+`passed`
+
+## 12. Engine Configuration Audit
+
+File:
+
+`config/story-engine-config.json`
+
+Verified:
+
+- canonical file paths are explicit
+- schema bundling is required before API submission
+- maximum generation attempts are limited to three
+- validation requirements are explicit
+- novelty checks are explicit
+- retry behavior is defined
+- supported motion and transitions align with the scene schema
+- representative example paths are explicit
+- public publishing remains blocked
+- WP07–WP11 boundaries are explicit
+- deprecated parallel paths are recorded
+
+Result:
+
+`passed`
+
+## 13. Canonical Consistency Audit
 
 Active values:
 
-- style ID: `plain_chubby_comic_v2`
-- Moki character ID: `cat_moki_01`
-- Luma character ID: `fox_luma_01`
-- Moki outfit: `blue_hoodie_dark_trousers_v2`
-- Luma outfit: `pink_hoodie_dark_trousers_v2`
+- style: `plain_chubby_comic_v2`
+- Moki: `cat_moki_01`
+- Luma: `fox_luma_01`
 - Moki reference: `ref_moki_standard_v2`
 - Luma reference: `ref_luma_standard_v2`
 - couple reference: `ref_couple_scale_v2`
+- character freeze: `active`
 
-Deprecated values remain excluded from active story output.
+Deprecated active values remain blocked.
 
 Result:
 
 `passed`
 
-## 10. Deployment Boundary Audit
+## 14. Deployment Boundary Audit
 
-WP06 provides design and validation contracts only.
+WP06 provides the architecture and story-generation contract.
 
 Not yet implemented:
 
-- Supabase relational schema
-- Make scenarios
-- automated image generation
-- JSON2Video template
+- Supabase relational data model
+- JSON2Video production template
+- Make production scenario
+- automatic asset resolution
+- scene-image generation workflow
 - render polling
 - approval queue
-- Zernio private test
+- Zernio private publishing test
 - duplicate-post persistence
 - public publishing
 
-The documentation does not treat those capabilities as deployed.
+The active configuration does not describe these systems as deployed.
 
 Result:
 
 `passed`
 
-## 11. Final Decision
+## 15. Final Decision
 
 Architecture contract:
 
 `passed`
 
-Publishing safety gate:
+Canonical story contract:
 
 `passed`
 
-JSON Schema:
+Story schema:
 
 `passed`
 
-Cross-field validation:
+Scene schema:
 
 `passed`
 
-Representative fixtures:
+Semantic validator implementation:
+
+`passed`
+
+Representative example review:
 
 `passed`
 
@@ -293,11 +431,15 @@ Prompt alignment:
 
 `passed`
 
-Canonical consistency:
+Publishing safety gate:
 
 `passed`
 
-WP06 story-contract status:
+Contract reconciliation:
+
+`passed`
+
+WP06 status:
 
 `completed`
 
