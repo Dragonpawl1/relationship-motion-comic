@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "story_id": "story_samemoon0003",
+  "title": "Same Moon, Different Rooms",
+  "primary_category": "sweet_everyday",
+  "secondary_tags": [
+    "temporary_long_distance"
+  ],
+  "archetype_id": "shared_moon_long_distance",
+  "conflict_level": "none",
+  "duration_seconds": 28,
+  "scene_count": 4,
+  "ending_tone": "romantic_reassurance",
+  "caption": "Different rooms. Same moon. Same us.",
+  "hashtags": [
+    "#MokiAndLuma",
+    "#LongDistanceLove",
+    "#CoupleComic",
+    "#SameMoon"
+  ],
+  "canonical_references": {
+    "style_id": "plain_chubby_comic_v2",
+    "moki_character_id": "cat_moki_01",
+    "luma_character_id": "fox_luma_01",
+    "moki_reference_id": "ref_moki_standard_v2",
+    "luma_reference_id": "ref_luma_standard_v2",
+    "couple_reference_id": "ref_couple_scale_v2"
+  },
+  "quality_guards": {
+    "positive_ending": true,
+    "adult_established_couple": true,
+    "generated_text_forbidden": true,
+    "canonical_priority_enforced": true
+  },
+  "scenes": [
+    {
+      "scene_index": 1,
+      "scene_function": "setup",
+      "duration_seconds": 7,
+      "location_id": "remote_room_moki",
+      "characters": [
+        "cat_moki_01"
+      ],
+      "outfit_ids": [
+        "blue_hoodie_dark_trousers_v2"
+      ],
+      "dialogue": [
+        {
+          "speaker": "moki",
+          "text": "The room feels too quiet."
+        }
+      ],
+      "image_prompt": "plain_chubby_comic_v2, use ref_moki_standard_v2; adult chubby orange cat Moki in blue_hoodie_dark_trousers_v2 sits beside a nighttime window in a simple temporary room, looking gently wistful but secure, complete body and cat tail visible, moonlight outside, top-left negative space, no text.",
+      "negative_prompt": "No generated text, speech bubbles, captions, logos, watermarks, missing limbs, extra limbs, missing feet, fox ears, fluffy fox tail, white paws, human hands, realistic fur, complex shading, or crowded background.",
+      "motion": {
+        "motion_id": "slow_pan",
+        "direction": "up",
+        "intensity": "subtle"
+      },
+      "transition_id": "short_crossfade",
+      "asset_requirements": {
+        "strategy": "generate_if_missing",
+        "canonical_reference_ids": [
+          "ref_moki_standard_v2"
+        ],
+        "required_props": [
+          "window",
+          "moon"
+        ],
+        "negative_space": "top_left",
+        "embedded_text_allowed": false,
+        "complete_anatomy_required": true
+      }
+    },
+    {
+      "scene_index": 2,
+      "scene_function": "development",
+      "duration_seconds": 7,
+      "location_id": "remote_room_luma",
+      "characters": [
+        "fox_luma_01"
+      ],
+      "outfit_ids": [
+        "pink_hoodie_dark_trousers_v2"
+      ],
+      "dialogue": [
+        {
+          "speaker": "luma",
+          "text": "Mine is missing one orange cat."
+        }
+      ],
+      "image_prompt": "plain_chubby_comic_v2, use ref_luma_standard_v2; adult chubby snow-white fox Luma in pink_hoodie_dark_trousers_v2 sits beside a nighttime window in a matching simple temporary room, affectionate smile, complete body and one large fluffy white tail visible, the same moon outside, top-right negative space, no text.",
+      "negative_prompt": "No generated text, speech bubbles, captions, logos, watermarks, missing limbs, extra limbs, missing feet, cat ears, thin cat tail, orange fur, dark tail tip, multiple tails, human hands, realistic fur, complex shading, or child-sized proportions.",
+      "motion": {
+        "motion_id": "slow_pan",
+        "direction": "up",
+        "intensity": "subtle"
+      },
+      "transition_id": "short_crossfade",
+      "asset_requirements": {
+        "strategy": "generate_if_missing",
+        "canonical_reference_ids": [
+          "ref_luma_standard_v2"
+        ],
+        "required_props": [
+          "window",
+          "moon"
+        ],
+        "negative_space": "top_right",
+        "embedded_text_allowed": false,
+        "complete_anatomy_required": true
+      }
+    },
+    {
+      "scene_index": 3,
+      "scene_function": "turn",
+      "duration_seconds": 7,
+      "location_id": "moonlit_sky",
+      "characters": [
+        "cat_moki_01",
+        "fox_luma_01"
+      ],
+      "outfit_ids": [
+        "blue_hoodie_dark_trousers_v2",
+        "pink_hoodie_dark_trousers_v2"
+      ],
+      "dialogue": [
+        {
+          "speaker": "moki",
+          "text": "Look at the moon."
+        },
+        {
+          "speaker": "luma",
+          "text": "Already am."
+        }
+      ],
+      "image_prompt": "plain_chubby_comic_v2, use all three canonical v2 references; split but visually matched composition showing adult Moki by one window and adult Luma by another, both looking at the same centered moon, canonical 1.00 to 0.94 scale preserved across panels, complete anatomy and correct tails, minimal matching rooms, bottom-center negative space, no text or panel labels.",
+      "negative_prompt": "No generated text, speech bubbles, captions, logos, watermarks, missing limbs, extra limbs, missing feet, extra tails, multiple fox tails, swapped outfits, swapped species markers, human hands, realistic fur, complex shading, crowded background, child-sized Luma, or incorrect couple scale.",
+      "motion": {
+        "motion_id": "minimal_environmental_overlay",
+        "direction": "none",
+        "intensity": "subtle"
+      },
+      "transition_id": "short_crossfade",
+      "asset_requirements": {
+        "strategy": "generate_if_missing",
+        "canonical_reference_ids": [
+          "ref_moki_standard_v2",
+          "ref_luma_standard_v2",
+          "ref_couple_scale_v2"
+        ],
+        "required_props": [
+          "window",
+          "moon"
+        ],
+        "negative_space": "bottom_center",
+        "embedded_text_allowed": false,
+        "complete_anatomy_required": true
+      }
+    },
+    {
+      "scene_index": 4,
+      "scene_function": "resolution",
+      "duration_seconds": 7,
+      "location_id": "moonlit_sky",
+      "characters": [
+        "cat_moki_01",
+        "fox_luma_01"
+      ],
+      "outfit_ids": [
+        "blue_hoodie_dark_trousers_v2",
+        "pink_hoodie_dark_trousers_v2"
+      ],
+      "dialogue": [
+        {
+          "speaker": "luma",
+          "text": "Same moon."
+        },
+        {
+          "speaker": "moki",
+          "text": "Same us."
+        }
+      ],
+      "image_prompt": "plain_chubby_comic_v2, use all three canonical v2 references; matching moonlit split composition with Moki and Luma each touching a paw gently to their window, relaxed reassuring smiles, established adult couple connected despite temporary distance, complete anatomy, correct outfits and tails, centered moon, top-center negative space, no text.",
+      "negative_prompt": "No generated text, speech bubbles, captions, logos, watermarks, missing limbs, extra limbs, missing feet, extra tails, multiple fox tails, swapped outfits, swapped species markers, human hands, realistic fur, complex shading, crowded background, child-sized Luma, or incorrect couple scale.",
+      "motion": {
+        "motion_id": "slow_zoom",
+        "direction": "out",
+        "intensity": "subtle"
+      },
+      "transition_id": "short_fade",
+      "asset_requirements": {
+        "strategy": "prefer_existing",
+        "canonical_reference_ids": [
+          "ref_moki_standard_v2",
+          "ref_luma_standard_v2",
+          "ref_couple_scale_v2"
+        ],
+        "required_props": [
+          "window",
+          "moon"
+        ],
+        "negative_space": "top_center",
+        "embedded_text_allowed": false,
+        "complete_anatomy_required": true
+      }
+    }
+  ]
+}
