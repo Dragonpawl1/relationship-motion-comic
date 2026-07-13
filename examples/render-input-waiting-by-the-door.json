@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "render_job_id": "82000000-0000-4000-8000-000000000001",
+  "render_idempotency_key": "render:story_waiting_by_the_door_pilot_001:r1:json2video_moki_luma_v1",
+  "render_revision": 1,
+  "template_version": "json2video_moki_luma_v1",
+  "story_record_status": "render_pending",
+  "story": {
+    "schema_version": "1.0",
+    "story_id": "story_waiting_by_the_door_pilot_001",
+    "status": "generated",
+    "language": "en",
+    "title": "Three Minutes Late",
+    "logline": "Luma waits by the door, counts every late minute, and immediately forgives Moki when he arrives with her favorite snack.",
+    "primary_category": "light_misunderstanding",
+    "secondary_tags": ["waiting", "reunion", "domestic", "physical_affection"],
+    "archetype_id": "waiting_by_the_door",
+    "conflict_level": "very_light",
+    "conflict_type": "timing_mismatch",
+    "resolution_type": "reunion",
+    "ending_tone": "affectionate_reunion",
+    "duration_seconds": 26,
+    "scene_count": 4,
+    "positive_ending": true,
+    "temporary_long_distance": false,
+    "canonical_system": {
+      "style_id": "plain_chubby_comic_v2",
+      "character_ids": ["cat_moki_01", "fox_luma_01"],
+      "reference_ids": [
+        "ref_moki_standard_v2",
+        "ref_luma_standard_v2",
+        "ref_couple_scale_v2"
+      ],
+      "character_freeze": "active"
+    },
+    "production_constraints": {
+      "aspect_ratio": "9:16",
+      "width_px": 1080,
+      "height_px": 1920,
+      "one_image_per_scene": true,
+      "embedded_text_forbidden": true,
+      "renderer_added_text_required": true,
+      "complete_anatomy_required": true,
+      "adult_couple_context_required": true
+    },
+    "scenes": [
+      {
+        "scene_id": "scene_1",
+        "scene_number": 1,
+        "function": "setup",
+        "duration_seconds": 6,
+        "location_id": "apartment_entrance",
+        "time_of_day": "evening",
+        "emotional_beat": "Luma is affectionate but visibly serious about the promised arrival time.",
+        "characters": [
+          {
+            "character_id": "fox_luma_01",
+            "visual_presence": "on_screen",
+            "screen_position": "center",
+            "pose": "standing beside the apartment door while holding a simple clock close to her chest",
+            "expression": "mock_annoyed",
+            "gaze_target": "door"
+          }
+        ],
+        "dialogue": [
+          {
+            "speaker_character_id": "fox_luma_01",
+            "text": "He said seven.",
+            "delivery": "mock_annoyed",
+            "bubble_anchor": "upper_right",
+            "bubble_order": 1
+          }
+        ],
+        "image_brief": {
+          "shot_type": "wide_full_body",
+          "composition": "Full-body Luma centered beside a simple apartment door, with clear space above and to the right for one dialogue bubble.",
+          "action": "Luma checks the clock and leans slightly toward the door as she listens for Moki.",
+          "background": "Plain warm apartment entrance with minimal wall and door detail.",
+          "negative_space": "upper_right",
+          "lighting": "warm_indoor",
+          "generated_text_forbidden": true
+        },
+        "prop_ids": ["simple_clock"],
+        "motion": {
+          "type": "slow_zoom",
+          "direction": "in",
+          "intensity": "very_subtle"
+        },
+        "transition_out": "cut",
+        "canonical_reference_ids": [
+          "ref_moki_standard_v2",
+          "ref_luma_standard_v2",
+          "ref_couple_scale_v2"
+        ],
+        "quality_requirements": {
+          "canonical_identity_required": true,
+          "complete_anatomy_required": true,
+          "correct_tail_required": true,
+          "correct_outfit_required": true,
+          "relative_scale_required": true,
+          "embedded_text_forbidden": true,
+          "maximum_important_props": 3
+        }
+      },
+      {
+        "scene_id": "scene_2",
+        "scene_number": 2,
+        "function": "development",
+        "duration_seconds": 6,
+        "location_id": "front_door_interior",
+        "time_of_day": "evening",
+        "emotional_beat": "Moki arrives cheerfully while Luma presents the exact delay as evidence.",
+        "characters": [
+          {
+            "character_id": "cat_moki_01",
+            "visual_presence": "on_screen",
+            "screen_position": "left",
+            "pose": "standing just inside the open door with a snack bag held in one paw",
+            "expression": "soft_smile",
+            "gaze_target": "luma"
+          },
+          {
+            "character_id": "fox_luma_01",
+            "visual_presence": "on_screen",
+            "screen_position": "right",
+            "pose": "standing with the clock raised slightly toward Moki",
+            "expression": "mock_annoyed",
+            "gaze_target": "moki"
+          }
+        ],
+        "dialogue": [
+          {
+            "speaker_character_id": "fox_luma_01",
+            "text": "Seven-oh-three.",
+            "delivery": "mock_annoyed",
+            "bubble_anchor": "upper_right",
+            "bubble_order": 1
+          },
+          {
+            "speaker_character_id": "cat_moki_01",
+            "text": "That is basically seven.",
+            "delivery": "playful",
+            "bubble_anchor": "upper_left",
+            "bubble_order": 2
+          }
+        ],
+        "image_brief": {
+          "shot_type": "two_shot_full_body",
+          "composition": "Full-body Moki on the left and Luma on the right at the open apartment door, preserving their canonical 1.00 to 0.94 scale.",
+          "action": "Luma shows the clock while Moki answers with a gentle smile and keeps the snack bag partly behind his side.",
+          "background": "Simple open front door and plain hallway with no readable signs.",
+          "negative_space": "top_band",
+          "lighting": "warm_indoor",
+          "generated_text_forbidden": true
+        },
+        "prop_ids": ["simple_clock", "snack_bag"],
+        "motion": {
+          "type": "static_hold",
+          "direction": "none",
+          "intensity": "very_subtle"
+        },
+        "transition_out": "cut",
+        "canonical_reference_ids": [
+          "ref_moki_standard_v2",
+          "ref_luma_standard_v2",
+          "ref_couple_scale_v2"
+        ],
+        "quality_requirements": {
+          "canonical_identity_required": true,
+          "complete_anatomy_required": true,
+          "correct_tail_required": true,
+          "correct_outfit_required": true,
+          "relative_scale_required": true,
+          "embedded_text_forbidden": true,
+          "maximum_important_props": 3
+        }
+      },
+      {
+        "scene_id": "scene_3",
+        "scene_number": 3,
+        "function": "turn",
+        "duration_seconds": 6,
+        "location_id": "front_door_interior",
+        "time_of_day": "evening",
+        "emotional_beat": "The small complaint dissolves when Moki reveals that he stopped for Luma's favorite snack.",
+        "characters": [
+          {
+            "character_id": "cat_moki_01",
+            "visual_presence": "on_screen",
+            "screen_position": "left",
+            "pose": "holding the snack bag openly toward Luma with both feet fully visible",
+            "expression": "apologetic",
+            "gaze_target": "luma"
+          },
+          {
+            "character_id": "fox_luma_01",
+            "visual_presence": "on_screen",
+            "screen_position": "right",
+            "pose": "leaning slightly toward the snack bag while keeping an affectionate posture",
+            "expression": "surprised",
+            "gaze_target": "prop"
+          }
+        ],
+        "dialogue": [
+          {
+            "speaker_character_id": "cat_moki_01",
+            "text": "I brought your favorite.",
+            "delivery": "apologetic",
+            "bubble_anchor": "upper_left",
+            "bubble_order": 1
+          },
+          {
+            "speaker_character_id": "fox_luma_01",
+            "text": "You may enter.",
+            "delivery": "cheeky",
+            "bubble_anchor": "upper_right",
+            "bubble_order": 2
+          }
+        ],
+        "image_brief": {
+          "shot_type": "two_shot_full_body",
+          "composition": "Full-body couple two-shot with Moki offering the snack bag and Luma reacting, leaving uncluttered space above both characters.",
+          "action": "Moki reveals the snack bag; Luma's mock annoyance changes into a surprised affectionate smile.",
+          "background": "Minimal apartment entrance with the open door still visible.",
+          "negative_space": "top_band",
+          "lighting": "warm_indoor",
+          "generated_text_forbidden": true
+        },
+        "prop_ids": ["snack_bag"],
+        "motion": {
+          "type": "simple_blush_change",
+          "direction": "none",
+          "intensity": "subtle"
+        },
+        "transition_out": "crossfade",
+        "canonical_reference_ids": [
+          "ref_moki_standard_v2",
+          "ref_luma_standard_v2",
+          "ref_couple_scale_v2"
+        ],
+        "quality_requirements": {
+          "canonical_identity_required": true,
+          "complete_anatomy_required": true,
+          "correct_tail_required": true,
+          "correct_outfit_required": true,
+          "relative_scale_required": true,
+          "embedded_text_forbidden": true,
+          "maximum_important_props": 3
+        }
+      },
+      {
+        "scene_id": "scene_4",
+        "scene_number": 4,
+        "function": "resolution",
+        "duration_seconds": 8,
+        "location_id": "simple_hallway",
+        "time_of_day": "evening",
+        "emotional_beat": "They reunite warmly, making the three-minute delay irrelevant.",
+        "characters": [
+          {
+            "character_id": "cat_moki_01",
+            "visual_presence": "on_screen",
+            "screen_position": "left",
+            "pose": "standing in a gentle side hug with Luma while keeping complete readable anatomy",
+            "expression": "affectionate",
+            "gaze_target": "luma"
+          },
+          {
+            "character_id": "fox_luma_01",
+            "visual_presence": "on_screen",
+            "screen_position": "right",
+            "pose": "leaning into Moki's side hug with her single large white tail visible",
+            "expression": "eyes_gently_closed",
+            "gaze_target": "moki"
+          }
+        ],
+        "dialogue": [
+          {
+            "speaker_character_id": "fox_luma_01",
+            "text": "Next time, snacks first.",
+            "delivery": "playful",
+            "bubble_anchor": "upper_right",
+            "bubble_order": 1
+          }
+        ],
+        "image_brief": {
+          "shot_type": "two_shot_full_body",
+          "composition": "Full-body affectionate couple pose in a simple hallway, with Moki only subtly taller and both tails clearly distinguishable.",
+          "action": "Moki and Luma share a gentle side hug while Luma keeps the snack bag close.",
+          "background": "Plain warm hallway with almost no decorative detail.",
+          "negative_space": "upper_right",
+          "lighting": "warm_indoor",
+          "generated_text_forbidden": true
+        },
+        "prop_ids": ["snack_bag"],
+        "motion": {
+          "type": "slow_zoom",
+          "direction": "in",
+          "intensity": "subtle"
+        },
+        "transition_out": "fade",
+        "canonical_reference_ids": [
+          "ref_moki_standard_v2",
+          "ref_luma_standard_v2",
+          "ref_couple_scale_v2"
+        ],
+        "quality_requirements": {
+          "canonical_identity_required": true,
+          "complete_anatomy_required": true,
+          "correct_tail_required": true,
+          "correct_outfit_required": true,
+          "relative_scale_required": true,
+          "embedded_text_forbidden": true,
+          "maximum_important_props": 3
+        }
+      }
+    ]
+  },
+  "scene_assets": [
+    {
+      "scene_id": "scene_1",
+      "asset_id": "83000000-0000-4000-8000-000000000001",
+      "asset_status": "approved",
+      "storage_bucket": "assets-public",
+      "primary_image_url": "https://example.com/assets/story_waiting_by_the_door_pilot_001/scene_1.png",
+      "alternate_image_url": null,
+      "environment_overlay_url": null
+    },
+    {
+      "scene_id": "scene_2",
+      "asset_id": "83000000-0000-4000-8000-000000000002",
+      "asset_status": "approved",
+      "storage_bucket": "assets-public",
+      "primary_image_url": "https://example.com/assets/story_waiting_by_the_door_pilot_001/scene_2.png",
+      "alternate_image_url": null,
+      "environment_overlay_url": null
+    },
+    {
+      "scene_id": "scene_3",
+      "asset_id": "83000000-0000-4000-8000-000000000003",
+      "asset_status": "approved",
+      "storage_bucket": "assets-public",
+      "primary_image_url": "https://example.com/assets/story_waiting_by_the_door_pilot_001/scene_3_base.png",
+      "alternate_image_url": "https://example.com/assets/story_waiting_by_the_door_pilot_001/scene_3_blush.png",
+      "environment_overlay_url": null
+    },
+    {
+      "scene_id": "scene_4",
+      "asset_id": "83000000-0000-4000-8000-000000000004",
+      "asset_status": "approved",
+      "storage_bucket": "assets-public",
+      "primary_image_url": "https://example.com/assets/story_waiting_by_the_door_pilot_001/scene_4.png",
+      "alternate_image_url": null,
+      "environment_overlay_url": null
+    }
+  ],
+  "background_audio": {
+    "enabled": false
+  },
+  "webhook": {
+    "strategy": "none"
+  },
+  "render_options": {
+    "quality": "high",
+    "cache": true,
+    "dialogue_mode": "speech_bubbles_only"
+  }
+}
