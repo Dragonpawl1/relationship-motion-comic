@@ -1,0 +1,131 @@
+{
+  "config_version": "1.0",
+  "status": "active",
+  "last_updated": "2026-07-13",
+  "project_id": "relationship_motion_comic",
+  "work_package": "WP06",
+  "engine": {
+    "provider": "openai",
+    "model": "configured_in_make",
+    "structured_output_mode": "json_schema",
+    "temperature": 0.7,
+    "maximum_generation_attempts": 3,
+    "repair_attempts": 1,
+    "full_regeneration_attempts": 1,
+    "schema_bundle_strategy": "resolve_relative_refs_before_api_request"
+  },
+  "files": {
+    "contract": "docs/story-generation-contract.md",
+    "story_schema": "schemas/story.schema.json",
+    "scene_schema": "schemas/scene.schema.json",
+    "system_prompt": "prompts/story-generator-system.md",
+    "user_template": "prompts/story-generator-user-template.md"
+  },
+  "generation_defaults": {
+    "language": "en",
+    "duration_seconds": 26,
+    "scene_count": 4,
+    "story_status": "generated",
+    "positive_ending": true,
+    "adult_established_couple_context": true
+  },
+  "selection": {
+    "primary_category_distribution": {
+      "sweet_everyday": 0.4,
+      "cheeky_romantic": 0.3,
+      "light_misunderstanding": 0.3
+    },
+    "temporary_long_distance_share": {
+      "minimum": 0.05,
+      "maximum": 0.1,
+      "classification": "cross_category_secondary_tag"
+    },
+    "supported_archetype_ids": [
+      "waiting_by_the_door",
+      "stealing_the_warm_sofa_spot",
+      "shared_moon_long_distance"
+    ]
+  },
+  "canonical_system": {
+    "style_id": "plain_chubby_comic_v2",
+    "character_freeze": "active",
+    "character_ids": ["cat_moki_01", "fox_luma_01"],
+    "reference_ids": [
+      "ref_moki_standard_v2",
+      "ref_luma_standard_v2",
+      "ref_couple_scale_v2"
+    ],
+    "blocked_values": [
+      "bright_plain_comic_v1",
+      "cat_luma_01",
+      "ref_moki_standard_v1",
+      "ref_luma_standard_v1"
+    ]
+  },
+  "validation": {
+    "json_syntax_required": true,
+    "story_schema_required": true,
+    "scene_schema_required": true,
+    "semantic_validation_required": true,
+    "novelty_validation_required": true,
+    "scene_count_must_match_array_length": true,
+    "scene_numbers_must_be_consecutive": true,
+    "scene_ids_must_be_consecutive": true,
+    "final_scene_must_be_resolution": true,
+    "scene_duration_sum_must_match_story_duration": true,
+    "maximum_dialogue_words_per_bubble": 12,
+    "preferred_dialogue_words_per_bubble": {"minimum": 2, "maximum": 10},
+    "maximum_bubbles_per_scene": 2,
+    "maximum_important_props_per_scene": 3,
+    "canonical_reference_order_required": true,
+    "embedded_image_text_forbidden": true,
+    "positive_ending_required": true,
+    "dialogue_bubble_order_must_be_consecutive": true
+  },
+  "novelty": {
+    "recent_story_window": 30,
+    "reject_exact_title_duplicate": true,
+    "reject_substantially_equivalent_logline": true,
+    "reject_reused_dialogue_punchline": true,
+    "examples_are_templates_not_scripts": true
+  },
+  "retry_policy": {
+    "on_schema_failure": "repair_once_then_regenerate_once",
+    "on_semantic_failure": "repair_once_then_regenerate_once",
+    "on_duplicate": "regenerate_with_new_novelty_seed",
+    "on_persistent_failure": "set_validation_failed"
+  },
+  "production": {
+    "width_px": 1080,
+    "height_px": 1920,
+    "aspect_ratio": "9:16",
+    "one_image_per_scene": true,
+    "renderer_added_text": true,
+    "generated_image_text": false,
+    "supported_motion": [
+      "static_hold", "slow_zoom", "slow_pan", "slight_shake",
+      "two_frame_reaction", "simple_blush_change",
+      "simple_eye_close_change", "minimal_environmental_overlay"
+    ],
+    "supported_transitions": ["cut", "crossfade", "fade"]
+  },
+  "examples": [
+    "examples/story-example-waiting-by-the-door.json",
+    "examples/story-example-sofa-spot.json",
+    "examples/story-example-shared-moon.json"
+  ],
+  "implementation_status": {
+    "contract": "completed",
+    "schemas": "completed",
+    "prompts": "completed",
+    "examples": "completed",
+    "make_scenario": "pending_WP08",
+    "supabase_schema": "pending_WP07"
+  },
+  "schema_delivery": {
+    "repository_schema_mode": "relative_external_ref",
+    "story_to_scene_ref": "scene.schema.json",
+    "api_request_schema_mode": "resolved_bundle",
+    "unresolved_external_refs_allowed_in_api_request": false
+  }
+}
