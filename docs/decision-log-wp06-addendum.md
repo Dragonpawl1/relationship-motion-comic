@@ -1,7 +1,7 @@
 # Decision Log Addendum – WP06
 
 Status: active
-Version: 1.0
+Version: 1.1
 Implementation phase: WP06
 Last updated: 2026-07-13
 
@@ -42,7 +42,8 @@ New binding state:
 
 - canonical asset selection: `enabled`
 - character-freeze enforcement: `enabled`
-- story generation: `configured_pending_wp09`
+- story-generation contract: `completed`
+- story-generation runtime: `configured_pending_wp09`
 - scene-image generation: `configured_pending_wp09`
 - video rendering: `configured_pending_wp08_wp09`
 - social publishing: `blocked_pending_e2e_validation`
@@ -74,13 +75,12 @@ Reason:
 
 The project requires validation before scaling and must not publish unreviewed development outputs publicly.
 
-Affected files:
+Affected active files:
 
 - `docs/architecture.md`
 - `docs/content-bible.md`
 - `config/channel-config.json`
-- `config/story-schema.json`
-- `prompts/story-system.md`
+- `config/story-engine-config.json`
 - `docs/wp06-story-contract-audit.md`
 
 Affected future systems:
@@ -95,3 +95,83 @@ Affected future systems:
 Reactivation rule:
 
 Public social publishing may only change to `enabled` through a new documented decision after the WP10 private end-to-end audit has passed.
+
+---
+
+## Decision 034 – Canonical WP06 Story Contract Reconciliation
+
+Decision status:
+
+`approved`
+
+Implementation phase:
+
+`WP06`
+
+Context:
+
+A pre-existing WP06 story-generation implementation was recovered from the repository after part of the working chat context was no longer available.
+
+That implementation already contained a complete contract, separate story and scene schemas, a system prompt, a user template, an engine configuration, and three representative examples.
+
+During reconstruction, temporary parallel placeholder paths were also populated. Keeping two active story contracts would create schema drift and ambiguous runtime selection.
+
+Canonical WP06 files:
+
+- `docs/story-generation-contract.md`
+- `config/story-engine-config.json`
+- `schemas/story.schema.json`
+- `schemas/scene.schema.json`
+- `prompts/story-generator-system.md`
+- `prompts/story-generator-user-template.md`
+- `examples/story-example-waiting-by-the-door.json`
+- `examples/story-example-sofa-spot.json`
+- `examples/story-example-shared-moon.json`
+- `tests/wp06/validate_story_contract.py`
+- `docs/wp06-story-contract-audit.md`
+- `docs/architecture.md`
+
+Deprecated parallel paths:
+
+- `config/story-schema.json`
+- `prompts/story-system.md`
+- `tests/wp06/waiting-by-the-door.json`
+- `tests/wp06/stealing-the-warm-sofa-spot.json`
+- `tests/wp06/shared-moon-long-distance.json`
+
+Binding rule:
+
+Only the canonical WP06 files may be used for future Supabase, OpenAI, Make, renderer, and publishing implementations.
+
+The deprecated parallel files must be removed rather than maintained as alternate contracts.
+
+Schema-delivery rule:
+
+The repository story schema may retain its relative reference to `scene.schema.json`.
+
+Before an OpenAI request, the orchestration layer must resolve the relative reference and send a self-contained schema bundle.
+
+Work-package sequence after reconciliation:
+
+1. WP07 – Supabase Data Model
+2. WP08 – JSON2Video Rendering Template
+3. WP09 – Make Automation
+4. WP10 – Private End-to-End Test
+5. WP11 – Public Launch Gate
+
+Reason:
+
+One canonical contract prevents conflicting field names, enum values, example formats, validation logic, and downstream database mappings.
+
+Affected files:
+
+- `docs/architecture.md`
+- `docs/content-bible.md`
+- `config/channel-config.json`
+- `config/story-engine-config.json`
+- `tests/wp06/validate_story_contract.py`
+- `docs/wp06-story-contract-audit.md`
+
+Reconciliation result:
+
+`one_canonical_wp06_contract`
