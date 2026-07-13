@@ -1,11 +1,12 @@
 # Canonical Reference Register
 
 Status: active
-Version: 2.2
+Version: 2.3
 Project phase: phase_1
-Last updated: 2026-07-12
+Last updated: 2026-07-13
 Active style ID: plain_chubby_comic_v2
-Character freeze: not_active
+Character freeze: eligible_for_activation
+Runtime production status: blocked_until_channel_config_sync
 
 ## 1. Purpose
 
@@ -19,11 +20,13 @@ It defines:
 - generation status
 - approval status
 - storage status
+- storage verification
 - canonical eligibility
+- production eligibility
 - required filenames
 - required Supabase paths
-- production eligibility
 - character-freeze requirements
+- current migration status
 
 A generated image is not automatically canonical.
 
@@ -33,13 +36,12 @@ A reference becomes canonical only after:
 2. formal visual review
 3. explicit user approval
 4. correct file naming
-5. successful upload to canonical storage
-6. registration of the final storage path
-7. status change to `approved_canonical`
+5. upload to the required canonical storage path
+6. verification of the uploaded file
+7. registration of the verified storage path
+8. status change to `approved_canonical`
 
-Automated production may only use references with the status:
-
-`approved_canonical`
+All three required v2 references have completed these steps.
 
 ## 2. Status Definitions
 
@@ -47,39 +49,23 @@ Automated production may only use references with the status:
 
 The required reference has not yet been generated.
 
-It must not be used for:
-
-- production
-- character generation
-- scene generation
-- animation
-- composite references
+Production use is prohibited.
 
 ### generated
 
-The reference has been generated but has not yet been formally reviewed.
+The reference has been generated but has not yet passed formal review.
 
-It must not be treated as approved.
+Production use is prohibited.
 
 ### pending_review
 
-The reference has been generated and requires formal review.
+The generated reference requires formal visual review.
 
-Review must cover:
-
-- character identity
-- anatomy
-- proportions
-- clothing
-- species markers
-- style consistency
-- layout
-- continuity
-- prohibited elements
+Production use is prohibited.
 
 ### rejected
 
-The generated reference does not meet the binding requirements.
+The reference failed review.
 
 A rejected reference must not be:
 
@@ -91,17 +77,15 @@ A rejected reference must not be:
 
 ### approved_pending_upload
 
-The generated reference has passed formal review and has been explicitly approved by the user.
+The reference passed review and received explicit user approval, but canonical storage registration is incomplete.
 
-The approved file has not yet been uploaded and registered in canonical storage.
+Production use is prohibited.
 
-It must not be used by automated production workflows until:
+### approved_pending_storage_verification
 
-- the final approved file has been saved under the required filename
-- the file has been uploaded to the required Supabase path
-- the storage path has been verified
-- this register has been updated
-- the status has been changed to `approved_canonical`
+The approved file has been uploaded, but the stored object has not yet been verified.
+
+Production use is prohibited.
 
 ### approved_canonical
 
@@ -109,32 +93,35 @@ The reference has:
 
 - been generated
 - passed formal review
-- been explicitly approved
-- been uploaded under the required filename
-- been registered at the required canonical storage path
+- received explicit user approval
+- been saved under the required filename
+- been uploaded to the required storage path
+- passed storage verification
+- been registered in this document
 
-Only this status is valid for automated production.
+This status is eligible for automated production.
 
 ### deprecated
 
 The reference, character ID, style ID, or outfit ID is no longer active.
 
-Deprecated items must not be used for new generation or production.
+Deprecated items must be blocked in all new workflows.
 
 ## 3. Binding Canonical Rules
 
-Every canonical reference must preserve:
+Every canonical character reference must preserve:
 
 - active character identity
 - active species
 - active style ID
 - active outfit ID
-- approved proportions
+- approved body proportions
+- approved relative scale
 - approved colors
 - approved face construction
 - approved ear construction
 - approved tail construction
-- approved body construction
+- approved limb construction
 - approved outline system
 - approved shading level
 
@@ -142,7 +129,7 @@ Canonical references must contain:
 
 - no generated text
 - no character names
-- no labels
+- no view labels
 - no arrows
 - no measurements
 - no speech bubbles
@@ -153,7 +140,7 @@ Canonical references must contain:
 - no watermarks
 - no signatures
 
-Canonical references must not contain:
+Canonical and derivative production images must not contain:
 
 - missing limbs
 - additional limbs
@@ -167,6 +154,7 @@ Canonical references must not contain:
 - unintended clothing changes
 - unintended color changes
 - unintended scale changes
+- character redesigns
 
 ## 4. Active Visual System
 
@@ -190,20 +178,70 @@ Active Luma outfit ID:
 
 `pink_hoodie_dark_trousers_v2`
 
+Active Moki reference ID:
+
+`ref_moki_standard_v2`
+
+Active Luma reference ID:
+
+`ref_luma_standard_v2`
+
+Active couple reference ID:
+
+`ref_couple_scale_v2`
+
 Binding relative scale:
 
 - Moki: `1.00`
 - Luma: approximately `0.94`
 
-Binding character relationship:
+Binding relationship:
 
 - established adult couple
 - mutually affectionate
-- equal emotional positioning
-- no parent-child visual dynamic
+- emotionally equal
+- visually equal
+- no parent-child presentation
+- no owner-pet presentation
 - no child-sized character
 
-## 5. Directional Style Reference
+## 5. Canonical Priority Order
+
+The binding visual priority order is:
+
+1. `ref_moki_standard_v2` for Moki identity
+2. `ref_luma_standard_v2` for Luma identity
+3. `ref_couple_scale_v2` for relative scale and couple interaction
+4. approved scene-specific derivative references
+5. written production prompts
+
+Written prompts must not override canonical images.
+
+The individual character references define:
+
+- face construction
+- head construction
+- species markers
+- fur colors
+- clothing
+- body proportions
+- limb proportions
+- paw colors
+- tail construction
+- outline thickness
+- shading level
+
+The couple reference defines:
+
+- relative height
+- relative body width
+- standing scale
+- seated scale
+- standard couple spacing
+- affectionate interaction
+- adult couple presentation
+
+## 6. Directional Style Reference
 
 Reference ID:
 
@@ -223,22 +261,21 @@ Canonical eligibility:
 
 Purpose:
 
-- defining the target degree of simplicity
+- defining the intended simplicity
 - defining rounded chubby proportions
-- defining plain facial construction
+- defining minimal facial detail
 - defining thick clean outlines
+- defining flat or near-flat colors
 - defining minimal shading
-- defining basic couple tone
+- defining the basic affectionate couple tone
 
-The directional reference is not a production-ready canonical character reference.
-
-It must not override:
+The directional reference must not override:
 
 - `ref_moki_standard_v2`
 - `ref_luma_standard_v2`
 - `ref_couple_scale_v2`
 
-## 6. Deprecated References and IDs
+## 7. Deprecated References and IDs
 
 ### Deprecated Style
 
@@ -296,9 +333,9 @@ Replacement:
 
 `fox_luma_01`
 
-Deprecated items must be blocked in all automated workflows.
+All deprecated values must be rejected by automated production workflows.
 
-## 7. Moki Canonical Reference v2
+## 8. Moki Canonical Reference v2
 
 Reference ID:
 
@@ -332,89 +369,82 @@ Reference type:
 
 individual canonical full-body turnaround sheet
 
-Required filename:
+Filename:
 
 `moki_standard_reference_v2.png`
 
-Required Supabase bucket:
+Supabase bucket:
 
 `assets-public`
 
-Required Supabase path:
+Storage path:
 
 `canonical/moki/moki_standard_reference_v2.png`
 
-Required full storage key:
+Full storage key:
 
 `assets-public/canonical/moki/moki_standard_reference_v2.png`
 
-### Binding Layout
+### Canonical Layout
 
-The approved reference contains exactly four complete full-body views:
+The reference contains exactly four complete full-body views:
 
 1. full-body front view
 2. full-body three-quarter view
 3. full-body side view
 4. full-body back view
 
-Binding position order:
+Position order:
 
-- front view: upper left
-- three-quarter view: upper right
-- side view: lower left
-- back view: lower right
+- front: upper left
+- three-quarter: upper right
+- side: lower left
+- back: lower right
 
-### Approved Visual Characteristics
+### Canonical Moki Identity
 
 Moki is:
 
-- a warm vivid-orange cat
+- a warm vivid-orange anthropomorphic cat
 - visibly chubby
 - compact
 - rounded
-- slightly broader than Luma
-- designed with thick clean outlines
+- slightly taller and broader than Luma
+- rendered with thick clean outlines
 - rendered with flat or near-flat colors
 - rendered with minimal shading
 
-Required Moki characteristics:
+Binding characteristics:
 
 - large rounded head
 - rounded triangular cat ears
 - small black eyes
 - light cream muzzle
 - small simple nose
-- small open friendly mouth
+- small friendly mouth
 - simple whiskers
-- three simple darker-orange forehead stripes
-- orange cheek blush
+- three darker-orange forehead stripes
+- orange or peach cheek blush
 - short rounded arms
 - short rounded legs
 - orange paws and feet
-- one medium-short orange cat tail
+- exactly one medium-short orange cat tail
 - plain blue hoodie
-- two short white or cream drawstrings
+- two short light drawstrings
 - plain dark trousers
 
-### Approved Anatomy Conditions
+Moki must not receive:
 
-The approved turnaround contains:
+- pointed fox ears
+- a long fox muzzle
+- a large fluffy fox tail
+- white paws
+- missing forehead stripes
+- bear-like ears
+- dog-like features
+- additional tails
 
-- complete heads
-- complete ears
-- complete torsos
-- both arms
-- both legs
-- both feet
-- exactly one correct tail per view
-- no cropped body parts
-- no additional limbs
-- no additional feet
-- no additional tails
-- no human hands
-- no human fingers
-
-### Approval and Storage Status
+### Review and Registration
 
 Generation status:
 
@@ -434,34 +464,37 @@ Approval date:
 
 Storage status:
 
-`not_uploaded`
+`uploaded`
+
+Storage verification:
+
+`passed`
+
+Storage verification date:
+
+`2026-07-13`
+
+Uploaded file identity:
+
+`verified_against_user_approved_reference`
 
 Current status:
 
-`approved_pending_upload`
+`approved_canonical`
 
 Canonical eligibility:
 
-`blocked_until_storage_registration`
+`eligible`
 
-Production eligibility:
+Reference production eligibility:
 
-`blocked`
+`eligible`
 
-Required next action:
+Runtime production availability:
 
-Upload the approved file as:
+`pending_channel_config_sync`
 
-`assets-public/canonical/moki/moki_standard_reference_v2.png`
-
-After successful upload and verification, update:
-
-- storage status to `uploaded`
-- current status to `approved_canonical`
-- canonical eligibility to `eligible`
-- production eligibility to `eligible`
-
-## 8. Luma Canonical Reference v2
+## 9. Luma Canonical Reference v2
 
 Reference ID:
 
@@ -495,101 +528,87 @@ Reference type:
 
 individual canonical full-body turnaround sheet
 
-Required filename:
+Filename:
 
 `luma_standard_reference_v2.png`
 
-Required Supabase bucket:
+Supabase bucket:
 
 `assets-public`
 
-Required Supabase path:
+Storage path:
 
 `canonical/luma/luma_standard_reference_v2.png`
 
-Required full storage key:
+Full storage key:
 
 `assets-public/canonical/luma/luma_standard_reference_v2.png`
 
-### Binding Layout
+### Canonical Layout
 
-The approved reference contains exactly four complete full-body views:
+The reference contains exactly four complete full-body views:
 
 1. full-body front view
 2. full-body three-quarter view
 3. full-body side view
 4. full-body back view
 
-Binding position order:
+Position order:
 
-- front view: upper left
-- three-quarter view: upper right
-- side view: lower left
-- back view: lower right
+- front: upper left
+- three-quarter: upper right
+- side: lower left
+- back: lower right
 
-### Approved Visual Characteristics
+### Canonical Luma Identity
 
 Luma is:
 
-- a snow-white fox
+- a snow-white anthropomorphic fox
 - visibly chubby
 - compact
 - rounded
 - slightly shorter and narrower than Moki
 - clearly adult-sized beside Moki
-- designed with thick clean outlines
+- rendered with thick clean outlines
 - rendered with flat or near-flat colors
 - rendered with minimal shading
 
-Required Luma characteristics:
+Binding characteristics:
 
 - large rounded head
 - pointed fox ears
 - pale-pink inner ears
 - small black eyes
 - small black or very dark nose
-- small open friendly mouth
-- pink cheek blush
+- small friendly mouth
+- soft pink cheek blush
 - subtle outward fox-cheek silhouette
+- subtle fox-like muzzle
 - short rounded arms
 - short rounded legs
 - white paws and feet
 - exactly one large fluffy snow-white fox tail
 - plain coral-pink or soft-pink hoodie
-- two short white or cream drawstrings
+- two short light drawstrings
 - plain dark trousers
 
-Luma must contain:
+Luma must not receive:
 
-- no orange primary fur
-- no red primary fur
-- no grey primary fur
-- no brown primary fur
-- no dark ear tips
-- no dark tail tip
-- no thin cat-like tail
-- no rounded cat ears
-- no prominent cat whiskers
+- rounded cat ears
+- prominent cat whiskers
+- a thin cat-like tail
+- orange primary fur
+- red primary fur
+- grey primary fur
+- brown primary fur
+- dark ear tips
+- a dark tail tip
+- dog-like features
+- rabbit-like features
+- additional tails
 
-### Approved Anatomy Conditions
-
-The approved turnaround contains:
-
-- complete heads
-- complete ears
-- complete torsos
-- both arms
-- both legs
-- both feet
-- exactly one large fox tail per view
-- no cropped body parts
-- no additional limbs
-- no additional feet
-- no additional tails
-- no human hands
-- no human fingers
-
-### Approval and Storage Status
+### Review and Registration
 
 Generation status:
 
@@ -609,34 +628,37 @@ Approval date:
 
 Storage status:
 
-`not_uploaded`
+`uploaded`
+
+Storage verification:
+
+`passed`
+
+Storage verification date:
+
+`2026-07-13`
+
+Uploaded file identity:
+
+`verified_against_user_approved_reference`
 
 Current status:
 
-`approved_pending_upload`
+`approved_canonical`
 
 Canonical eligibility:
 
-`blocked_until_storage_registration`
+`eligible`
 
-Production eligibility:
+Reference production eligibility:
 
-`blocked`
+`eligible`
 
-Required next action:
+Runtime production availability:
 
-Upload the approved file as:
+`pending_channel_config_sync`
 
-`assets-public/canonical/luma/luma_standard_reference_v2.png`
-
-After successful upload and verification, update:
-
-- storage status to `uploaded`
-- current status to `approved_canonical`
-- canonical eligibility to `eligible`
-- production eligibility to `eligible`
-
-## 9. Couple-Scale Canonical Reference v2
+## 10. Couple-Scale Canonical Reference v2
 
 Reference ID:
 
@@ -651,7 +673,7 @@ Style ID:
 
 `plain_chubby_comic_v2`
 
-Referenced individual visual anchors:
+Referenced individual canonical anchors:
 
 - `ref_moki_standard_v2`
 - `ref_luma_standard_v2`
@@ -660,23 +682,23 @@ Reference type:
 
 composite canonical couple-scale sheet
 
-Required filename:
+Filename:
 
 `couple_scale_reference_v2.png`
 
-Required Supabase bucket:
+Supabase bucket:
 
 `assets-public`
 
-Required Supabase path:
+Storage path:
 
 `canonical/couple/couple_scale_reference_v2.png`
 
-Required full storage key:
+Full storage key:
 
 `assets-public/canonical/couple/couple_scale_reference_v2.png`
 
-### Binding Relative Scale
+### Canonical Relative Scale
 
 - Moki: `1.00`
 - Luma: approximately `0.94`
@@ -686,6 +708,7 @@ Moki appears:
 - subtly taller
 - subtly broader
 - equally chubby
+- equally adult
 
 Luma appears:
 
@@ -693,22 +716,23 @@ Luma appears:
 - subtly narrower
 - equally chubby
 - clearly adult-sized
+- emotionally equal
 
-### Binding Layout
+### Canonical Layout
 
-The approved couple reference contains exactly three visual groups:
+The approved reference contains exactly three visual groups:
 
 1. standing front scale comparison
 2. affectionate standing couple two-shot
 3. seated side-by-side scale comparison
 
-Required position order:
+Position order:
 
 - standing comparison: upper section
-- affectionate couple two-shot: middle section
+- affectionate couple view: middle section
 - seated comparison: lower section
 
-Required character order:
+Default character order:
 
 - Moki primarily on the left
 - Luma primarily on the right
@@ -719,20 +743,19 @@ Function status:
 
 `approved`
 
-Approval conditions passed:
+Verified conditions:
 
 - Moki positioned on the left
 - Luma positioned on the right
-- both characters shown completely
+- both characters completely visible
 - both characters standing on the same baseline
 - relative scale accepted
-- Moki slightly taller and broader
+- Moki subtly taller and broader
 - Luma clearly adult-sized
 - correct species markers
 - correct clothing
 - correct tails
-- no missing limbs
-- no additional limbs
+- complete anatomy
 
 ### Affectionate Couple Two-Shot
 
@@ -740,21 +763,18 @@ Function status:
 
 `approved`
 
-Approval conditions passed:
+Verified conditions:
 
 - Moki positioned primarily on the left
 - Luma positioned primarily on the right
-- both characters shown completely
+- both characters completely visible
 - simple affectionate interaction
-- Luma touches or embraces Moki
-- Moki and Luma lean naturally toward each other
-- no complex body overlap
-- no anatomical errors
-- correct character identities
+- mutually engaged body language
+- correct canonical faces
+- correct canonical body proportions
 - correct clothing
 - correct tails
-- no missing limbs
-- no additional limbs
+- complete anatomy
 
 ### Seated Scale Comparison
 
@@ -762,46 +782,21 @@ Function status:
 
 `approved`
 
-Approval conditions passed:
+Verified conditions:
 
 - Moki positioned on the left
 - Luma positioned on the right
-- both seated on one plain neutral sofa
+- both seated on the same neutral sofa
 - same seat height
-- relative scale accepted
+- accepted seated scale relationship
 - legs visible
 - feet visible
 - correct clothing
 - correct tails
-- no missing limbs
-- no additional limbs
-- no perspective distortion that invalidates scale
+- complete anatomy
+- no invalidating perspective distortion
 
-### Approved Visual Conditions
-
-The approved couple reference preserves:
-
-- Moki's canonical head shape
-- Moki's canonical face
-- Moki's forehead stripes
-- Moki's cream muzzle
-- Moki's orange paws
-- Moki's short orange cat tail
-- Moki's blue hoodie
-- Luma's canonical head shape
-- Luma's canonical fox ears
-- Luma's snow-white fur
-- Luma's pink cheek blush
-- Luma's white paws
-- Luma's large snow-white fox tail
-- Luma's pink hoodie
-- both characters' dark trousers
-- thick clean outlines
-- flat or near-flat colors
-- minimal shading
-- plain warm off-white background
-
-### Approval and Storage Status
+### Review and Registration
 
 Generation status:
 
@@ -823,7 +818,7 @@ Standing scale comparison:
 
 `approved`
 
-Standard couple two-shot:
+Affectionate couple two-shot:
 
 `approved`
 
@@ -833,19 +828,35 @@ Seated scale comparison:
 
 Storage status:
 
-`not_uploaded`
+`uploaded`
+
+Storage verification:
+
+`passed`
+
+Storage verification date:
+
+`2026-07-13`
+
+Uploaded file identity:
+
+`verified_against_user_approved_reference`
 
 Current status:
 
-`approved_pending_upload`
+`approved_canonical`
 
 Canonical eligibility:
 
-`blocked_until_storage_registration`
+`eligible`
 
-Production eligibility:
+Reference production eligibility:
 
-`blocked`
+`eligible`
+
+Runtime production availability:
+
+`pending_channel_config_sync`
 
 Step 18 execution status:
 
@@ -855,127 +866,181 @@ Step 18 approval status:
 
 `approved`
 
-Required next action:
+## 11. Canonical Storage Registry
 
-Upload the approved file as:
+| Reference ID | Filename | Storage path | Verification | Status |
+|---|---|---|---|---|
+| `ref_moki_standard_v2` | `moki_standard_reference_v2.png` | `canonical/moki/moki_standard_reference_v2.png` | `passed` | `approved_canonical` |
+| `ref_luma_standard_v2` | `luma_standard_reference_v2.png` | `canonical/luma/luma_standard_reference_v2.png` | `passed` | `approved_canonical` |
+| `ref_couple_scale_v2` | `couple_scale_reference_v2.png` | `canonical/couple/couple_scale_reference_v2.png` | `passed` | `approved_canonical` |
 
-`assets-public/canonical/couple/couple_scale_reference_v2.png`
-
-After successful upload and verification, update:
-
-- storage status to `uploaded`
-- current status to `approved_canonical`
-- canonical eligibility to `eligible`
-- production eligibility to `eligible`
-
-## 10. Couple Reference Coverage Rule
-
-The required couple-reference functions are:
-
-- standing scale comparison
-- standard affectionate couple two-shot
-- seated scale comparison
-
-Current function statuses:
-
-- standing scale comparison: `approved`
-- standard affectionate couple two-shot: `approved`
-- seated scale comparison: `approved`
-
-Functional review result:
-
-`passed`
-
-Storage registration result:
-
-`pending`
-
-Overall canonical status:
-
-`approved_pending_upload`
-
-## 11. Canonical Storage Rules
-
-All final canonical reference images must be stored in the Supabase bucket:
+Supabase bucket for all three files:
 
 `assets-public`
 
-Required storage structure:
+## 12. Canonical Storage Rules
+
+Canonical reference files must remain under:
 
 - `canonical/moki/`
 - `canonical/luma/`
 - `canonical/couple/`
 
-Required final files:
+Do not:
 
-- `canonical/moki/moki_standard_reference_v2.png`
-- `canonical/luma/luma_standard_reference_v2.png`
-- `canonical/couple/couple_scale_reference_v2.png`
+- overwrite a canonical file with an unreviewed generation
+- upload rejected intermediate generations
+- replace the approved file without a new review
+- reuse deprecated reference filenames
+- use automatically generated random filenames
+- alter the file extension
+- add filename suffixes such as `(1)`
+- store production scene images inside canonical folders
 
-File replacement rules:
+Any replacement of an approved canonical file requires:
 
-- do not overwrite an approved canonical file with an unreviewed generation
-- do not reuse deprecated filenames
-- do not upload rejected intermediate generations
-- do not upload concept images as canonical references
-- do not use automatic random filenames for canonical files
-- verify the public or signed URL after upload
-- record the verified storage path before activating canonical status
+1. a new generation
+2. formal review
+3. explicit user approval
+4. versioned file naming
+5. storage verification
+6. register update
+7. configuration update
 
-## 12. Automated Production Eligibility
+## 13. Production Eligibility
 
-Automated production workflows may use a reference only when:
+All three references satisfy the visual and storage requirements for production use.
 
-```text
-current_status = approved_canonical
-```
+Reference eligibility:
 
-The following statuses are blocked:
+- `ref_moki_standard_v2`: `eligible`
+- `ref_luma_standard_v2`: `eligible`
+- `ref_couple_scale_v2`: `eligible`
 
-- `pending_generation`
-- `generated`
-- `pending_review`
-- `rejected`
-- `approved_pending_upload`
-- `deprecated`
+Current runtime workflow status:
 
-Current production eligibility:
-
-- `ref_moki_standard_v2`: blocked
-- `ref_luma_standard_v2`: blocked
-- `ref_couple_scale_v2`: blocked
+`blocked_until_channel_config_sync`
 
 Reason:
 
-`canonical_storage_registration_pending`
+`channel_config_contains_pre_activation_reference_statuses`
 
-## 13. Character Freeze Requirements
+The production workflow must remain blocked until `config/channel-config.json` contains:
 
-The initial character freeze may be activated only when all of the following conditions are true:
+- all three references as `approved_canonical`
+- all three storage statuses as `uploaded`
+- all three storage verifications as `passed`
+- all three canonical eligibilities as `eligible`
+- character freeze as `active`
 
-- `ref_moki_standard_v2` has status `approved_canonical`
-- `ref_luma_standard_v2` has status `approved_canonical`
-- `ref_couple_scale_v2` has status `approved_canonical`
-- standing scale comparison has status `approved`
-- standard affectionate couple two-shot has status `approved`
-- seated scale comparison has status `approved`
-- all three storage paths have been verified
-- deprecated references are blocked
-- active character IDs are confirmed
-- active style ID is confirmed
-- active outfit IDs are confirmed
+## 14. Character Freeze Requirements
 
-Current character freeze:
+The initial character freeze requires:
 
-`not_active`
+- Moki reference status `approved_canonical`
+- Luma reference status `approved_canonical`
+- Couple reference status `approved_canonical`
+- standing scale comparison `approved`
+- affectionate couple two-shot `approved`
+- seated scale comparison `approved`
+- all three files uploaded
+- all three storage paths verified
+- all deprecated references blocked
+- active style ID confirmed
+- active character IDs confirmed
+- active outfit IDs confirmed
+- runtime configuration synchronized
 
-Remaining freeze blocker:
+Completed requirements:
 
-`canonical_storage_registration_pending`
+- Moki canonical approval: `completed`
+- Luma canonical approval: `completed`
+- Couple canonical approval: `completed`
+- Moki storage verification: `completed`
+- Luma storage verification: `completed`
+- Couple storage verification: `completed`
+- Couple function approvals: `completed`
+- Deprecated reference blocking: `completed`
+- Active style confirmation: `completed`
+- Active character-ID confirmation: `completed`
+- Active outfit-ID confirmation: `completed`
 
-## 14. Rejected Couple Generations
+Remaining requirement:
 
-Multiple intermediate couple-scale generations were rejected before the approved output was produced.
+`runtime_configuration_sync`
+
+Current character-freeze status:
+
+`eligible_for_activation`
+
+Character freeze activation:
+
+`pending_channel_config_sync`
+
+## 15. Character Freeze Consequences
+
+After activation, the following elements become frozen:
+
+### Moki
+
+- character ID
+- species
+- head shape
+- face construction
+- eye construction
+- ear shape
+- muzzle
+- forehead stripes
+- fur colors
+- body proportions
+- paw colors
+- tail construction
+- standard outfit
+- outline system
+- shading level
+
+### Luma
+
+- character ID
+- species
+- head shape
+- face construction
+- eye construction
+- ear shape
+- muzzle
+- fur colors
+- body proportions
+- paw colors
+- tail construction
+- standard outfit
+- outline system
+- shading level
+
+### Couple System
+
+- relative scale
+- adult couple presentation
+- basic affectionate relationship
+- standard body-width relationship
+- standing scale relationship
+- seated scale relationship
+- species distinction
+- tail distinction
+
+Future changes to frozen elements require:
+
+- a documented change request
+- a new decision-log entry
+- new versioned reference IDs
+- new reference files
+- formal review
+- explicit user approval
+- storage registration
+- configuration migration
+
+## 16. Rejected Couple Generations
+
+Multiple intermediate couple-scale generations were rejected before the final reference was approved.
 
 Primary rejection reasons included:
 
@@ -988,18 +1053,20 @@ Primary rejection reasons included:
 - excessive shading
 - excessive fabric detail
 - additional decorative elements
-- failure to follow the individual canonical references closely enough
+- failure to use the individual canonical references closely enough
 
-Rejected intermediate generations must not be:
+Rejected generations must not be:
 
 - uploaded
-- stored as canonical
-- referenced by production
-- used as future visual anchors
+- registered
+- referenced
+- used as visual anchors
+- used in future production
+- used for derivative assets
 
-Only the final user-approved couple sheet is eligible for canonical upload.
+Only the final approved and verified couple reference is canonical.
 
-## 15. Approval History
+## 17. Approval History
 
 ### Moki v2
 
@@ -1023,9 +1090,13 @@ Approval date:
 
 `2026-07-12`
 
+Storage verification:
+
+`passed`
+
 Current status:
 
-`approved_pending_upload`
+`approved_canonical`
 
 ### Luma v2
 
@@ -1049,9 +1120,13 @@ Approval date:
 
 `2026-07-12`
 
+Storage verification:
+
+`passed`
+
 Current status:
 
-`approved_pending_upload`
+`approved_canonical`
 
 ### Couple Scale v2
 
@@ -1079,11 +1154,15 @@ Approval date:
 
 `2026-07-12`
 
+Storage verification:
+
+`passed`
+
 Current status:
 
-`approved_pending_upload`
+`approved_canonical`
 
-## 16. Current Migration Status
+## 18. Current Migration Status
 
 Decision log:
 
@@ -1113,151 +1192,118 @@ Canonical reference register:
 
 `completed_with_this_commit`
 
-Channel configuration:
-
-`completed_pending_final_storage_sync`
-
 Moki canonical prompt v2:
 
-`completed`
+`active_canonical`
 
 Luma canonical prompt v2:
 
-`completed`
+`active_canonical`
 
-Couple-scale prompt v2:
+Couple-scale canonical prompt v2:
 
-`completed_pending_final_status_sync`
+`active_canonical`
 
-Moki reference v2 generated:
+Moki reference v2:
 
-`yes`
+`approved_canonical`
 
-Moki reference v2 approved:
+Luma reference v2:
 
-`yes`
+`approved_canonical`
 
-Moki reference v2 uploaded:
+Couple-scale reference v2:
 
-`no`
+`approved_canonical`
 
-Luma reference v2 generated:
+Moki storage verification:
 
-`yes`
+`passed`
 
-Luma reference v2 approved:
+Luma storage verification:
 
-`yes`
+`passed`
 
-Luma reference v2 uploaded:
+Couple storage verification:
 
-`no`
+`passed`
 
-Couple-scale reference v2 generated:
-
-`yes`
-
-Couple-scale reference v2 reviewed:
-
-`yes`
-
-Couple-scale reference v2 approved:
-
-`yes`
-
-Couple-scale reference v2 uploaded:
-
-`no`
-
-Step 18 executed:
-
-`yes`
-
-Step 18 approval:
+Step 18:
 
 `approved`
 
+Channel configuration:
+
+`pending_final_canonical_sync`
+
+WP05 consistency audit:
+
+`pending_final_update`
+
 Character freeze:
 
-`not_active`
+`eligible_for_activation`
 
-## 17. Binding Reference Summary
+Runtime production status:
 
-### Active Approved References Pending Upload
+`blocked_until_channel_config_sync`
+
+## 19. Binding Reference Summary
+
+Active canonical references:
 
 - `ref_moki_standard_v2`
 - `ref_luma_standard_v2`
 - `ref_couple_scale_v2`
 
-### Current Statuses
+All active canonical references have:
 
-`ref_moki_standard_v2`
+- generation status `generated`
+- review status `passed`
+- user approval status `approved`
+- storage status `uploaded`
+- storage verification `passed`
+- current status `approved_canonical`
+- canonical eligibility `eligible`
+- reference production eligibility `eligible`
 
-- generation: `generated`
-- review: `passed`
-- approval: `approved`
-- storage: `not_uploaded`
-- current status: `approved_pending_upload`
-
-`ref_luma_standard_v2`
-
-- generation: `generated`
-- review: `passed`
-- approval: `approved`
-- storage: `not_uploaded`
-- current status: `approved_pending_upload`
-
-`ref_couple_scale_v2`
-
-- generation: `generated`
-- review: `passed`
-- approval: `approved`
-- storage: `not_uploaded`
-- current status: `approved_pending_upload`
-
-### Active IDs
-
-Style ID:
+Active style ID:
 
 `plain_chubby_comic_v2`
 
-Moki character ID:
+Active Moki character ID:
 
 `cat_moki_01`
 
-Luma character ID:
+Active Luma character ID:
 
 `fox_luma_01`
 
-Moki outfit ID:
+Active Moki outfit ID:
 
 `blue_hoodie_dark_trousers_v2`
 
-Luma outfit ID:
+Active Luma outfit ID:
 
 `pink_hoodie_dark_trousers_v2`
 
-### Character Freeze
+Current character freeze:
 
-Current status:
-
-`not_active`
+`eligible_for_activation`
 
 Remaining blocker:
 
-`canonical_storage_registration_pending`
+`channel_config_sync`
 
-## 18. Required Next Actions
+## 20. Required Next Actions
 
-Complete the following actions in order:
+Complete the remaining actions in this order:
 
-1. save the approved Moki reference as `moki_standard_reference_v2.png`
-2. save the approved Luma reference as `luma_standard_reference_v2.png`
-3. save the approved couple reference as `couple_scale_reference_v2.png`
-4. upload all three files to the required Supabase paths
-5. verify all three storage paths
-6. update this register to `approved_canonical`
-7. synchronize `config/channel-config.json`
-8. synchronize `prompts/couple-scale-reference.md`
-9. activate the initial character freeze
-10. enable production workflows to use the canonical references
+1. synchronize `config/channel-config.json`
+2. set all three canonical references to `approved_canonical`
+3. register all three storage verifications as `passed`
+4. activate the character freeze in runtime configuration
+5. update this register from `eligible_for_activation` to `active`
+6. synchronize the couple prompt's global workflow status
+7. complete the final WP05 consistency audit
+8. enable canonical production workflows
