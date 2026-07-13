@@ -1,5 +1,5 @@
 {
-  "config_version": "2.4",
+  "config_version": "2.5",
   "status": "development",
   "last_updated": "2026-07-13",
   "project": {
@@ -10,8 +10,9 @@
     "character_system": "Moki & Luma v2",
     "character_freeze": "active",
     "canonical_system_status": "active",
+    "story_contract_status": "completed",
     "automation_deployment_status": "not_deployed",
-    "runtime_production_status": "canonical_ready_automation_not_deployed"
+    "runtime_production_status": "canonical_and_story_contract_ready_automation_not_deployed"
   },
   "platforms": {
     "active": [
@@ -177,18 +178,29 @@
   },
   "approved_story_archetypes": {
     "waiting_by_the_door": {
+      "permitted_primary_categories": [
+        "sweet_everyday",
+        "light_misunderstanding"
+      ],
       "conflict_level": "very_light",
       "conflict_type": "timing_mismatch",
       "resolution_type": "reunion",
       "ending_tone": "affectionate_reunion"
     },
     "stealing_the_warm_sofa_spot": {
+      "permitted_primary_categories": [
+        "cheeky_romantic",
+        "light_misunderstanding"
+      ],
       "conflict_level": "very_light",
       "conflict_type": "shared_space_dispute",
       "resolution_type": "making_room",
       "ending_tone": "cozy_affection"
     },
     "shared_moon_long_distance": {
+      "permitted_primary_categories": [
+        "sweet_everyday"
+      ],
       "required_secondary_tags": [
         "temporary_long_distance"
       ],
@@ -220,20 +232,28 @@
   },
   "story_contract": {
     "status": "completed",
-    "schema_version": "1.0",
-    "schema_path": "config/story-schema.json",
-    "prompt_version": "1.0",
-    "prompt_path": "prompts/story-system.md",
+    "contract_version": "1.0",
+    "engine_config_version": "1.1",
     "architecture_path": "docs/architecture.md",
-    "audit_path": "docs/wp06-story-contract-audit.md",
+    "contract_path": "docs/story-generation-contract.md",
+    "engine_config_path": "config/story-engine-config.json",
+    "story_schema_path": "schemas/story.schema.json",
+    "scene_schema_path": "schemas/scene.schema.json",
+    "system_prompt_path": "prompts/story-generator-system.md",
+    "user_template_path": "prompts/story-generator-user-template.md",
     "validator_path": "tests/wp06/validate_story_contract.py",
-    "fixture_paths": [
-      "tests/wp06/waiting-by-the-door.json",
-      "tests/wp06/stealing-the-warm-sofa-spot.json",
-      "tests/wp06/shared-moon-long-distance.json"
+    "audit_path": "docs/wp06-story-contract-audit.md",
+    "decision_addendum_path": "docs/decision-log-wp06-addendum.md",
+    "example_paths": [
+      "examples/story-example-waiting-by-the-door.json",
+      "examples/story-example-sofa-spot.json",
+      "examples/story-example-shared-moon.json"
     ],
-    "fixture_validation": "passed",
-    "cross_field_validation_required": true
+    "schema_delivery": "resolve_relative_refs_before_api_request",
+    "semantic_validation_required": true,
+    "novelty_validation_required": true,
+    "canonical_reference_order_required": true,
+    "contract_audit": "passed"
   },
   "production_images": {
     "width_px": 1080,
@@ -264,12 +284,15 @@
       "slow_zoom",
       "slow_pan",
       "slight_shake",
-      "fade",
-      "crossfade",
       "two_frame_reaction",
       "simple_blush_change",
       "simple_eye_close_change",
       "minimal_environmental_overlay"
+    ],
+    "supported_transitions": [
+      "cut",
+      "crossfade",
+      "fade"
     ],
     "unsupported": [
       "lip_sync",
@@ -315,7 +338,9 @@
     "reject_if_character_reinterpretation_requested": true,
     "reject_if_canonical_priority_order_violated": true,
     "require_story_schema_validation": true,
-    "require_cross_field_story_validation": true,
+    "require_scene_schema_validation": true,
+    "require_semantic_story_validation": true,
+    "require_novelty_validation": true,
     "reject_if_story_duplicate_detected": true
   },
   "publishing_safety": {
@@ -344,23 +369,33 @@
   "workflow_activation": {
     "canonical_asset_selection": "enabled",
     "character_freeze_enforcement": "enabled",
-    "story_generation": "configured_pending_wp09",
+    "story_generation_contract": "completed",
+    "story_generation_runtime": "configured_pending_wp09",
     "scene_image_generation": "configured_pending_wp09",
     "video_rendering": "configured_pending_wp08_wp09",
     "social_publishing": "blocked_pending_e2e_validation",
     "automated_production_deployment": "not_deployed",
     "final_activation_blocker": "wp10_private_end_to_end_test"
   },
+  "work_package_status": {
+    "WP05": "completed",
+    "WP06": "completed",
+    "WP07": "pending_supabase_data_model",
+    "WP08": "pending_json2video_template",
+    "WP09": "pending_make_automation",
+    "WP10": "pending_private_end_to_end_test",
+    "WP11": "pending_public_launch_gate"
+  },
   "migration_status": {
-    "decision_log": "completed",
+    "main_decision_log": "completed_through_WP05",
     "wp06_decision_addendum": "active",
     "visual_style_lock": "active_canonical",
     "character_design_spec": "approved_canonical_frozen",
     "character_brief": "completed",
-    "content_bible": "wp06_synced",
+    "content_bible": "wp06_reconciled",
     "story_taxonomy": "completed",
     "canonical_reference_register": "active",
-    "channel_config": "active",
+    "channel_config": "wp06_reconciled",
     "moki_prompt_v2": "active_canonical",
     "luma_prompt_v2": "active_canonical",
     "couple_scale_prompt_v2": "active_canonical",
@@ -369,11 +404,16 @@
     "couple_scale_reference_v2": "approved_canonical",
     "character_freeze": "active",
     "wp05_consistency_audit": "passed",
-    "wp06_architecture": "configured",
-    "wp06_story_schema": "configured",
-    "wp06_story_prompt": "active_contract",
-    "wp06_story_contract_fixtures": "validated",
+    "wp06_architecture": "completed",
+    "wp06_story_generation_contract": "completed",
+    "wp06_story_engine_config": "active_contract_not_deployed",
+    "wp06_story_schema": "completed",
+    "wp06_scene_schema": "completed",
+    "wp06_story_prompts": "completed",
+    "wp06_story_examples": "completed",
+    "wp06_story_validator": "completed",
     "wp06_story_contract_audit": "passed",
+    "parallel_placeholder_contracts": "removed",
     "automated_production": "not_deployed",
     "public_publishing": "blocked_pending_e2e_validation"
   }
