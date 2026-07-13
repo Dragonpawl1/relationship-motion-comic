@@ -1,13 +1,15 @@
 {
-  "config_version": "2.1",
+  "config_version": "2.2",
   "status": "active",
+  "last_updated": "2026-07-13",
   "project": {
     "project_id": "relationship_motion_comic",
     "channel_name": "Moki & Luma",
     "project_phase": "phase_1",
     "language": "en",
     "character_system": "Moki & Luma v2",
-    "character_freeze": "not_active"
+    "character_freeze": "active",
+    "runtime_production_status": "blocked_pending_final_document_sync_and_audit"
   },
   "platforms": {
     "active": [
@@ -23,7 +25,7 @@
   },
   "visual_style": {
     "active_style_id": "plain_chubby_comic_v2",
-    "status": "approved_for_canonical_reference_v2_generation",
+    "status": "approved_canonical_active",
     "deprecated_style_ids": [
       "bright_plain_comic_v1"
     ],
@@ -52,9 +54,13 @@
       "standard_outfit_id": "blue_hoodie_dark_trousers_v2",
       "canonical_reference_id": "ref_moki_standard_v2",
       "canonical_reference_generation_status": "generated",
+      "canonical_reference_review_status": "passed",
       "canonical_reference_approval_status": "approved",
-      "canonical_reference_storage_status": "not_uploaded",
-      "canonical_reference_status": "approved_pending_upload",
+      "canonical_reference_storage_status": "uploaded",
+      "canonical_reference_storage_verification": "passed",
+      "canonical_reference_status": "approved_canonical",
+      "canonical_eligibility": "eligible",
+      "production_eligibility": "eligible",
       "deprecated_reference_ids": [
         "ref_moki_standard_v1"
       ]
@@ -70,9 +76,13 @@
       "standard_outfit_id": "pink_hoodie_dark_trousers_v2",
       "canonical_reference_id": "ref_luma_standard_v2",
       "canonical_reference_generation_status": "generated",
+      "canonical_reference_review_status": "passed",
       "canonical_reference_approval_status": "approved",
-      "canonical_reference_storage_status": "not_uploaded",
-      "canonical_reference_status": "approved_pending_upload",
+      "canonical_reference_storage_status": "uploaded",
+      "canonical_reference_storage_verification": "passed",
+      "canonical_reference_status": "approved_canonical",
+      "canonical_eligibility": "eligible",
+      "production_eligibility": "eligible",
       "deprecated_character_ids": [
         "cat_luma_01"
       ],
@@ -91,46 +101,102 @@
       "ref_moki_standard_v2": {
         "character_id": "cat_moki_01",
         "generation_status": "generated",
+        "review_status": "passed",
         "approval_status": "approved",
-        "storage_status": "not_uploaded",
-        "current_status": "approved_pending_upload",
-        "canonical_eligibility": "blocked_until_storage_registration",
+        "storage_status": "uploaded",
+        "storage_verification": "passed",
+        "current_status": "approved_canonical",
+        "canonical_eligibility": "eligible",
+        "production_eligibility": "eligible",
         "required_filename": "moki_standard_reference_v2.png",
-        "required_storage_path": "canonical/moki/moki_standard_reference_v2.png"
+        "storage_bucket": "assets-public",
+        "storage_path": "canonical/moki/moki_standard_reference_v2.png",
+        "full_storage_key": "assets-public/canonical/moki/moki_standard_reference_v2.png"
       },
       "ref_luma_standard_v2": {
         "character_id": "fox_luma_01",
         "generation_status": "generated",
+        "review_status": "passed",
         "approval_status": "approved",
-        "storage_status": "not_uploaded",
-        "current_status": "approved_pending_upload",
-        "canonical_eligibility": "blocked_until_storage_registration",
+        "storage_status": "uploaded",
+        "storage_verification": "passed",
+        "current_status": "approved_canonical",
+        "canonical_eligibility": "eligible",
+        "production_eligibility": "eligible",
         "required_filename": "luma_standard_reference_v2.png",
-        "required_storage_path": "canonical/luma/luma_standard_reference_v2.png"
+        "storage_bucket": "assets-public",
+        "storage_path": "canonical/luma/luma_standard_reference_v2.png",
+        "full_storage_key": "assets-public/canonical/luma/luma_standard_reference_v2.png"
       }
     },
     "couple_reference": {
       "reference_id": "ref_couple_scale_v2",
       "generation_status": "generated",
-      "approval_status": "not_formally_reviewed",
-      "storage_status": "not_uploaded",
-      "current_status": "pending_review",
-      "canonical_eligibility": "blocked_until_review_and_storage_registration",
+      "review_status": "passed",
+      "approval_status": "approved",
+      "storage_status": "uploaded",
+      "storage_verification": "passed",
+      "current_status": "approved_canonical",
+      "canonical_eligibility": "eligible",
+      "production_eligibility": "eligible",
       "required_filename": "couple_scale_reference_v2.png",
-      "required_storage_path": "canonical/couple/couple_scale_reference_v2.png",
+      "storage_bucket": "assets-public",
+      "storage_path": "canonical/couple/couple_scale_reference_v2.png",
+      "full_storage_key": "assets-public/canonical/couple/couple_scale_reference_v2.png",
       "function_status": {
-        "standing_scale_comparison": "pending_review",
-        "standard_couple_two_shot": "pending_review",
-        "seated_scale_comparison": "pending_review"
+        "standing_scale_comparison": "approved",
+        "standard_couple_two_shot": "approved",
+        "seated_scale_comparison": "approved"
       }
     },
-    "character_freeze_requirements": [
-      "ref_moki_standard_v2:approved_canonical",
-      "ref_luma_standard_v2:approved_canonical",
-      "ref_couple_scale_v2:standing_scale_comparison:approved",
-      "ref_couple_scale_v2:standard_couple_two_shot:approved",
-      "ref_couple_scale_v2:seated_scale_comparison:approved",
-      "ref_couple_scale_v2:approved_canonical"
+    "canonical_priority_order": [
+      "ref_moki_standard_v2",
+      "ref_luma_standard_v2",
+      "ref_couple_scale_v2",
+      "approved_scene_specific_derivative_references",
+      "written_production_prompts"
+    ],
+    "character_freeze_requirements": {
+      "ref_moki_standard_v2": "satisfied",
+      "ref_luma_standard_v2": "satisfied",
+      "ref_couple_scale_v2": "satisfied",
+      "standing_scale_comparison": "satisfied",
+      "standard_couple_two_shot": "satisfied",
+      "seated_scale_comparison": "satisfied",
+      "storage_paths_verified": "satisfied",
+      "deprecated_references_blocked": "satisfied",
+      "active_style_confirmed": "satisfied",
+      "active_character_ids_confirmed": "satisfied",
+      "active_outfit_ids_confirmed": "satisfied",
+      "runtime_configuration_synchronized": "satisfied"
+    }
+  },
+  "character_freeze": {
+    "status": "active",
+    "activated_on": "2026-07-13",
+    "frozen_style_id": "plain_chubby_comic_v2",
+    "frozen_character_ids": [
+      "cat_moki_01",
+      "fox_luma_01"
+    ],
+    "frozen_reference_ids": [
+      "ref_moki_standard_v2",
+      "ref_luma_standard_v2",
+      "ref_couple_scale_v2"
+    ],
+    "frozen_outfit_ids": [
+      "blue_hoodie_dark_trousers_v2",
+      "pink_hoodie_dark_trousers_v2"
+    ],
+    "change_control_required": true,
+    "change_control_requirements": [
+      "decision_log_entry",
+      "new_versioned_reference_ids",
+      "new_reference_files",
+      "formal_review",
+      "explicit_user_approval",
+      "storage_registration",
+      "configuration_migration"
     ]
   },
   "content": {
@@ -379,16 +445,36 @@
       "ref_moki_standard_v1",
       "ref_luma_standard_v1"
     ],
+    "required_canonical_reference_ids": [
+      "ref_moki_standard_v2",
+      "ref_luma_standard_v2",
+      "ref_couple_scale_v2"
+    ],
     "allowed_canonical_reference_statuses_for_automated_production": [
       "approved_canonical"
     ],
+    "require_storage_verification_passed": true,
+    "require_character_freeze_active": true,
     "reject_if_reference_status_not_allowed": true,
+    "reject_if_storage_verification_missing": true,
+    "reject_if_character_freeze_not_active": true,
     "reject_if_unapproved_outfit_required": true,
     "reject_if_unapproved_asset_required": true,
     "reject_if_positive_ending_missing": true,
     "reject_if_scene_count_outside_range": true,
     "reject_if_complex_animation_required": true,
-    "reject_if_embedded_text_requested": true
+    "reject_if_embedded_text_requested": true,
+    "reject_if_character_reinterpretation_requested": true,
+    "reject_if_canonical_priority_order_violated": true
+  },
+  "workflow_activation": {
+    "canonical_asset_selection": "enabled",
+    "character_freeze_enforcement": "enabled",
+    "story_generation": "blocked_pending_final_audit",
+    "scene_image_generation": "blocked_pending_final_audit",
+    "video_rendering": "blocked_pending_final_audit",
+    "social_publishing": "blocked_pending_final_audit",
+    "final_activation_blocker": "wp05_consistency_audit"
   },
   "migration_status": {
     "decision_log": "completed",
@@ -397,22 +483,31 @@
     "character_brief": "completed",
     "content_bible": "completed",
     "story_taxonomy": "completed",
-    "canonical_reference_register": "completed",
+    "canonical_reference_register": "approved_canonical_pending_freeze_status_sync",
     "channel_config": "completed_with_this_commit",
-    "moki_prompt_v2": "completed",
-    "luma_prompt_v2": "completed",
-    "couple_scale_prompt_v2": "completed",
+    "moki_prompt_v2": "active_canonical",
+    "luma_prompt_v2": "active_canonical",
+    "couple_scale_prompt_v2": "active_canonical_pending_global_workflow_status_sync",
     "moki_reference_v2_generated": true,
     "moki_reference_v2_approved": true,
-    "moki_reference_v2_uploaded": false,
+    "moki_reference_v2_uploaded": true,
+    "moki_reference_v2_storage_verification": "passed",
+    "moki_reference_v2_status": "approved_canonical",
     "luma_reference_v2_generated": true,
     "luma_reference_v2_approved": true,
-    "luma_reference_v2_uploaded": false,
+    "luma_reference_v2_uploaded": true,
+    "luma_reference_v2_storage_verification": "passed",
+    "luma_reference_v2_status": "approved_canonical",
     "couple_scale_reference_v2_generated": true,
-    "couple_scale_reference_v2_reviewed": false,
-    "couple_scale_reference_v2_uploaded": false,
+    "couple_scale_reference_v2_reviewed": true,
+    "couple_scale_reference_v2_approved": true,
+    "couple_scale_reference_v2_uploaded": true,
+    "couple_scale_reference_v2_storage_verification": "passed",
+    "couple_scale_reference_v2_status": "approved_canonical",
     "step_18_executed": true,
-    "step_18_approval": "pending_review",
-    "character_freeze": "not_active"
+    "step_18_approval": "approved",
+    "character_freeze": "active",
+    "wp05_consistency_audit": "pending_final_update",
+    "automated_production": "blocked_pending_final_audit"
   }
 }
