@@ -1,305 +1,369 @@
 # WP05 Consistency Audit – Moki & Luma v2
 
-Status: passed_after_known_fix
-Version: 1.0
-Audit date: 2026-07-12
+Status: blocked_pending_document_sync
+Version: 2.0
+Audit date: 2026-07-13
 Project phase: phase_1
 Active style ID: plain_chubby_comic_v2
-Character freeze: not_active
+Character freeze: active
+Runtime production status: blocked_pending_final_audit
 
 ## 1. Purpose
 
-This document records the consistency audit performed after the Moki & Luma v2 character and style migration.
+This document records the final WP05 consistency audit for the Moki & Luma v2 character, style, canonical-reference, story, and runtime configuration system.
 
-The audit verifies alignment across:
+The audit determines whether automated production may be enabled.
 
-- active style identity
-- character identities
-- species
-- outfits
-- canonical references
-- story taxonomy
-- channel configuration
-- generation prompts
-- deprecated-value blocking
-- character-freeze status
+Production may only be activated when:
+
+- all active canonical references are approved and storage-verified
+- all active character and style IDs are consistent
+- the character freeze is active
+- deprecated values are blocked
+- story taxonomy values are valid
+- all binding documents reflect the active runtime state
+- no pre-approval or pre-freeze status remains in an active document
 
 ## 2. Audited Files
 
-The following files were included in the migration audit:
+The following files were reviewed:
 
-- docs/decision-log.md
-- docs/visual-style-lock.md
-- docs/character-design-spec.md
-- docs/character-brief.md
-- docs/content-bible.md
-- docs/story-taxonomy.md
-- docs/canonical-reference-register.md
-- config/channel-config.json
-- prompts/moki-canonical-reference.md
-- prompts/luma-canonical-reference.md
-- prompts/couple-scale-reference.md
+- `docs/decision-log.md`
+- `docs/visual-style-lock.md`
+- `docs/character-design-spec.md`
+- `docs/character-brief.md`
+- `docs/content-bible.md`
+- `docs/story-taxonomy.md`
+- `docs/canonical-reference-register.md`
+- `docs/wp05-consistency-audit.md`
+- `config/channel-config.json`
+- `prompts/moki-canonical-reference.md`
+- `prompts/luma-canonical-reference.md`
+- `prompts/couple-scale-reference.md`
 
-## 3. Active Style
+## 3. Active Canonical System
 
-Binding active style ID:
+Active style ID:
 
 `plain_chubby_comic_v2`
 
-Binding characteristics:
+Active character IDs:
 
-- plain
-- minimal
-- chubby
-- rounded
-- thick clean outlines
-- small black eyes
-- flat or near-flat colors
-- minimal shading
-- minimal backgrounds
-- scalable repeatable construction
+- Moki: `cat_moki_01`
+- Luma: `fox_luma_01`
 
-Previous active style:
+Active outfit IDs:
 
-`bright_plain_comic_v1`
+- Moki: `blue_hoodie_dark_trousers_v2`
+- Luma: `pink_hoodie_dark_trousers_v2`
 
-Current status of previous style:
+Active canonical reference IDs:
 
-`deprecated_superseded`
-
-The previous style may only remain in historical, migration, blocking, or rejection contexts.
-
-## 4. Active Character Identities
-
-### Moki
-
-Character ID:
-
-`cat_moki_01`
-
-Species:
-
-chubby orange anthropomorphic cat
-
-Standard outfit ID:
-
-`blue_hoodie_dark_trousers_v2`
-
-Required reference ID:
-
-`ref_moki_standard_v2`
-
-Relative scale:
-
-`1.00`
-
-### Luma
-
-Character ID:
-
-`fox_luma_01`
-
-Species:
-
-chubby snow-white anthropomorphic fox
-
-Standard outfit ID:
-
-`pink_hoodie_dark_trousers_v2`
-
-Required reference ID:
-
-`ref_luma_standard_v2`
-
-Relative scale:
-
-`0.94`
-
-Deprecated Luma character ID:
-
-`cat_luma_01`
-
-The deprecated Luma character ID may only remain in historical, migration, blocking, or rejection contexts.
-
-## 5. Character Relationship Scale
+- `ref_moki_standard_v2`
+- `ref_luma_standard_v2`
+- `ref_couple_scale_v2`
 
 Binding relative scale:
 
-- Moki: 1.00
-- Luma: approximately 0.94
+- Moki: `1.00`
+- Luma: approximately `0.94`
 
-Binding interpretation:
+Character freeze:
 
-- Moki is subtly taller
-- Moki is subtly broader
-- both characters are visibly chubby
-- Luma remains clearly adult-sized
-- Luma must not appear child-sized
+`active`
 
-The earlier scale value of 0.92 is not active.
+## 4. Canonical Reference Verification
 
-## 6. Canonical Reference Status
+### Moki
 
-### Deprecated References
+Reference ID:
 
-- `ref_moki_standard_v1`: deprecated_superseded
-- `ref_luma_standard_v1`: deprecated_superseded
+`ref_moki_standard_v2`
 
-These references are forbidden for new generation.
+Verified status:
 
-### Required New References
+- generation: `generated`
+- formal review: `passed`
+- user approval: `approved`
+- storage: `uploaded`
+- storage verification: `passed`
+- current status: `approved_canonical`
+- canonical eligibility: `eligible`
+- production eligibility: `eligible`
 
-- `ref_moki_standard_v2`: pending_generation
-- `ref_luma_standard_v2`: pending_generation
-- `ref_couple_scale_v2`: blocked_until_individual_v2_approval
+### Luma
 
-The couple-scale reference may only be generated after both individual v2 references receive:
+Reference ID:
 
-`approved_canonical`
+`ref_luma_standard_v2`
 
-## 7. Story-System Alignment
+Verified status:
 
-Binding primary categories:
+- generation: `generated`
+- formal review: `passed`
+- user approval: `approved`
+- storage: `uploaded`
+- storage verification: `passed`
+- current status: `approved_canonical`
+- canonical eligibility: `eligible`
+- production eligibility: `eligible`
+
+### Couple Scale
+
+Reference ID:
+
+`ref_couple_scale_v2`
+
+Verified status:
+
+- generation: `generated`
+- formal review: `passed`
+- user approval: `approved`
+- storage: `uploaded`
+- storage verification: `passed`
+- current status: `approved_canonical`
+- canonical eligibility: `eligible`
+- production eligibility: `eligible`
+
+Approved couple-reference functions:
+
+- `standing_scale_comparison`
+- `standard_couple_two_shot`
+- `seated_scale_comparison`
+
+Canonical reference audit result:
+
+`passed`
+
+## 5. Prompt Alignment
+
+### Moki Prompt
+
+Verified values:
+
+- status: `active_canonical`
+- style ID: `plain_chubby_comic_v2`
+- character ID: `cat_moki_01`
+- reference ID: `ref_moki_standard_v2`
+- storage status: `uploaded`
+- storage verification: `passed`
+- canonical status: `approved_canonical`
+- production eligibility: `eligible`
+
+Result:
+
+`passed`
+
+### Luma Prompt
+
+Verified values:
+
+- status: `active_canonical`
+- style ID: `plain_chubby_comic_v2`
+- character ID: `fox_luma_01`
+- reference ID: `ref_luma_standard_v2`
+- storage status: `uploaded`
+- storage verification: `passed`
+- canonical status: `approved_canonical`
+- production eligibility: `eligible`
+
+Result:
+
+`passed`
+
+### Couple Prompt
+
+Verified values:
+
+- status: `active_canonical`
+- style ID: `plain_chubby_comic_v2`
+- reference ID: `ref_couple_scale_v2`
+- storage status: `uploaded`
+- storage verification: `passed`
+- canonical status: `approved_canonical`
+- character freeze: `active`
+- global workflow status: `blocked_pending_final_audit`
+- final blocker: `wp05_consistency_audit`
+
+Result:
+
+`passed`
+
+## 6. Story-System Alignment
+
+Binding primary category distribution:
 
 - `sweet_everyday`: 40 percent
 - `cheeky_romantic`: 30 percent
 - `light_misunderstanding`: 30 percent
 
-Binding long-distance classification:
+Temporary long-distance classification:
+
+`cross_category_secondary_tag`
+
+Required long-distance tag:
 
 `temporary_long_distance`
 
-Long-distance stories are a cross-category secondary tag and not a fourth primary category.
-
-Recommended long-distance share:
-
-approximately 5 to 10 percent
-
-Binding approved full archetypes:
+Approved fully specified archetypes:
 
 - `waiting_by_the_door`
 - `stealing_the_warm_sofa_spot`
 - `shared_moon_long_distance`
 
-## 8. Known Correction
-
-The following invalid conflict-level value was removed:
-
-`none_or_emotional_distance_only`
-
-The valid conflict-level value for `shared_moon_long_distance` is:
+The `shared_moon_long_distance` archetype uses the valid conflict level:
 
 `none`
 
-Binding approved conflict-level IDs:
+The invalid legacy value is absent from the active taxonomy:
 
-- `none`
-- `very_light`
-- `light`
+`none_or_emotional_distance_only`
 
-## 9. Production Rules
+Story taxonomy audit result:
 
-Production scene images must contain:
+`passed`
 
-- no speech bubbles
-- no dialogue
-- no captions
-- no panel numbers
-- no character names
-- no logos
-- no watermarks
-- no generated text
-
-Speech bubbles and dialogue are added during video rendering.
+## 7. Production Image and Motion Rules
 
 Binding production format:
 
 - width: 1080 pixels
 - height: 1920 pixels
 - aspect ratio: 9:16
+- scene count: 3 to 5
+- default duration: 26 seconds
+- allowed duration: 22 to 32 seconds
 
-## 10. Deprecated-Value Blocking
+Production images must contain no generated:
 
-The following values must be blocked from active generation:
+- dialogue
+- speech bubbles
+- captions
+- panel numbers
+- character names
+- logos
+- watermarks
+- readable text
+
+Supported motion remains limited to:
+
+- static hold
+- slow zoom
+- slow pan
+- slight shake
+- fade
+- crossfade
+- two-frame reaction
+- simple blush change
+- simple eye-close change
+- minimal environmental overlay
+
+Production-rule audit result:
+
+`passed`
+
+## 8. Deprecated-Value Blocking
+
+The following values are blocked from active generation:
 
 - `bright_plain_comic_v1`
 - `cat_luma_01`
 - `ref_moki_standard_v1`
 - `ref_luma_standard_v1`
 
-These values may remain only for:
+They may remain only in:
 
-- historical traceability
-- migration documentation
-- explicit deprecation
-- rejection criteria
+- historical documentation
+- migration records
+- explicit deprecation sections
+- rejection rules
 - automated blocking rules
 
-## 11. Generation Prompt Alignment
-
-Moki prompt:
-
-- reference ID: `ref_moki_standard_v2`
-- character ID: `cat_moki_01`
-- style ID: `plain_chubby_comic_v2`
-- status: `ready_for_generation`
-
-Luma prompt:
-
-- reference ID: `ref_luma_standard_v2`
-- character ID: `fox_luma_01`
-- style ID: `plain_chubby_comic_v2`
-- status: `ready_for_generation`
-
-Couple-scale prompt:
-
-- reference ID: `ref_couple_scale_v2`
-- style ID: `plain_chubby_comic_v2`
-- status: `blocked_until_individual_v2_approval`
-
-## 12. Pre-Generation Gate
-
-Moki v2 generation:
-
-`eligible`
-
-Luma v2 generation:
-
-`eligible`
-
-Couple-scale v2 generation:
-
-`blocked`
-
-Step 18 execution:
-
-`not_executed`
-
-Character freeze:
-
-`not_active`
-
-## 13. Remaining Migration Items
-
-The following items remain open:
-
-- generate Moki canonical reference v2
-- review and approve Moki canonical reference v2
-- upload and register Moki canonical reference v2
-- generate Luma canonical reference v2
-- review and approve Luma canonical reference v2
-- upload and register Luma canonical reference v2
-- generate couple-scale reference v2
-- review all three couple-reference functions
-- activate the initial character freeze
-
-## 14. Audit Result
-
-Style consistency:
+Deprecated-value blocking result:
 
 `passed`
 
-Character identity consistency:
+## 9. Runtime Configuration
+
+Verified runtime values in `config/channel-config.json`:
+
+- character freeze: `active`
+- canonical asset selection: `enabled`
+- character-freeze enforcement: `enabled`
+- all three canonical references: `approved_canonical`
+- all three storage verifications: `passed`
+- all three production eligibilities: `eligible`
+
+Current workflow states:
+
+- story generation: `blocked_pending_final_audit`
+- scene image generation: `blocked_pending_final_audit`
+- video rendering: `blocked_pending_final_audit`
+- social publishing: `blocked_pending_final_audit`
+
+Runtime configuration result:
+
+`passed_with_expected_audit_block`
+
+## 10. Blocking Document Inconsistencies
+
+The final audit identified three active-document status values that still describe an earlier implementation stage.
+
+### Blocker 1 – Visual Style Lock
+
+File:
+
+`docs/visual-style-lock.md`
+
+Current stale value:
+
+`Style status: approved for canonical reference v2 generation`
+
+Required active value:
+
+`Style status: approved_canonical_active`
+
+### Blocker 2 – Character Design Specification
+
+File:
+
+`docs/character-design-spec.md`
+
+Current stale value:
+
+`Character system status: pending canonical reference v2 approval`
+
+Required active value:
+
+`Character system status: approved_canonical_frozen`
+
+The file also contains pre-generation wording such as:
+
+- `Canonical reference ID to be created`
+
+This wording must be updated to active canonical-reference wording.
+
+### Blocker 3 – Content Bible
+
+File:
+
+`docs/content-bible.md`
+
+Current stale value:
+
+`Character freeze: not_active`
+
+Required active value:
+
+`Character freeze: active`
+
+## 11. Audit Gate Decision
+
+Canonical references:
+
+`passed`
+
+Character identities:
 
 `passed`
 
@@ -311,15 +375,15 @@ Outfit consistency:
 
 `passed`
 
-Scale consistency:
+Relative scale consistency:
+
+`passed`
+
+Prompt consistency:
 
 `passed`
 
 Story taxonomy consistency:
-
-`passed_after_known_fix`
-
-Prompt consistency:
 
 `passed`
 
@@ -327,10 +391,34 @@ Deprecated-value blocking:
 
 `passed`
 
-Character-freeze readiness:
+Storage verification:
 
-`not_yet_eligible`
+`passed`
+
+Character-freeze activation:
+
+`passed`
+
+Binding-document status synchronization:
+
+`failed_with_three_known_blockers`
 
 Final audit status:
 
-`passed_for_individual_v2_reference_generation`
+`blocked_pending_document_sync`
+
+## 12. Required Next Actions
+
+Complete the following actions in order:
+
+1. update `docs/visual-style-lock.md` to the active canonical style state
+2. update `docs/character-design-spec.md` to the approved canonical frozen state
+3. update `docs/content-bible.md` to `Character freeze: active`
+4. rerun this consistency audit
+5. set the final audit status to `passed`
+6. enable story generation
+7. enable scene image generation
+8. enable video rendering
+9. keep social publishing disabled until the first end-to-end test has passed
+
+Automated production must remain blocked until all three document blockers are resolved and this audit is updated again.
