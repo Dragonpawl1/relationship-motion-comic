@@ -1,6 +1,6 @@
 {
-  "config_version": "1.0",
-  "status": "active",
+  "config_version": "1.1",
+  "status": "active_contract_not_deployed",
   "last_updated": "2026-07-13",
   "project_id": "relationship_motion_comic",
   "work_package": "WP06",
@@ -15,11 +15,15 @@
     "schema_bundle_strategy": "resolve_relative_refs_before_api_request"
   },
   "files": {
+    "architecture": "docs/architecture.md",
     "contract": "docs/story-generation-contract.md",
     "story_schema": "schemas/story.schema.json",
     "scene_schema": "schemas/scene.schema.json",
     "system_prompt": "prompts/story-generator-system.md",
-    "user_template": "prompts/story-generator-user-template.md"
+    "user_template": "prompts/story-generator-user-template.md",
+    "validator": "tests/wp06/validate_story_contract.py",
+    "audit": "docs/wp06-story-contract-audit.md",
+    "decision_addendum": "docs/decision-log-wp06-addendum.md"
   },
   "generation_defaults": {
     "language": "en",
@@ -49,7 +53,10 @@
   "canonical_system": {
     "style_id": "plain_chubby_comic_v2",
     "character_freeze": "active",
-    "character_ids": ["cat_moki_01", "fox_luma_01"],
+    "character_ids": [
+      "cat_moki_01",
+      "fox_luma_01"
+    ],
     "reference_ids": [
       "ref_moki_standard_v2",
       "ref_luma_standard_v2",
@@ -74,13 +81,18 @@
     "final_scene_must_be_resolution": true,
     "scene_duration_sum_must_match_story_duration": true,
     "maximum_dialogue_words_per_bubble": 12,
-    "preferred_dialogue_words_per_bubble": {"minimum": 2, "maximum": 10},
+    "preferred_dialogue_words_per_bubble": {
+      "minimum": 2,
+      "maximum": 10
+    },
     "maximum_bubbles_per_scene": 2,
     "maximum_important_props_per_scene": 3,
     "canonical_reference_order_required": true,
     "embedded_image_text_forbidden": true,
     "positive_ending_required": true,
-    "dialogue_bubble_order_must_be_consecutive": true
+    "dialogue_bubble_order_must_be_consecutive": true,
+    "dialogue_speaker_must_be_present": true,
+    "deprecated_values_forbidden": true
   },
   "novelty": {
     "recent_story_window": 30,
@@ -103,29 +115,62 @@
     "renderer_added_text": true,
     "generated_image_text": false,
     "supported_motion": [
-      "static_hold", "slow_zoom", "slow_pan", "slight_shake",
-      "two_frame_reaction", "simple_blush_change",
-      "simple_eye_close_change", "minimal_environmental_overlay"
+      "static_hold",
+      "slow_zoom",
+      "slow_pan",
+      "slight_shake",
+      "two_frame_reaction",
+      "simple_blush_change",
+      "simple_eye_close_change",
+      "minimal_environmental_overlay"
     ],
-    "supported_transitions": ["cut", "crossfade", "fade"]
+    "supported_transitions": [
+      "cut",
+      "crossfade",
+      "fade"
+    ]
   },
   "examples": [
     "examples/story-example-waiting-by-the-door.json",
     "examples/story-example-sofa-spot.json",
     "examples/story-example-shared-moon.json"
   ],
+  "publishing_gate": {
+    "public_publishing_allowed": false,
+    "status": "blocked_pending_e2e_validation",
+    "binding_decision": "Decision 033",
+    "final_blocker": "wp10_private_end_to_end_test",
+    "allowed_development_modes": [
+      "private",
+      "unlisted",
+      "manual_review_without_publishing"
+    ]
+  },
   "implementation_status": {
+    "architecture": "completed",
     "contract": "completed",
     "schemas": "completed",
     "prompts": "completed",
     "examples": "completed",
-    "make_scenario": "pending_WP08",
-    "supabase_schema": "pending_WP07"
+    "validator": "completed",
+    "contract_audit": "passed",
+    "supabase_schema": "pending_WP07",
+    "json2video_template": "pending_WP08",
+    "make_scenario": "pending_WP09",
+    "private_end_to_end_test": "pending_WP10",
+    "public_launch_gate": "pending_WP11"
   },
   "schema_delivery": {
     "repository_schema_mode": "relative_external_ref",
     "story_to_scene_ref": "scene.schema.json",
     "api_request_schema_mode": "resolved_bundle",
     "unresolved_external_refs_allowed_in_api_request": false
-  }
+  },
+  "deprecated_parallel_paths": [
+    "config/story-schema.json",
+    "prompts/story-system.md",
+    "tests/wp06/waiting-by-the-door.json",
+    "tests/wp06/stealing-the-warm-sofa-spot.json",
+    "tests/wp06/shared-moon-long-distance.json"
+  ]
 }
