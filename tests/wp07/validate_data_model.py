@@ -17,6 +17,7 @@ SCHEMA_PATH = REPO_ROOT / "sql" / "schema.sql"
 DATABASE_CONFIG_PATH = REPO_ROOT / "config" / "database-config.json"
 CANONICAL_SEED_PATH = REPO_ROOT / "sql" / "seed_canonical_assets.sql"
 VERIFY_PATH = REPO_ROOT / "sql" / "verify_wp07.sql"
+WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "contract-validation.yml"
 
 REQUIRED_TABLES = (
     "idempotency_keys",
@@ -91,12 +92,14 @@ def main() -> int:
         DATABASE_CONFIG_PATH,
         CANONICAL_SEED_PATH,
         VERIFY_PATH,
+        WORKFLOW_PATH,
     ):
         require(path.exists(), f"missing required file: {path.relative_to(REPO_ROOT)}")
 
     schema = SCHEMA_PATH.read_text(encoding="utf-8")
     seed = CANONICAL_SEED_PATH.read_text(encoding="utf-8")
     verify = VERIFY_PATH.read_text(encoding="utf-8")
+    workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
     config = json.loads(DATABASE_CONFIG_PATH.read_text(encoding="utf-8"))
 
     require("Status: not configured" not in schema, "schema placeholder is still active")
@@ -131,7 +134,6 @@ def main() -> int:
 
     require("create policy" in schema_lower, "no RLS policies were created")
     require("to anon" not in schema_lower, "anon policy or grant detected")
-    require("private_test_approval_required" not in schema_lower or True, "reserved check")
     require("PRIVATE_TEST_APPROVAL_REQUIRED" in schema, "publishing approval guard is missing")
     require("APPROVED_ASSET_STORAGE_IDENTITY_IMMUTABLE" in schema, "asset immutability guard is missing")
     require("SCENE_COUNT_MISMATCH" in schema, "story persistence scene-count guard is missing")
@@ -147,11 +149,17 @@ def main() -> int:
         require(value in seed, f"canonical seed missing reference: {value}")
 
     require("rollback;" in verify.lower(), "verification script must roll back test records")
+    require("validation_layers(validation_layer)" in verify, "validation-layer enumeration is not explicitly aliased")
     require("PRIVATE_TEST_APPROVAL_REQUIRED" in verify, "verification script does not test the publishing gate")
     require("assert_story_persistence_ready" in schema, "persistence assertion function missing")
 
+    require("postgres:15" in workflow, "PostgreSQL 15 service is missing from CI")
+    require("psql -v ON_ERROR_STOP=1 -f sql/schema.sql" in workflow, "CI does not apply the WP07 schema")
+    require("psql -v ON_ERROR_STOP=1 -f sql/seed_canonical_assets.sql" in workflow, "CI does not apply canonical asset seed")
+    require("psql -v ON_ERROR_STOP=1 -f sql/verify_wp07.sql" in workflow, "CI does not run transactional verification")
+
     print("PASS: WP07 static data-model contract is internally consistent")
-    print("NOTE: Supabase deployment and transactional SQL execution remain separate manual steps")
+    print("NOTE: target Supabase deployment remains a separate controlled step")
     return 0
 
 
