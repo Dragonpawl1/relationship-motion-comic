@@ -1,5 +1,5 @@
 {
-  "config_version": "1.1",
+  "config_version": "1.2",
   "status": "active_contract_not_deployed",
   "last_updated": "2026-07-13",
   "project_id": "relationship_motion_comic",
@@ -16,6 +16,8 @@
   },
   "files": {
     "architecture": "docs/architecture.md",
+    "wp07_architecture_addendum": "docs/architecture-wp07-addendum.md",
+    "wp08_architecture_addendum": "docs/architecture-wp08-addendum.md",
     "contract": "docs/story-generation-contract.md",
     "story_schema": "schemas/story.schema.json",
     "scene_schema": "schemas/scene.schema.json",
@@ -23,7 +25,9 @@
     "user_template": "prompts/story-generator-user-template.md",
     "validator": "tests/wp06/validate_story_contract.py",
     "audit": "docs/wp06-story-contract-audit.md",
-    "decision_addendum": "docs/decision-log-wp06-addendum.md"
+    "decision_addendum": "docs/decision-log-wp06-addendum.md",
+    "database_config": "config/database-config.json",
+    "render_engine_config": "config/render-engine-config.json"
   },
   "generation_defaults": {
     "language": "en",
@@ -114,6 +118,9 @@
     "one_image_per_scene": true,
     "renderer_added_text": true,
     "generated_image_text": false,
+    "render_input_schema": "schemas/render-input.schema.json",
+    "render_builder": "renderers/json2video/build_render_payload.py",
+    "render_template_id": "json2video_moki_luma_v1",
     "supported_motion": [
       "static_hold",
       "slow_zoom",
@@ -138,7 +145,7 @@
   "publishing_gate": {
     "public_publishing_allowed": false,
     "status": "blocked_pending_e2e_validation",
-    "binding_decision": "Decision 033",
+    "binding_decisions": ["Decision 033", "Decision 040", "Decision 049"],
     "final_blocker": "wp10_private_end_to_end_test",
     "allowed_development_modes": [
       "private",
@@ -147,15 +154,15 @@
     ]
   },
   "implementation_status": {
-    "architecture": "completed",
+    "architecture": "completed_through_WP08_addenda",
     "contract": "completed",
     "schemas": "completed",
     "prompts": "completed",
     "examples": "completed",
     "validator": "completed",
     "contract_audit": "passed",
-    "supabase_schema": "pending_WP07",
-    "json2video_template": "pending_WP08",
+    "supabase_schema": "completed_schema_not_applied",
+    "json2video_template": "completed_template_not_deployed",
     "make_scenario": "pending_WP09",
     "private_end_to_end_test": "pending_WP10",
     "public_launch_gate": "pending_WP11"
