@@ -1,7 +1,7 @@
 # Content Bible – Moki & Luma
 
 Status: active
-Version: 2.2
+Version: 2.3
 Project phase: phase_1
 Last updated: 2026-07-13
 Language: English
@@ -9,6 +9,7 @@ Style ID: plain_chubby_comic_v2
 Character system: Moki & Luma v2
 Character freeze: active
 Canonical system status: active
+WP06 story contract status: completed
 Automation deployment status: not_deployed
 Public publishing status: blocked_pending_e2e_validation
 
@@ -45,8 +46,6 @@ All three references have status:
 
 `approved_canonical`
 
-Written prompts must not reinterpret the canonical character designs.
-
 Binding identities:
 
 - style: `plain_chubby_comic_v2`
@@ -54,6 +53,8 @@ Binding identities:
 - Luma: `fox_luma_01`
 - Moki outfit: `blue_hoodie_dark_trousers_v2`
 - Luma outfit: `pink_hoodie_dark_trousers_v2`
+
+Written prompts must not reinterpret the canonical designs.
 
 ## 4. Primary Categories
 
@@ -65,7 +66,7 @@ Target distribution:
 - `cheeky_romantic`: 30 percent
 - `light_misunderstanding`: 30 percent
 
-These are long-term publishing targets rather than strict daily quotas.
+These are rolling publishing targets rather than strict daily quotas.
 
 The workflow selects the target category before story generation. The story generator must not override it.
 
@@ -97,17 +98,38 @@ They must not communicate:
 - infidelity
 - permanent separation
 
-## 6. Approved Core Archetypes
+## 6. Approved Phase 1 Archetypes
 
-Fully specified archetypes:
+Automated WP06 generation is restricted initially to:
 
 - `waiting_by_the_door`
 - `stealing_the_warm_sofa_spot`
 - `shared_moon_long_distance`
 
-For `shared_moon_long_distance`, the binding conflict level is:
+### waiting_by_the_door
 
-`none`
+- permitted primary categories: `sweet_everyday`, `light_misunderstanding`
+- conflict level: `very_light`
+- conflict type: `timing_mismatch`
+- resolution type: `reunion`
+- ending tone: `affectionate_reunion`
+
+### stealing_the_warm_sofa_spot
+
+- permitted primary categories: `cheeky_romantic`, `light_misunderstanding`
+- conflict level: `very_light`
+- conflict type: `shared_space_dispute`
+- resolution type: `making_room`
+- ending tone: `cozy_affection`
+
+### shared_moon_long_distance
+
+- primary category: `sweet_everyday`
+- required secondary tag: `temporary_long_distance`
+- conflict level: `none`
+- conflict type: `temporary_distance`
+- resolution type: `reassuring_message`
+- ending tone: `romantic_reassurance`
 
 The invalid legacy value must not be used:
 
@@ -135,8 +157,6 @@ Approved scene-function IDs:
 - `reaction`
 - `resolution`
 
-Every story must include a resolution.
-
 The final scene must use:
 
 `resolution`
@@ -145,10 +165,14 @@ Typical four-scene sequence:
 
 1. setup
 2. development
-3. turn or reaction
+3. turn
 4. resolution
 
-Scene indexes must begin at 1 and remain sequential.
+A five-scene story may add a reaction scene.
+
+A three-scene story normally uses setup, turn, and resolution.
+
+Scene IDs and numbers must be consecutive.
 
 The sum of all scene durations must equal the story duration exactly.
 
@@ -198,19 +222,7 @@ Approved resolution directions include:
 - small gift
 - food sharing
 
-Approved ending-tone IDs:
-
-- `affectionate_reunion`
-- `cozy_affection`
-- `romantic_reassurance`
-- `shared_laughter`
-- `playful_affection`
-- `affectionate_resolution`
-- `simple_apology`
-- `honest_clarification`
-- `romantic_reveal`
-- `mutual_blushing`
-- `falling_asleep_together`
+The final scene must visibly communicate the resolution.
 
 ## 10. Dialogue
 
@@ -222,17 +234,13 @@ Preferred words per bubble:
 
 2–10
 
-Hard preferred maximum:
+Hard maximum:
 
 12
 
-Preferred bubbles per scene:
+Allowed bubbles per scene:
 
 0–2
-
-Preferred total bubbles for a four-scene story:
-
-4–7
 
 Dialogue should be:
 
@@ -240,43 +248,14 @@ Dialogue should be:
 - natural
 - emotionally readable
 - internationally understandable
-- suitable for mobile viewing
+- mobile-readable
 - consistent with an established adult couple
 
-A dialogue speaker must be present in the same scene.
+A dialogue speaker must be present in the corresponding scene.
 
-## 11. Locations and Props
+Narration is not used in phase 1.
 
-Approved location IDs:
-
-- `apartment_entrance`
-- `simple_hallway`
-- `living_room_sofa`
-- `bedroom`
-- `bed`
-- `kitchen`
-- `bathroom`
-- `car_interior`
-- `cafe`
-- `park_bench`
-- `train_platform`
-- `hotel_room`
-- `nighttime_window`
-- `moonlit_sky`
-- `remote_room_moki`
-- `remote_room_luma`
-
-Background complexity:
-
-`plain_minimal`
-
-Maximum important props per scene:
-
-3
-
-Environments must remain secondary to the characters.
-
-## 12. Production Images
+## 11. Production Format
 
 Master format:
 
@@ -287,7 +266,7 @@ Master format:
 
 Characters are the primary focus.
 
-Images must reserve negative space for renderer-added speech bubbles and captions.
+Images must reserve negative space for renderer-added speech bubbles.
 
 Generated images must not contain:
 
@@ -300,17 +279,25 @@ Generated images must not contain:
 - watermarks
 - readable text
 
-Concept comics may be used for review only and must not be used as final video assets.
+Concept comics may be used for review only and must not be used as final production assets.
 
-Each scene declares one asset strategy:
+## 12. Locations and Props
 
-- `existing_only`
-- `prefer_existing`
-- `generate_if_missing`
+Approved phase 1 location IDs are defined by:
 
-Default strategy:
+`schemas/scene.schema.json`
 
-`prefer_existing`
+They include simple domestic, travel, café, park, train-platform, hotel, and temporary long-distance environments.
+
+Background complexity:
+
+`plain_minimal`
+
+Maximum important props per scene:
+
+3
+
+Environments must remain secondary to the characters.
 
 ## 13. Visual Continuity
 
@@ -320,25 +307,22 @@ Moki must preserve:
 - canonical face
 - forehead stripes
 - cream muzzle
-- orange paws
-- medium-short orange cat tail
+- orange paws and feet
+- one medium-short orange cat tail
 - blue hoodie
 - dark trousers
+- relative scale `1.00`
 
 Luma must preserve:
 
 - snow-white fox identity
 - canonical face
 - pointed fox ears
-- white paws
-- one large snow-white fox tail
+- white paws and feet
+- exactly one large fluffy snow-white fox tail
 - pink hoodie
 - dark trousers
-
-Relative scale:
-
-- Moki: `1.00`
-- Luma: approximately `0.94`
+- relative scale approximately `0.94`
 
 Luma must remain equally chubby and clearly adult-sized.
 
@@ -359,12 +343,16 @@ Supported motion IDs:
 - `slow_zoom`
 - `slow_pan`
 - `slight_shake`
-- `fade`
-- `crossfade`
 - `two_frame_reaction`
 - `simple_blush_change`
 - `simple_eye_close_change`
 - `minimal_environmental_overlay`
+
+Supported transitions:
+
+- `cut`
+- `crossfade`
+- `fade`
 
 Unsupported:
 
@@ -377,13 +365,6 @@ Unsupported:
 - crowd animation
 - realistic physics
 - advanced camera motion
-
-Allowed transition IDs:
-
-- `hard_cut`
-- `short_fade`
-- `short_crossfade`
-- `quick_zoom_transition`
 
 Readability has priority over motion.
 
@@ -421,6 +402,7 @@ Reject a story or scene when:
 - a canonical reference is missing
 - a reference status is not `approved_canonical`
 - character freeze is not active
+- canonical reference order is invalid
 - character reinterpretation is requested
 - a deprecated ID is requested
 - the positive ending is missing
@@ -431,90 +413,67 @@ Reject a story or scene when:
 - anatomy cannot remain complete
 - Luma appears child-sized
 - relationship behavior is unsafe
-- JSON Schema validation fails
-- cross-field business validation fails
+- JSON syntax validation fails
+- story-schema validation fails
+- scene-schema validation fails
+- semantic validation fails
+- novelty validation fails
 - a duplicate story is detected
-- an outfit does not match the present character
-- a dialogue speaker is absent from the scene
+- dialogue exceeds 12 words per bubble
+- dialogue order is invalid
 
-## 17. Structured Story Contract
+## 17. Canonical WP06 Story Contract
 
-Binding schema:
+Binding files:
 
-`config/story-schema.json`
+- architecture: `docs/architecture.md`
+- contract: `docs/story-generation-contract.md`
+- engine configuration: `config/story-engine-config.json`
+- story schema: `schemas/story.schema.json`
+- scene schema: `schemas/scene.schema.json`
+- system prompt: `prompts/story-generator-system.md`
+- user template: `prompts/story-generator-user-template.md`
+- validator: `tests/wp06/validate_story_contract.py`
+- audit: `docs/wp06-story-contract-audit.md`
 
 Schema version:
 
 `1.0`
 
-Binding story prompt:
+Story-engine configuration version:
 
-`prompts/story-system.md`
-
-Prompt version:
-
-`1.0`
-
-Binding architecture:
-
-`docs/architecture.md`
+`1.1`
 
 Every generated story must pass:
 
-1. JSON parsing
-2. JSON Schema validation
-3. cross-field business validation
-4. duplicate check
-5. canonical reference check
+1. JSON syntax validation
+2. story-schema validation
+3. scene-schema validation
+4. semantic cross-field validation
+5. canonical-reference validation
+6. dialogue validation
+7. visual-producibility validation
+8. novelty validation
 
-The schema rejects unknown properties and restricts:
+The repository story schema uses a relative reference to the scene schema.
 
-- categories
-- secondary tags
-- conflict levels
-- ending tones
-- character IDs
-- outfit IDs
-- reference IDs
-- location IDs
-- motion IDs
-- transition IDs
-- asset strategies
+Before an OpenAI request, the orchestration layer must resolve this reference and send a self-contained schema bundle.
 
-Cross-field validation must confirm:
+An unresolved external schema reference must not be sent to the generation endpoint.
 
-- scene count equals scene-array length
-- scene indexes are sequential
-- scene durations sum to total duration
-- final scene is a resolution
-- dialogue speakers are present
-- outfits match characters
-- references match characters
-- couple scenes use the couple-scale reference
-- embedded text is forbidden
-- complete anatomy is required
+## 18. Representative Story Examples
 
-WP06 story-contract audit:
+Canonical WP06 examples:
 
-`passed`
+- `examples/story-example-waiting-by-the-door.json`
+- `examples/story-example-sofa-spot.json`
+- `examples/story-example-shared-moon.json`
 
-## 18. Story Contract Fixtures
+These examples define valid structure and production planning. They are templates, not scripts to copy.
 
-Validated representative fixtures:
-
-- `tests/wp06/waiting-by-the-door.json`
-- `tests/wp06/stealing-the-warm-sofa-spot.json`
-- `tests/wp06/shared-moon-long-distance.json`
-
-Repeatable validator:
+The repeatable validation script is:
 
 `tests/wp06/validate_story_contract.py`
-
-Validation result:
-
-`passed`
-
-These files test the contract. They do not constitute final rendered or published content.
 
 ## 19. Development Publishing Gate
 
@@ -555,7 +514,7 @@ Final public-publishing blocker:
 
 `wp10_private_end_to_end_test`
 
-No workflow may route directly from render completion to public publishing during development.
+No workflow may route directly from rendering to public publishing during development.
 
 ## 20. Workflow Status
 
@@ -567,19 +526,27 @@ Character-freeze enforcement:
 
 `enabled`
 
-Story generation contract:
+WP05 consistency audit:
 
-`configured`
+`passed`
 
-Story generation deployment:
+WP06 story-generation contract:
+
+`completed`
+
+WP06 contract audit:
+
+`passed`
+
+Story-generation runtime:
 
 `configured_pending_wp09`
 
-Scene-image generation deployment:
+Scene-image generation:
 
 `configured_pending_wp09`
 
-Video-rendering deployment:
+Video rendering:
 
 `configured_pending_wp08_wp09`
 
@@ -590,14 +557,6 @@ Automated production deployment:
 Social publishing:
 
 `blocked_pending_e2e_validation`
-
-WP05 consistency audit:
-
-`passed`
-
-WP06 story-contract audit:
-
-`passed`
 
 Next work package:
 
