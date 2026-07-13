@@ -1,12 +1,12 @@
 # Canonical Reference Register
 
 Status: active
-Version: 2.3
+Version: 2.4
 Project phase: phase_1
 Last updated: 2026-07-13
 Active style ID: plain_chubby_comic_v2
-Character freeze: eligible_for_activation
-Runtime production status: blocked_until_channel_config_sync
+Character freeze: active
+Runtime production status: blocked_pending_final_audit
 
 ## 1. Purpose
 
@@ -25,7 +25,8 @@ It defines:
 - production eligibility
 - required filenames
 - required Supabase paths
-- character-freeze requirements
+- character-freeze status
+- workflow activation status
 - current migration status
 
 A generated image is not automatically canonical.
@@ -42,6 +43,10 @@ A reference becomes canonical only after:
 8. status change to `approved_canonical`
 
 All three required v2 references have completed these steps.
+
+The initial v2 character freeze has been activated.
+
+Automated content production remains blocked until completion of the final WP05 consistency audit.
 
 ## 2. Status Definitions
 
@@ -490,9 +495,13 @@ Reference production eligibility:
 
 `eligible`
 
+Character-freeze status:
+
+`frozen_active`
+
 Runtime production availability:
 
-`pending_channel_config_sync`
+`blocked_pending_final_audit`
 
 ## 9. Luma Canonical Reference v2
 
@@ -654,9 +663,13 @@ Reference production eligibility:
 
 `eligible`
 
+Character-freeze status:
+
+`frozen_active`
+
 Runtime production availability:
 
-`pending_channel_config_sync`
+`blocked_pending_final_audit`
 
 ## 10. Couple-Scale Canonical Reference v2
 
@@ -854,9 +867,13 @@ Reference production eligibility:
 
 `eligible`
 
+Character-freeze status:
+
+`frozen_active`
+
 Runtime production availability:
 
-`pending_channel_config_sync`
+`blocked_pending_final_audit`
 
 Step 18 execution status:
 
@@ -899,15 +916,17 @@ Do not:
 
 Any replacement of an approved canonical file requires:
 
-1. a new generation
-2. formal review
-3. explicit user approval
-4. versioned file naming
-5. storage verification
-6. register update
-7. configuration update
+1. a documented change request
+2. a new decision-log entry
+3. new versioned reference IDs
+4. new reference files
+5. formal review
+6. explicit user approval
+7. storage verification
+8. register update
+9. runtime configuration migration
 
-## 13. Production Eligibility
+## 13. Reference Production Eligibility
 
 All three references satisfy the visual and storage requirements for production use.
 
@@ -917,25 +936,63 @@ Reference eligibility:
 - `ref_luma_standard_v2`: `eligible`
 - `ref_couple_scale_v2`: `eligible`
 
+Canonical reference selection:
+
+`enabled`
+
+Character-freeze enforcement:
+
+`enabled`
+
 Current runtime workflow status:
 
-`blocked_until_channel_config_sync`
+`blocked_pending_final_audit`
 
-Reason:
+Remaining blocker:
 
-`channel_config_contains_pre_activation_reference_statuses`
+`wp05_consistency_audit`
 
-The production workflow must remain blocked until `config/channel-config.json` contains:
+The reference files themselves are production-eligible.
 
-- all three references as `approved_canonical`
-- all three storage statuses as `uploaded`
-- all three storage verifications as `passed`
-- all three canonical eligibilities as `eligible`
-- character freeze as `active`
+Story generation, scene generation, rendering, and publishing remain blocked until the final audit confirms consistency across all active files.
 
-## 14. Character Freeze Requirements
+## 14. Character Freeze Status
 
-The initial character freeze requires:
+Character freeze status:
+
+`active`
+
+Activation date:
+
+`2026-07-13`
+
+Frozen style ID:
+
+`plain_chubby_comic_v2`
+
+Frozen character IDs:
+
+- `cat_moki_01`
+- `fox_luma_01`
+
+Frozen reference IDs:
+
+- `ref_moki_standard_v2`
+- `ref_luma_standard_v2`
+- `ref_couple_scale_v2`
+
+Frozen outfit IDs:
+
+- `blue_hoodie_dark_trousers_v2`
+- `pink_hoodie_dark_trousers_v2`
+
+Change control required:
+
+`yes`
+
+## 15. Character Freeze Requirements
+
+The initial character freeze required:
 
 - Moki reference status `approved_canonical`
 - Luma reference status `approved_canonical`
@@ -951,94 +1008,136 @@ The initial character freeze requires:
 - active outfit IDs confirmed
 - runtime configuration synchronized
 
-Completed requirements:
+Requirement results:
 
-- Moki canonical approval: `completed`
-- Luma canonical approval: `completed`
-- Couple canonical approval: `completed`
-- Moki storage verification: `completed`
-- Luma storage verification: `completed`
-- Couple storage verification: `completed`
-- Couple function approvals: `completed`
-- Deprecated reference blocking: `completed`
-- Active style confirmation: `completed`
-- Active character-ID confirmation: `completed`
-- Active outfit-ID confirmation: `completed`
+- Moki canonical approval: `satisfied`
+- Luma canonical approval: `satisfied`
+- Couple canonical approval: `satisfied`
+- Moki storage verification: `satisfied`
+- Luma storage verification: `satisfied`
+- Couple storage verification: `satisfied`
+- standing scale comparison: `satisfied`
+- affectionate couple two-shot: `satisfied`
+- seated scale comparison: `satisfied`
+- deprecated reference blocking: `satisfied`
+- active style confirmation: `satisfied`
+- active character-ID confirmation: `satisfied`
+- active outfit-ID confirmation: `satisfied`
+- runtime configuration synchronization: `satisfied`
 
-Remaining requirement:
+Character-freeze activation result:
 
-`runtime_configuration_sync`
+`passed`
 
 Current character-freeze status:
 
-`eligible_for_activation`
+`active`
 
-Character freeze activation:
+## 16. Frozen Moki Elements
 
-`pending_channel_config_sync`
+The following Moki elements are frozen:
 
-## 15. Character Freeze Consequences
-
-After activation, the following elements become frozen:
-
-### Moki
-
-- character ID
-- species
+- character ID `cat_moki_01`
+- orange-cat species
 - head shape
 - face construction
-- eye construction
-- ear shape
-- muzzle
-- forehead stripes
-- fur colors
-- body proportions
-- paw colors
-- tail construction
-- standard outfit
+- small black eye system
+- rounded triangular cat ears
+- light cream muzzle
+- simple whiskers
+- three darker-orange forehead stripes
+- orange or peach cheek blush
+- warm vivid-orange fur
+- compact chubby proportions
+- short rounded limbs
+- orange paws and feet
+- medium-short orange cat tail
+- blue hoodie
+- dark trousers
 - outline system
 - shading level
+- relative scale `1.00`
 
-### Luma
+These elements must not be reinterpreted by written scene prompts.
 
-- character ID
-- species
+## 17. Frozen Luma Elements
+
+The following Luma elements are frozen:
+
+- character ID `fox_luma_01`
+- snow-white fox species
 - head shape
 - face construction
-- eye construction
-- ear shape
-- muzzle
-- fur colors
-- body proportions
-- paw colors
-- tail construction
-- standard outfit
+- small black eye system
+- pointed fox ears
+- pale-pink inner ears
+- small dark nose
+- subtle fox muzzle
+- soft pink cheek blush
+- snow-white fur
+- compact chubby proportions
+- short rounded limbs
+- white paws and feet
+- one large fluffy snow-white fox tail
+- pink hoodie
+- dark trousers
 - outline system
 - shading level
+- relative scale approximately `0.94`
 
-### Couple System
+These elements must not be reinterpreted by written scene prompts.
 
-- relative scale
-- adult couple presentation
-- basic affectionate relationship
-- standard body-width relationship
+## 18. Frozen Couple-System Elements
+
+The following couple-system elements are frozen:
+
+- Moki slightly taller than Luma
+- Moki slightly broader than Luma
+- Luma equally chubby
+- Luma clearly adult-sized
+- established adult relationship
+- mutual affection
+- emotional equality
+- no parent-child presentation
+- no owner-pet presentation
+- canonical species distinction
+- canonical tail distinction
 - standing scale relationship
 - seated scale relationship
-- species distinction
-- tail distinction
+- approved affectionate interaction range
 
-Future changes to frozen elements require:
+Production scenes may alter:
 
-- a documented change request
-- a new decision-log entry
-- new versioned reference IDs
-- new reference files
-- formal review
-- explicit user approval
-- storage registration
-- configuration migration
+- pose
+- gaze
+- expression
+- camera framing
+- character order
+- environment
+- approved physical interaction
 
-## 16. Rejected Couple Generations
+Production scenes must not alter frozen character identity or relative scale.
+
+## 19. Frozen-Element Change Control
+
+Any future change to a frozen element requires:
+
+1. documented change request
+2. new decision-log entry
+3. explicit identification of the frozen element
+4. impact analysis
+5. new versioned style, character, outfit, or reference ID where required
+6. new reference generation
+7. formal visual review
+8. explicit user approval
+9. new storage registration
+10. configuration migration
+11. new consistency audit
+12. controlled reactivation of production workflows
+
+A production prompt alone cannot authorize a frozen-element change.
+
+## 20. Rejected Couple Generations
 
 Multiple intermediate couple-scale generations were rejected before the final reference was approved.
 
@@ -1066,7 +1165,7 @@ Rejected generations must not be:
 
 Only the final approved and verified couple reference is canonical.
 
-## 17. Approval History
+## 21. Approval History
 
 ### Moki v2
 
@@ -1098,6 +1197,10 @@ Current status:
 
 `approved_canonical`
 
+Character-freeze status:
+
+`frozen_active`
+
 ### Luma v2
 
 Reference ID:
@@ -1127,6 +1230,10 @@ Storage verification:
 Current status:
 
 `approved_canonical`
+
+Character-freeze status:
+
+`frozen_active`
 
 ### Couple Scale v2
 
@@ -1162,7 +1269,45 @@ Current status:
 
 `approved_canonical`
 
-## 18. Current Migration Status
+Character-freeze status:
+
+`frozen_active`
+
+## 22. Runtime Workflow Status
+
+Canonical asset selection:
+
+`enabled`
+
+Character-freeze enforcement:
+
+`enabled`
+
+Story generation:
+
+`blocked_pending_final_audit`
+
+Scene image generation:
+
+`blocked_pending_final_audit`
+
+Video rendering:
+
+`blocked_pending_final_audit`
+
+Social publishing:
+
+`blocked_pending_final_audit`
+
+Final activation blocker:
+
+`wp05_consistency_audit`
+
+Production must not be enabled before the audit result is:
+
+`passed`
+
+## 23. Current Migration Status
 
 Decision log:
 
@@ -1192,6 +1337,10 @@ Canonical reference register:
 
 `completed_with_this_commit`
 
+Channel configuration:
+
+`canonical_runtime_active`
+
 Moki canonical prompt v2:
 
 `active_canonical`
@@ -1202,7 +1351,7 @@ Luma canonical prompt v2:
 
 Couple-scale canonical prompt v2:
 
-`active_canonical`
+`active_canonical_pending_global_workflow_status_sync`
 
 Moki reference v2:
 
@@ -1232,23 +1381,19 @@ Step 18:
 
 `approved`
 
-Channel configuration:
+Character freeze:
 
-`pending_final_canonical_sync`
+`active`
 
 WP05 consistency audit:
 
 `pending_final_update`
 
-Character freeze:
+Automated production:
 
-`eligible_for_activation`
+`blocked_pending_final_audit`
 
-Runtime production status:
-
-`blocked_until_channel_config_sync`
-
-## 19. Binding Reference Summary
+## 24. Binding Reference Summary
 
 Active canonical references:
 
@@ -1266,6 +1411,7 @@ All active canonical references have:
 - current status `approved_canonical`
 - canonical eligibility `eligible`
 - reference production eligibility `eligible`
+- character-freeze status `frozen_active`
 
 Active style ID:
 
@@ -1287,23 +1433,25 @@ Active Luma outfit ID:
 
 `pink_hoodie_dark_trousers_v2`
 
-Current character freeze:
+Character freeze:
 
-`eligible_for_activation`
+`active`
+
+Runtime production:
+
+`blocked_pending_final_audit`
 
 Remaining blocker:
 
-`channel_config_sync`
+`wp05_consistency_audit`
 
-## 20. Required Next Actions
+## 25. Required Next Actions
 
 Complete the remaining actions in this order:
 
-1. synchronize `config/channel-config.json`
-2. set all three canonical references to `approved_canonical`
-3. register all three storage verifications as `passed`
-4. activate the character freeze in runtime configuration
-5. update this register from `eligible_for_activation` to `active`
-6. synchronize the couple prompt's global workflow status
-7. complete the final WP05 consistency audit
-8. enable canonical production workflows
+1. synchronize `prompts/couple-scale-reference.md` with the active character freeze
+2. correct any remaining obsolete pre-freeze status values
+3. verify `docs/story-taxonomy.md` uses `none` for the shared-moon conflict level
+4. replace `docs/wp05-consistency-audit.md` with the final audit version
+5. record the audit result
+6. enable production workflows only after the audit result is `passed`
