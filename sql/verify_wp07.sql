@@ -1,6 +1,6 @@
 -- Moki & Luma – WP07 Transactional Verification
 -- Status: ready_to_run_after_schema_and_canonical_seed
--- Version: 1.0
+-- Version: 1.1
 -- Last updated: 2026-07-13
 --
 -- This script verifies the relational contract inside one transaction and rolls
@@ -245,9 +245,9 @@ insert into public.validation_results (
 select
   '72000000-0000-4000-8000-000000000001'::uuid,
   'story_wp07_contract_test_0001',
-  layer,
+  validation_layer,
   'passed'::public.validation_result_status
-from unnest(enum_range(null::public.validation_layer)) as layer;
+from unnest(enum_range(null::public.validation_layer)) as validation_layers(validation_layer);
 
 insert into public.story_fingerprints (
   story_id,
