@@ -1,6 +1,6 @@
 {
-  "config_version": "2.3",
-  "status": "active",
+  "config_version": "2.4",
+  "status": "development",
   "last_updated": "2026-07-13",
   "project": {
     "project_id": "relationship_motion_comic",
@@ -9,7 +9,9 @@
     "language": "en",
     "character_system": "Moki & Luma v2",
     "character_freeze": "active",
-    "runtime_production_status": "active"
+    "canonical_system_status": "active",
+    "automation_deployment_status": "not_deployed",
+    "runtime_production_status": "canonical_ready_automation_not_deployed"
   },
   "platforms": {
     "active": [
@@ -216,6 +218,23 @@
       "light"
     ]
   },
+  "story_contract": {
+    "status": "completed",
+    "schema_version": "1.0",
+    "schema_path": "config/story-schema.json",
+    "prompt_version": "1.0",
+    "prompt_path": "prompts/story-system.md",
+    "architecture_path": "docs/architecture.md",
+    "audit_path": "docs/wp06-story-contract-audit.md",
+    "validator_path": "tests/wp06/validate_story_contract.py",
+    "fixture_paths": [
+      "tests/wp06/waiting-by-the-door.json",
+      "tests/wp06/stealing-the-warm-sofa-spot.json",
+      "tests/wp06/shared-moon-long-distance.json"
+    ],
+    "fixture_validation": "passed",
+    "cross_field_validation_required": true
+  },
   "production_images": {
     "width_px": 1080,
     "height_px": 1920,
@@ -294,23 +313,51 @@
     "reject_if_complex_animation_required": true,
     "reject_if_embedded_text_requested": true,
     "reject_if_character_reinterpretation_requested": true,
-    "reject_if_canonical_priority_order_violated": true
+    "reject_if_canonical_priority_order_violated": true,
+    "require_story_schema_validation": true,
+    "require_cross_field_story_validation": true,
+    "reject_if_story_duplicate_detected": true
+  },
+  "publishing_safety": {
+    "development_mode": true,
+    "public_publishing_allowed": false,
+    "current_gate_status": "blocked_pending_e2e_validation",
+    "binding_decision": "Decision 033",
+    "decision_path": "docs/decision-log-wp06-addendum.md",
+    "allowed_development_modes": [
+      "private",
+      "unlisted",
+      "manual_review_without_publishing"
+    ],
+    "required_before_public_publish": [
+      "story_output_validated",
+      "asset_selection_validated",
+      "speech_bubbles_readable",
+      "private_or_unlisted_test_passed",
+      "duplicate_post_protection_active",
+      "manual_approval_gate_active",
+      "platform_post_id_persistence_active",
+      "retry_and_failure_paths_validated"
+    ],
+    "final_public_publishing_blocker": "wp10_private_end_to_end_test"
   },
   "workflow_activation": {
     "canonical_asset_selection": "enabled",
     "character_freeze_enforcement": "enabled",
-    "story_generation": "enabled",
-    "scene_image_generation": "enabled",
-    "video_rendering": "enabled",
-    "social_publishing": "enabled",
-    "final_activation_blocker": null
+    "story_generation": "configured_pending_wp09",
+    "scene_image_generation": "configured_pending_wp09",
+    "video_rendering": "configured_pending_wp08_wp09",
+    "social_publishing": "blocked_pending_e2e_validation",
+    "automated_production_deployment": "not_deployed",
+    "final_activation_blocker": "wp10_private_end_to_end_test"
   },
   "migration_status": {
     "decision_log": "completed",
+    "wp06_decision_addendum": "active",
     "visual_style_lock": "active_canonical",
     "character_design_spec": "approved_canonical_frozen",
     "character_brief": "completed",
-    "content_bible": "active",
+    "content_bible": "wp06_synced",
     "story_taxonomy": "completed",
     "canonical_reference_register": "active",
     "channel_config": "active",
@@ -322,6 +369,12 @@
     "couple_scale_reference_v2": "approved_canonical",
     "character_freeze": "active",
     "wp05_consistency_audit": "passed",
-    "automated_production": "enabled"
+    "wp06_architecture": "configured",
+    "wp06_story_schema": "configured",
+    "wp06_story_prompt": "active_contract",
+    "wp06_story_contract_fixtures": "validated",
+    "wp06_story_contract_audit": "passed",
+    "automated_production": "not_deployed",
+    "public_publishing": "blocked_pending_e2e_validation"
   }
 }
