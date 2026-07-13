@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate WP06 story fixtures against the JSON Schema and business rules."""
+"""Validate the canonical WP06 story examples and cross-field rules."""
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import sys
@@ -12,27 +13,53 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SCHEMA_PATH = REPO_ROOT / "config" / "story-schema.json"
-FIXTURE_DIR = REPO_ROOT / "tests" / "wp06"
-FIXTURE_NAMES = (
-    "waiting-by-the-door.json",
-    "stealing-the-warm-sofa-spot.json",
-    "shared-moon-long-distance.json",
+STORY_SCHEMA_PATH = REPO_ROOT / "schemas" / "story.schema.json"
+SCENE_SCHEMA_PATH = REPO_ROOT / "schemas" / "scene.schema.json"
+EXAMPLE_DIR = REPO_ROOT / "examples"
+EXAMPLE_NAMES = (
+    "story-example-waiting-by-the-door.json",
+    "story-example-sofa-spot.json",
+    "story-example-shared-moon.json",
 )
 
-CHARACTER_TO_SPEAKER = {
-    "cat_moki_01": "moki",
-    "fox_luma_01": "luma",
+CANONICAL_REFERENCE_ORDER = [
+    "ref_moki_standard_v2",
+    "ref_luma_standard_v2",
+    "ref_couple_scale_v2",
+]
+
+DEPRECATED_VALUES = {
+    "bright_plain_comic_v1",
+    "cat_luma_01",
+    "ref_moki_standard_v1",
+    "ref_luma_standard_v1",
 }
 
-CHARACTER_TO_OUTFIT = {
-    "cat_moki_01": "blue_hoodie_dark_trousers_v2",
-    "fox_luma_01": "pink_hoodie_dark_trousers_v2",
-}
-
-CHARACTER_TO_REFERENCE = {
-    "cat_moki_01": "ref_moki_standard_v2",
-    "fox_luma_01": "ref_luma_standard_v2",
+ARCHETYPE_RULES = {
+    "waiting_by_the_door": {
+        "primary_categories": {"sweet_everyday", "light_misunderstanding"},
+        "conflict_level": "very_light",
+        "conflict_type": "timing_mismatch",
+        "resolution_type": "reunion",
+        "ending_tone": "affectionate_reunion",
+        "temporary_long_distance": False,
+    },
+    "stealing_the_warm_sofa_spot": {
+        "primary_categories": {"cheeky_romantic", "light_misunderstanding"},
+        "conflict_level": "very_light",
+        "conflict_type": "shared_space_dispute",
+        "resolution_type": "making_room",
+        "ending_tone": "cozy_affection",
+        "temporary_long_distance": False,
+    },
+    "shared_moon_long_distance": {
+        "primary_categories": {"sweet_everyday"},
+        "conflict_level": "none",
+        "conflict_type": "temporary_distance",
+        "resolution_type": "reassuring_message",
+        "ending_tone": "romantic_reassurance",
+        "temporary_long_distance": True,
+    },
 }
 
 
@@ -45,22 +72,39 @@ def load_json(path: Path) -> dict[str, Any]:
         raise AssertionError(f"Invalid JSON in {path}: {exc}") from exc
 
 
-def count_words(text: str) -> int:
+def bundle_story_schema(
+    story_schema: dict[str, Any], scene_schema: dict[str, Any]
+) -> dict[str, Any]:
+    """Replace the repository-relative scene reference for standalone validation."""
+    bundled = copy.deepcopy(story_schema)
+    embedded_scene = copy.deepcopy(scene_schema)
+    embedded_scene.pop("$schema", None)
+    embedded_scene.pop("$id", None)
+    bundled["properties"]["scenes"]["items"] = embedded_scene
+    return bundled
+
+
+def word_count(text: str) -> int:
     return len(re.findall(r"\b[\w'-]+\b", text))
 
 
 def validate_business_rules(story: dict[str, Any], source: Path) -> list[str]:
     errors: list[str] = []
-    scenes = story["scenes"]
     story_id = story["story_id"]
+    scenes = story["scenes"]
 
     if story["scene_count"] != len(scenes):
         errors.append(f"{story_id}: scene_count does not equal scenes length")
 
-    expected_indexes = list(range(1, len(scenes) + 1))
-    actual_indexes = [scene["scene_index"] for scene in scenes]
-    if actual_indexes != expected_indexes:
-        errors.append(f"{story_id}: scene indexes are not sequential from 1")
+    expected_numbers = list(range(1, len(scenes) + 1))
+    actual_numbers = [scene["scene_number"] for scene in scenes]
+    if actual_numbers != expected_numbers:
+        errors.append(f"{story_id}: scene numbers are not consecutive from 1")
+
+    expected_ids = [f"scene_{number}" for number in expected_numbers]
+    actual_ids = [scene["scene_id"] for scene in scenes]
+    if actual_ids != expected_ids:
+        errors.append(f"{story_id}: scene IDs are not consecutive")
 
     duration_sum = sum(scene["duration_seconds"] for scene in scenes)
     if duration_sum != story["duration_seconds"]:
@@ -69,67 +113,91 @@ def validate_business_rules(story: dict[str, Any], source: Path) -> list[str]:
             f"expected {story['duration_seconds']}"
         )
 
-    if scenes[-1]["scene_function"] != "resolution":
+    if scenes[-1]["function"] != "resolution":
         errors.append(f"{story_id}: final scene is not a resolution")
 
-    if story["archetype_id"] == "shared_moon_long_distance":
-        if story["secondary_tags"] != ["temporary_long_distance"]:
-            errors.append(f"{story_id}: shared moon tag is invalid")
-        if story["conflict_level"] != "none":
-            errors.append(f"{story_id}: shared moon conflict level must be none")
+    if story["canonical_system"]["reference_ids"] != CANONICAL_REFERENCE_ORDER:
+        errors.append(f"{story_id}: story canonical reference order is invalid")
+
+    archetype_id = story["archetype_id"]
+    rules = ARCHETYPE_RULES.get(archetype_id)
+    if rules is None:
+        errors.append(f"{story_id}: unsupported archetype {archetype_id}")
+    else:
+        if story["primary_category"] not in rules["primary_categories"]:
+            errors.append(f"{story_id}: archetype primary category is invalid")
+        for field in (
+            "conflict_level",
+            "conflict_type",
+            "resolution_type",
+            "ending_tone",
+            "temporary_long_distance",
+        ):
+            if story[field] != rules[field]:
+                errors.append(f"{story_id}: archetype field {field} is invalid")
+
+    has_long_distance_tag = "temporary_long_distance" in story["secondary_tags"]
+    if story["temporary_long_distance"] != has_long_distance_tag:
+        errors.append(f"{story_id}: long-distance Boolean and tag disagree")
+
+    serialized_story = json.dumps(story, ensure_ascii=False)
+    for deprecated_value in DEPRECATED_VALUES:
+        if deprecated_value in serialized_story:
+            errors.append(f"{story_id}: deprecated value present: {deprecated_value}")
 
     for scene in scenes:
-        scene_index = scene["scene_index"]
-        character_ids = set(scene["characters"])
-        allowed_speakers = {
-            CHARACTER_TO_SPEAKER[character_id] for character_id in character_ids
-        }
+        scene_number = scene["scene_number"]
+        character_ids = [entry["character_id"] for entry in scene["characters"]]
 
-        for dialogue in scene["dialogue"]:
-            if dialogue["speaker"] not in allowed_speakers:
+        if len(character_ids) != len(set(character_ids)):
+            errors.append(f"{story_id} scene {scene_number}: duplicate character")
+
+        if scene["canonical_reference_ids"] != CANONICAL_REFERENCE_ORDER:
+            errors.append(
+                f"{story_id} scene {scene_number}: canonical reference order invalid"
+            )
+
+        bubble_orders = [line["bubble_order"] for line in scene["dialogue"]]
+        expected_orders = list(range(1, len(bubble_orders) + 1))
+        if bubble_orders != expected_orders:
+            errors.append(
+                f"{story_id} scene {scene_number}: dialogue order is not consecutive"
+            )
+
+        for line in scene["dialogue"]:
+            if word_count(line["text"]) > 12:
                 errors.append(
-                    f"{story_id} scene {scene_index}: dialogue speaker is absent"
+                    f"{story_id} scene {scene_number}: dialogue exceeds 12 words"
                 )
-            if count_words(dialogue["text"]) > 12:
+            if line["speaker_character_id"] not in character_ids:
                 errors.append(
-                    f"{story_id} scene {scene_index}: dialogue exceeds 12 words"
+                    f"{story_id} scene {scene_number}: dialogue speaker is absent"
                 )
 
-        expected_outfits = {
-            CHARACTER_TO_OUTFIT[character_id] for character_id in character_ids
-        }
-        if set(scene["outfit_ids"]) != expected_outfits:
+        if len(scene["prop_ids"]) > 3:
+            errors.append(f"{story_id} scene {scene_number}: more than three props")
+
+        declared_maximum = scene["quality_requirements"][
+            "maximum_important_props"
+        ]
+        if len(scene["prop_ids"]) > declared_maximum:
             errors.append(
-                f"{story_id} scene {scene_index}: outfit IDs do not match characters"
+                f"{story_id} scene {scene_number}: prop count exceeds declared maximum"
             )
 
-        expected_references = {
-            CHARACTER_TO_REFERENCE[character_id] for character_id in character_ids
-        }
-        if len(character_ids) == 2:
-            expected_references.add("ref_couple_scale_v2")
-
-        actual_references = set(
-            scene["asset_requirements"]["canonical_reference_ids"]
-        )
-        if actual_references != expected_references:
+        if scene["image_brief"]["generated_text_forbidden"] is not True:
             errors.append(
-                f"{story_id} scene {scene_index}: canonical references do not match"
+                f"{story_id} scene {scene_number}: generated text is not forbidden"
             )
 
-        if len(scene["asset_requirements"]["required_props"]) > 3:
+        if scene["quality_requirements"]["embedded_text_forbidden"] is not True:
             errors.append(
-                f"{story_id} scene {scene_index}: more than three props requested"
+                f"{story_id} scene {scene_number}: embedded text is not forbidden"
             )
 
-        if scene["asset_requirements"]["embedded_text_allowed"] is not False:
+        if scene["quality_requirements"]["complete_anatomy_required"] is not True:
             errors.append(
-                f"{story_id} scene {scene_index}: embedded text must be forbidden"
-            )
-
-        if scene["asset_requirements"]["complete_anatomy_required"] is not True:
-            errors.append(
-                f"{story_id} scene {scene_index}: complete anatomy must be required"
+                f"{story_id} scene {scene_number}: complete anatomy is not required"
             )
 
     if errors:
@@ -138,15 +206,20 @@ def validate_business_rules(story: dict[str, Any], source: Path) -> list[str]:
 
 
 def main() -> int:
-    schema = load_json(SCHEMA_PATH)
-    Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema)
+    story_schema = load_json(STORY_SCHEMA_PATH)
+    scene_schema = load_json(SCENE_SCHEMA_PATH)
+    bundled_schema = bundle_story_schema(story_schema, scene_schema)
 
+    Draft202012Validator.check_schema(story_schema)
+    Draft202012Validator.check_schema(scene_schema)
+    Draft202012Validator.check_schema(bundled_schema)
+
+    validator = Draft202012Validator(bundled_schema)
     all_errors: list[str] = []
 
-    for fixture_name in FIXTURE_NAMES:
-        fixture_path = FIXTURE_DIR / fixture_name
-        story = load_json(fixture_path)
+    for example_name in EXAMPLE_NAMES:
+        example_path = EXAMPLE_DIR / example_name
+        story = load_json(example_path)
 
         schema_errors = sorted(
             validator.iter_errors(story),
@@ -154,16 +227,16 @@ def main() -> int:
         )
         for error in schema_errors:
             path = ".".join(str(part) for part in error.absolute_path) or "$"
-            all_errors.append(f"{fixture_name} [{path}]: {error.message}")
+            all_errors.append(f"{example_name} [{path}]: {error.message}")
 
-        all_errors.extend(validate_business_rules(story, fixture_path))
+        all_errors.extend(validate_business_rules(story, example_path))
 
     if all_errors:
         for error in all_errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
-    print(f"PASS: {len(FIXTURE_NAMES)} WP06 story fixtures are valid")
+    print(f"PASS: {len(EXAMPLE_NAMES)} canonical WP06 story examples are valid")
     return 0
 
 
