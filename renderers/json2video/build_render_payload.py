@@ -284,7 +284,7 @@ def _bubble_html(text: str, accent: str, tail_side: str, font_size: int) -> str:
         "font-weight:800;line-height:1.12;color:#2B2624;overflow-wrap:anywhere;}"
         ".bubble:before{content:'';position:absolute;bottom:-30px;"
         f"{tail_position}border-left:23px solid transparent;border-right:23px solid transparent;"
-        f"border-top:30px solid {accent};}"
+        f"border-top:30px solid {accent};}}"
         ".bubble:after{content:'';position:absolute;bottom:-19px;"
         f"{inner_tail_position}border-left:17px solid transparent;border-right:17px solid transparent;"
         "border-top:22px solid #FFFDF9;}"

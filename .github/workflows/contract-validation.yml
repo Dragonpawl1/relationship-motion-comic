@@ -134,3 +134,30 @@ jobs:
             --input examples/render-input-waiting-by-the-door.json \
             --output /tmp/json2video-render-payload.json
           python -m json.tool /tmp/json2video-render-payload.json > /dev/null
+
+  wp09-make-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install WP09 validator dependency
+        run: pip install -r tests/wp06/requirements.txt
+
+      - name: Validate WP09 Make automation contract
+        run: python tests/wp09/validate_make_contract.py
+
+      - name: Validate WP09 JSON files
+        run: |
+          python -m json.tool config/make-automation-config.json > /dev/null
+          python -m json.tool schemas/workflow-trigger.schema.json > /dev/null
+          python -m json.tool schemas/render-status-callback.schema.json > /dev/null
+          python -m json.tool automation/make/wp09-scenario-spec.json > /dev/null
+          python -m json.tool automation/make/request-templates.json > /dev/null
+          python -m json.tool examples/workflow-trigger-example.json > /dev/null
+          python -m json.tool examples/render-status-callback-example.json > /dev/null
