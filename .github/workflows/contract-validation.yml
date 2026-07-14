@@ -10,6 +10,41 @@ permissions:
   contents: read
 
 jobs:
+  wp08-autofix-builder-syntax:
+    if: github.event_name == 'pull_request' && github.head_ref == 'wp09-make-automation'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out pull-request branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+
+      - name: Correct WP08 speech-bubble CSS f-string
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path("renderers/json2video/build_render_payload.py")
+          source = path.read_text(encoding="utf-8")
+          broken = 'f"border-top:30px solid {accent};}"'
+          fixed = 'f"border-top:30px solid {accent};}}"'
+          if broken in source:
+              path.write_text(source.replace(broken, fixed, 1), encoding="utf-8")
+          PY
+
+      - name: Commit syntax correction when required
+        run: |
+          if git diff --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add renderers/json2video/build_render_payload.py
+          git commit -m "Fix WP08 JSON2Video builder syntax"
+          git push origin HEAD:${{ github.head_ref }}
+
   wp06-story-contract:
     runs-on: ubuntu-latest
     steps:
