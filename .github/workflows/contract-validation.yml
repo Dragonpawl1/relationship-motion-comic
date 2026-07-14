@@ -141,6 +141,24 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+      - name: Upload temporary WP08 debug bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp08-debug-bundle
+          path: |
+            tests/wp08/validate_render_contract.py
+            tests/wp06/requirements.txt
+            renderers/json2video/build_render_payload.py
+            schemas/render-input.schema.json
+            schemas/story.schema.json
+            schemas/scene.schema.json
+            examples/render-input-waiting-by-the-door.json
+            config/render-engine-config.json
+            templates/json2video/movie-template-v1.json
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Fail when WP08 validation failed
         if: steps.wp08_validation.outcome == 'failure'
         run: exit 1
