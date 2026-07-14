@@ -10,41 +10,6 @@ permissions:
   contents: read
 
 jobs:
-  wp08-autofix-builder-syntax:
-    if: github.event_name == 'pull_request' && github.head_ref == 'wp09-make-automation'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out pull-request branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
-
-      - name: Correct WP08 speech-bubble CSS f-string
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-
-          path = Path("renderers/json2video/build_render_payload.py")
-          source = path.read_text(encoding="utf-8")
-          broken = 'f"border-top:30px solid {accent};}"'
-          fixed = 'f"border-top:30px solid {accent};}}"'
-          if broken in source:
-              path.write_text(source.replace(broken, fixed, 1), encoding="utf-8")
-          PY
-
-      - name: Commit syntax correction when required
-        run: |
-          if git diff --quiet; then
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add renderers/json2video/build_render_payload.py
-          git commit -m "Fix WP08 JSON2Video builder syntax"
-          git push origin HEAD:${{ github.head_ref }}
-
   wp06-story-contract:
     runs-on: ubuntu-latest
     steps:
@@ -161,42 +126,7 @@ jobs:
         run: pip install -r tests/wp06/requirements.txt
 
       - name: Validate WP08 rendering contract
-        id: wp08_validation
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          python tests/wp08/validate_render_contract.py 2>&1 | tee /tmp/wp08-validation.log
-
-      - name: Upload WP08 validation log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: wp08-validation-log
-          path: /tmp/wp08-validation.log
-          if-no-files-found: error
-          retention-days: 3
-
-      - name: Upload temporary WP08 debug bundle
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: wp08-debug-bundle
-          path: |
-            tests/wp08/validate_render_contract.py
-            tests/wp06/requirements.txt
-            renderers/json2video/build_render_payload.py
-            schemas/render-input.schema.json
-            schemas/story.schema.json
-            schemas/scene.schema.json
-            examples/render-input-waiting-by-the-door.json
-            config/render-engine-config.json
-            templates/json2video/movie-template-v1.json
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Fail when WP08 validation failed
-        if: steps.wp08_validation.outcome == 'failure'
-        run: exit 1
+        run: python tests/wp08/validate_render_contract.py
 
       - name: Build deterministic JSON2Video fixture payload
         run: |
