@@ -126,7 +126,24 @@ jobs:
         run: pip install -r tests/wp06/requirements.txt
 
       - name: Validate WP08 rendering contract
-        run: python tests/wp08/validate_render_contract.py
+        id: wp08_validation
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python tests/wp08/validate_render_contract.py 2>&1 | tee /tmp/wp08-validation.log
+
+      - name: Upload WP08 validation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp08-validation-log
+          path: /tmp/wp08-validation.log
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Fail when WP08 validation failed
+        if: steps.wp08_validation.outcome == 'failure'
+        run: exit 1
 
       - name: Build deterministic JSON2Video fixture payload
         run: |
