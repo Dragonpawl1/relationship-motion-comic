@@ -10,7 +10,7 @@ Automated short-form relationship-comic production system for TikTok, Instagram 
 | WP06 – Story-generation contract | completed |
 | WP07 – Supabase data model | completed_schema_not_applied |
 | WP08 – JSON2Video rendering contract | completed_template_not_deployed |
-| WP09 – Make automation | next |
+| WP09 – Make automation | completed_scenario_contract_not_deployed |
 | WP10 – Private end-to-end test | pending |
 | WP11 – Public launch gate | pending |
 
@@ -29,14 +29,17 @@ Public publishing remains blocked until the WP10 private end-to-end gate has pas
 ## Core architecture
 
 ```text
-Make
+Secure Make ingestion webhook
+→ Supabase workflow idempotency claim
 → OpenAI structured story generation
-→ Supabase Database and Storage
-→ scene-asset resolution or generation
+→ Supabase story, scene, validation, and fingerprint persistence
+→ approved scene-asset resolution or candidate generation for review
 → deterministic JSON2Video payload construction
-→ JSON2Video rendering
+→ JSON2Video submission with immediate project-ID persistence
+→ callback or polling finalization
+→ Supabase render storage
 → manual review
-→ private or unlisted Zernio test
+→ private or unlisted Zernio test in WP10
 → later public-launch gate
 ```
 
@@ -74,11 +77,26 @@ Make
 - `docs/decision-log-wp08-addendum.md`
 - `docs/wp08-rendering-audit.md`
 
+## Canonical WP09 files
+
+- `config/make-automation-config.json`
+- `schemas/workflow-trigger.schema.json`
+- `schemas/render-status-callback.schema.json`
+- `automation/make/wp09-scenario-spec.json`
+- `automation/make/request-templates.json`
+- `examples/workflow-trigger-example.json`
+- `examples/render-status-callback-example.json`
+- `tests/wp09/validate_make_contract.py`
+- `docs/wp09-make-automation.md`
+- `docs/architecture-wp09-addendum.md`
+- `docs/decision-log-wp09-addendum.md`
+- `docs/wp09-automation-audit.md`
+
 ## Database deployment boundary
 
 The WP07 schema is committed and documented but has not been applied to the live Supabase project.
 
-Required application order before WP09 runtime deployment:
+Required application order before Make runtime activation:
 
 ```text
 1. sql/schema.sql
@@ -102,7 +120,26 @@ The builder creates:
 - optional approved background audio
 - webhook correlation metadata
 
-A live render is reserved for the WP10 private end-to-end test after WP09 connects Make, Supabase, OpenAI, JSON2Video, and the approval workflow.
+## Make deployment boundary
+
+WP09 defines three disabled Make scenarios:
+
+- secure ingestion webhook;
+- scheduled sequential pipeline worker; and
+- secure JSON2Video callback fast path.
+
+The repository specification defines module order, mappings, idempotency, retries, asset-review gates, render submission, polling, and manual-review handoff. It does not claim an account-independent importable Make blueprint because webhook IDs, data structures, and provider connections must be bound in the target Make organization.
+
+Before WP10:
+
+1. apply and verify the Supabase schema;
+2. create the three Make scenarios from the binding specification;
+3. bind encrypted Supabase, OpenAI, JSON2Video, and webhook connections;
+4. confirm sequential processing;
+5. keep all scenarios disabled until a dry run is reviewed; and
+6. run one private end-to-end fixture.
+
+No live Make execution, OpenAI generation, image generation, JSON2Video render, or publishing action is claimed by WP09.
 
 ## Automated repository validation
 
@@ -117,3 +154,8 @@ A live render is reserved for the WP10 private end-to-end test after WP09 connec
 - deterministic JSON2Video payload construction
 - speech-bubble safe areas
 - motion and transition mappings
+- WP09 trigger and callback schemas
+- Make scenario order and idempotency claims
+- generated-asset review gates
+- render project persistence and reuse
+- absence of publishing modules
