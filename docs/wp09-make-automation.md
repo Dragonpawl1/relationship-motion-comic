@@ -66,7 +66,8 @@ Every external side effect is preceded by a Supabase RPC claim.
 - workflow request: `workflow`
 - story generation: `story_generation`
 - candidate scene image: `asset_generation`
-- JSON2Video submission and callback finalization: `render`
+- JSON2Video submission: `render`
+- render callback finalization: `workflow` with an operation-specific UUID
 
 The request hash must match on a reused key. Because WP07 enforces uniqueness for `(scope, request_id)`, each scene candidate, render revision, and callback status uses a deterministic operation-specific UUID derived from its stable seed. Provider identifiers are persisted immediately. A JSON2Video request is never submitted again when `render_jobs.external_job_id` is already present; the existing project is polled instead.
 
