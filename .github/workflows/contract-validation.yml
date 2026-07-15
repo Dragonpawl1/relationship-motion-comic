@@ -158,9 +158,13 @@ jobs:
       - name: Validate WP09 Make automation contract
         run: python tests/wp09/validate_make_contract.py
 
+      - name: Validate WP09 atomic runtime bindings
+        run: python tests/wp09/validate_runtime_bindings.py
+
       - name: Validate WP09 JSON files
         run: |
           python -m json.tool config/make-automation-config.json > /dev/null
+          python -m json.tool config/runtime-bindings-config.json > /dev/null
           python -m json.tool schemas/workflow-trigger.schema.json > /dev/null
           python -m json.tool schemas/render-status-callback.schema.json > /dev/null
           python -m json.tool automation/make/wp09-scenario-spec.json > /dev/null
