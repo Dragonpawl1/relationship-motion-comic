@@ -11,7 +11,7 @@ Automated short-form relationship-comic production system for TikTok, Instagram 
 | WP07 – Supabase data model | completed_schema_not_applied |
 | WP08 – JSON2Video rendering contract | completed_template_not_deployed |
 | WP09 – Make automation and runtime bindings | completed_repository_contract_not_deployed |
-| WP10 – Private end-to-end test | pending |
+| WP10 – Private end-to-end test | preflight_prepared_not_executed |
 | WP11 – Public launch gate | pending |
 
 Public publishing remains blocked until the WP10 private end-to-end gate has passed.
@@ -39,8 +39,8 @@ Secure Make ingestion webhook
 → callback or polling finalization
 → atomic Supabase render-output and review handoff
 → manual review
-→ private or unlisted Zernio test in WP10
-→ later public-launch gate
+→ optional private or unlisted publishing test
+→ separate WP11 public-launch decision
 ```
 
 ## Canonical WP06 files
@@ -98,6 +98,17 @@ Secure Make ingestion webhook
 - `docs/wp09-automation-audit.md`
 - `docs/wp09-runtime-bindings-audit.md`
 
+## Canonical WP10 preflight files
+
+- `config/wp10-preflight-config.json`
+- `scripts/apply_supabase_contract.sh`
+- `scripts/wp10_preflight.py`
+- `tests/wp10/validate_preflight_contract.py`
+- `docs/wp10-private-e2e-runbook.md`
+- `docs/architecture-wp10-preflight-addendum.md`
+
+These files prepare and validate the controlled deployment sequence. They do not claim that WP10 has run.
+
 ## Database deployment boundary
 
 The WP07 schema and WP09 runtime bindings are committed and automatically validated, but they have not been applied to the live Supabase project.
@@ -113,6 +124,17 @@ Required application order before Make runtime activation:
 ```
 
 Both verification scripts run inside transactions and roll their fixture records back.
+
+The guarded deployment script supports:
+
+```text
+--check
+--full
+--bindings-only
+--verify-only
+```
+
+Database-changing modes require the exact confirmation value `APPLY_MOKI_LUMA_CONTRACT` and never print the database URL.
 
 The WP09 migration adds two service-role-only atomic operations:
 
@@ -145,17 +167,29 @@ WP09 defines three disabled Make scenarios:
 
 The repository specification defines module order, mappings, idempotency, retries, asset-review gates, render submission, polling, atomic database operations, and manual-review handoff. It does not claim an account-independent importable Make blueprint because webhook IDs, data structures, and provider connections must be bound in the target Make organization.
 
-Before WP10:
+## WP10 execution boundary
 
-1. apply and verify the Supabase database sequence;
-2. create the three Make scenarios from the binding specification;
-3. bind the two atomic Supabase RPC calls;
-4. bind encrypted Supabase, OpenAI, JSON2Video, and webhook connections;
-5. confirm sequential processing;
-6. keep all scenarios disabled until a dry run is reviewed; and
-7. run one private end-to-end fixture.
+The WP10 preflight contract defines seven controlled stages:
 
-No live Make execution, OpenAI generation, image generation, JSON2Video render, or publishing action is claimed by WP09.
+1. live Supabase deployment and verification;
+2. idempotent Make ingestion dry run;
+3. one structured OpenAI story generation;
+4. approved scene-asset gate;
+5. one private JSON2Video render;
+6. manual quality review; and
+7. optional private or unlisted publishing test.
+
+The default test visibility is `manual_review_without_publishing`. Every stage requires explicit operator confirmation. Any public visibility or route is a hard stop.
+
+Repository preflight:
+
+```bash
+python scripts/wp10_preflight.py
+```
+
+Full execution instructions are in `docs/wp10-private-e2e-runbook.md`.
+
+No live Supabase application, Make execution, OpenAI generation, image generation, JSON2Video render, Zernio request, or platform publication is claimed at this stage.
 
 ## Automated repository validation
 
@@ -178,4 +212,6 @@ No live Make execution, OpenAI generation, image generation, JSON2Video render, 
 - transactional story-bundle persistence
 - transactional render finalization and review handoff
 - duplicate callback finalization
-- absence of publishing modules
+- WP10 preflight configuration and scripts
+- guarded database deployment modes
+- absence of public publishing routes
