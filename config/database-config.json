@@ -1,6 +1,6 @@
 {
   "config_version": "1.3",
-  "status": "completed_schema_and_runtime_bindings_not_applied",
+  "status": "completed_schema_not_applied",
   "last_updated": "2026-07-15",
   "project_id": "relationship_motion_comic",
   "work_package": "WP07_WP09",
@@ -76,7 +76,7 @@
     "template_id": "json2video_moki_luma_v1"
   },
   "downstream_make_automation": {
-    "status": "completed_scenario_and_runtime_binding_contract_not_deployed",
+    "status": "completed_scenario_contract_not_deployed_runtime_bindings_ready",
     "config_path": "config/make-automation-config.json",
     "scenario_spec_path": "automation/make/wp09-scenario-spec.json",
     "runtime_blocked_until_schema_apply": true
@@ -152,7 +152,7 @@
     "supabase_apply": "pending_manual_application",
     "database_runtime_validation": "pending_after_live_apply",
     "downstream_json2video_contract": "completed_template_not_deployed",
-    "downstream_make_contract": "completed_scenario_and_runtime_binding_contract_not_deployed"
+    "downstream_make_contract": "completed_scenario_contract_not_deployed_runtime_bindings_ready"
   },
   "next_work_package": "WP10_private_end_to_end_test_after_supabase_and_make_deployment"
 }
