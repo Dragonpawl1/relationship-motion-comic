@@ -1,1 +1,158 @@
-{"config_version":"1.2","status":"completed_schema_not_applied","last_updated":"2026-07-14","project_id":"relationship_motion_comic","work_package":"WP07","provider":"supabase_postgresql","canonical_schema_path":"sql/schema.sql","deployment_status":"not_applied_to_supabase","deployment_required_before":["WP09_make_runtime_activation","WP10_private_end_to_end_test"],"tables":["idempotency_keys","story_status_transitions","stories","scenes","generation_runs","validation_results","story_fingerprints","assets","scene_assets","render_jobs","render_outputs","approval_decisions","publish_jobs","platform_posts","workflow_errors"],"views":["current_approval_decisions","story_pipeline_overview"],"functions":["set_updated_at","claim_idempotency_key","complete_idempotency_key","assert_story_persistence_ready","guard_story_status_transition","guard_immutable_asset_identity","guard_approval_decision","guard_publish_job","guard_platform_post"],"storage_buckets":["assets-public","audio-public","renders-public"],"canonical_asset_seed_path":"sql/seed_canonical_assets.sql","verification_path":"sql/verify_wp07.sql","static_validator_path":"tests/wp07/validate_data_model.py","audit_path":"docs/wp07-data-model-audit.md","decision_path":"docs/decision-log-wp07-addendum.md","architecture_addendum_path":"docs/architecture-wp07-addendum.md","data_model_documentation_path":"docs/wp07-supabase-data-model.md","downstream_render_contract":{"status":"completed_template_not_deployed","config_path":"config/render-engine-config.json","builder_path":"renderers/json2video/build_render_payload.py","render_input_schema_path":"schemas/render-input.schema.json","template_id":"json2video_moki_luma_v1"},"downstream_make_automation":{"status":"completed_scenario_contract_not_deployed","config_path":"config/make-automation-config.json","scenario_spec_path":"automation/make/wp09-scenario-spec.json","runtime_blocked_until_schema_apply":true},"security":{"row_level_security_enabled":true,"anon_access":"none","service_role_operational_writes":true,"authenticated_review_access":"read_review_records_and_append_own_decisions","public_publish_state_available":false,"raw_secrets_persistence_allowed":false},"idempotency":{"scopes":["workflow","story_generation","asset_generation","render","publish"],"atomic_claim_function":"claim_idempotency_key","completion_function":"complete_idempotency_key","payload_hash_match_required":true,"make_claim_before_provider_side_effect":true},"duplicate_protection":{"exact_story_fingerprint_unique":true,"one_active_render_per_story_revision_template":true,"one_selected_render_output_per_render_job":true,"one_active_publish_job_per_render_platform_revision":true,"platform_external_post_id_unique":true},"publishing_gate":{"public_publishing_allowed":false,"allowed_visibility_values":["private","unlisted","manual_review_without_publishing"],"approved_public_state_available":false,"private_test_approval_required_before_submission":true,"final_public_blocker":"wp10_private_end_to_end_test"},"implementation_status":{"relational_schema":"completed","constraints":"completed","indexes":"completed","row_level_security":"completed","idempotency_functions":"completed","story_state_machine":"completed","canonical_asset_seed":"completed","transactional_verification_script":"completed","static_validator":"completed","supabase_apply":"pending_manual_application","database_runtime_validation":"pending_after_apply","downstream_json2video_contract":"completed_template_not_deployed","downstream_make_contract":"completed_scenario_contract_not_deployed"},"next_work_package":"WP10_private_end_to_end_test_after_supabase_and_make_deployment"}
+{
+  "config_version": "1.3",
+  "status": "completed_schema_not_applied",
+  "last_updated": "2026-07-15",
+  "project_id": "relationship_motion_comic",
+  "work_package": "WP07_WP09",
+  "provider": "supabase_postgresql",
+  "canonical_schema_path": "sql/schema.sql",
+  "runtime_bindings_path": "sql/wp09_runtime_bindings.sql",
+  "deployment_status": "not_applied_to_supabase",
+  "deployment_required_before": [
+    "WP09_make_runtime_activation",
+    "WP10_private_end_to_end_test"
+  ],
+  "application_order": [
+    "sql/schema.sql",
+    "sql/seed_canonical_assets.sql",
+    "sql/wp09_runtime_bindings.sql",
+    "sql/verify_wp07.sql",
+    "sql/verify_wp09_runtime_bindings.sql"
+  ],
+  "tables": [
+    "idempotency_keys",
+    "story_status_transitions",
+    "stories",
+    "scenes",
+    "generation_runs",
+    "validation_results",
+    "story_fingerprints",
+    "assets",
+    "scene_assets",
+    "render_jobs",
+    "render_outputs",
+    "approval_decisions",
+    "publish_jobs",
+    "platform_posts",
+    "workflow_errors"
+  ],
+  "views": [
+    "current_approval_decisions",
+    "story_pipeline_overview"
+  ],
+  "functions": [
+    "set_updated_at",
+    "claim_idempotency_key",
+    "complete_idempotency_key",
+    "assert_story_persistence_ready",
+    "guard_story_status_transition",
+    "guard_immutable_asset_identity",
+    "guard_approval_decision",
+    "guard_publish_job",
+    "guard_platform_post",
+    "persist_generated_story_bundle",
+    "finalize_render_output_bundle"
+  ],
+  "storage_buckets": [
+    "assets-public",
+    "audio-public",
+    "renders-public"
+  ],
+  "canonical_asset_seed_path": "sql/seed_canonical_assets.sql",
+  "wp07_verification_path": "sql/verify_wp07.sql",
+  "wp09_runtime_verification_path": "sql/verify_wp09_runtime_bindings.sql",
+  "static_validator_path": "tests/wp07/validate_data_model.py",
+  "runtime_binding_validator_path": "tests/wp09/validate_runtime_bindings.py",
+  "runtime_bindings_config_path": "config/runtime-bindings-config.json",
+  "audit_path": "docs/wp07-data-model-audit.md",
+  "decision_path": "docs/decision-log-wp07-addendum.md",
+  "architecture_addendum_path": "docs/architecture-wp07-addendum.md",
+  "data_model_documentation_path": "docs/wp07-supabase-data-model.md",
+  "downstream_render_contract": {
+    "status": "completed_template_not_deployed",
+    "config_path": "config/render-engine-config.json",
+    "builder_path": "renderers/json2video/build_render_payload.py",
+    "render_input_schema_path": "schemas/render-input.schema.json",
+    "template_id": "json2video_moki_luma_v1"
+  },
+  "downstream_make_automation": {
+    "status": "completed_scenario_contract_not_deployed_runtime_bindings_ready",
+    "config_path": "config/make-automation-config.json",
+    "scenario_spec_path": "automation/make/wp09-scenario-spec.json",
+    "runtime_blocked_until_schema_apply": true
+  },
+  "security": {
+    "row_level_security_enabled": true,
+    "anon_access": "none",
+    "service_role_operational_writes": true,
+    "runtime_binding_execute_role": "service_role_only",
+    "authenticated_review_access": "read_review_records_and_append_own_decisions",
+    "public_publish_state_available": false,
+    "raw_secrets_persistence_allowed": false
+  },
+  "idempotency": {
+    "scopes": [
+      "workflow",
+      "story_generation",
+      "asset_generation",
+      "render",
+      "publish"
+    ],
+    "atomic_claim_function": "claim_idempotency_key",
+    "completion_function": "complete_idempotency_key",
+    "story_bundle_completion_inside_transaction": true,
+    "render_bundle_completion_inside_transaction": true,
+    "payload_hash_match_required": true,
+    "make_claim_before_provider_side_effect": true
+  },
+  "atomic_runtime_bindings": {
+    "status": "completed_sql_not_applied",
+    "persist_generated_story_bundle": {
+      "final_status": "persisted",
+      "transactional": true
+    },
+    "finalize_render_output_bundle": {
+      "final_status": "pending_review",
+      "transactional": true,
+      "duplicate_finalization_safe": true
+    },
+    "github_actions_verification": "passed_run_29"
+  },
+  "duplicate_protection": {
+    "exact_story_fingerprint_unique": true,
+    "one_active_render_per_story_revision_template": true,
+    "one_selected_render_output_per_render_job": true,
+    "one_active_publish_job_per_render_platform_revision": true,
+    "platform_external_post_id_unique": true,
+    "render_callback_duplicate_finalization_safe": true
+  },
+  "publishing_gate": {
+    "public_publishing_allowed": false,
+    "allowed_visibility_values": [
+      "private",
+      "unlisted",
+      "manual_review_without_publishing"
+    ],
+    "approved_public_state_available": false,
+    "private_test_approval_required_before_submission": true,
+    "final_public_blocker": "wp10_private_end_to_end_test"
+  },
+  "implementation_status": {
+    "relational_schema": "completed",
+    "constraints": "completed",
+    "indexes": "completed",
+    "row_level_security": "completed",
+    "idempotency_functions": "completed",
+    "story_state_machine": "completed",
+    "canonical_asset_seed": "completed",
+    "wp07_transactional_verification": "completed",
+    "wp09_atomic_runtime_bindings": "completed_sql_not_applied",
+    "wp09_runtime_binding_verification": "passed_in_github_actions_run_29",
+    "static_validator": "completed",
+    "supabase_apply": "pending_manual_application",
+    "database_runtime_validation": "pending_after_live_apply",
+    "downstream_json2video_contract": "completed_template_not_deployed",
+    "downstream_make_contract": "completed_scenario_contract_not_deployed_runtime_bindings_ready"
+  },
+  "next_work_package": "WP10_private_end_to_end_test_after_supabase_and_make_deployment"
+}

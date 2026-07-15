@@ -1,1 +1,242 @@
-{"config_version":"1.0","status":"completed_scenario_contract_not_deployed","last_updated":"2026-07-14","project_id":"relationship_motion_comic","work_package":"WP09","platform":"make","deployment_status":"not_deployed_to_make","runtime_status":"blocked_by_unapplied_supabase_and_unbound_connections","scenario_contract_path":"automation/make/wp09-scenario-spec.json","request_templates_path":"automation/make/request-templates.json","workflow_trigger_schema_path":"schemas/workflow-trigger.schema.json","render_callback_schema_path":"schemas/render-status-callback.schema.json","validator_path":"tests/wp09/validate_make_contract.py","documentation_path":"docs/wp09-make-automation.md","architecture_addendum_path":"docs/architecture-wp09-addendum.md","decision_path":"docs/decision-log-wp09-addendum.md","audit_path":"docs/wp09-automation-audit.md","make_blueprint":{"repository_scenario_spec_is_binding":true,"importable_blueprint_generated":false,"reason":"Make connection IDs, webhook IDs, data structures, and account-specific module metadata must be bound in the target Make organization.","deployment_method":"build_or_import_from_binding_spec_then_bind_connections","connections_must_be_created_in_make":true},"scenario_set":[{"scenario_id":"wp09_ingest_story_request","name":"Moki & Luma — Ingest Story Request","trigger":"secure_custom_webhook","execution_mode":"instant","sequential_processing":true,"enabled_after_repository_delivery":false,"responsibility":"Validate and idempotently persist a draft story request, then return HTTP 202."},{"scenario_id":"wp09_pipeline_worker","name":"Moki & Luma — Pipeline Worker","trigger":"scheduled","schedule":"every_5_minutes","execution_mode":"state_machine_worker","sequential_processing":true,"maximum_stories_per_run":1,"enabled_after_repository_delivery":false,"responsibility":"Advance one eligible story through generation, validation, asset resolution, render submission, polling, and review handoff."},{"scenario_id":"wp09_render_callback","name":"Moki & Luma — JSON2Video Callback","trigger":"secure_custom_webhook","execution_mode":"instant_fast_path","sequential_processing":true,"enabled_after_repository_delivery":false,"responsibility":"Normalize and persist JSON2Video status callbacks; polling remains the fallback."}],"runtime_prerequisites":{"supabase_schema_applied":false,"supabase_seed_applied":false,"supabase_verification_passed":false,"make_scenarios_created":false,"make_connections_bound":false,"openai_connection_bound":false,"json2video_connection_bound":false,"supabase_connection_bound":false,"ingest_webhook_api_key_bound":false,"render_callback_auth_bound":false,"live_activation_allowed":false},"connection_variables":{"required_secret_values":["SUPABASE_URL","SUPABASE_SERVICE_ROLE_KEY","OPENAI_API_KEY","JSON2VIDEO_API_KEY","MAKE_INGEST_WEBHOOK_API_KEY","MAKE_RENDER_CALLBACK_API_KEY"],"required_non_secret_values":["OPENAI_STORY_MODEL","OPENAI_IMAGE_MODEL","MAKE_SCENARIO_VERSION"],"recommended_defaults":{"OPENAI_STORY_MODEL":"configured_in_make","OPENAI_IMAGE_MODEL":"gpt-image-1.5","MAKE_SCENARIO_VERSION":"wp09_v1"},"storage_policy":"Make keychain or encrypted connection storage only","repository_secret_values_allowed":false},"webhook_security":{"authentication_header":"x-make-apikey","ingest_schema_validation_required":true,"callback_schema_validation_required":true,"maximum_payload_bytes":5242880,"accepted_ingest_response":{"status_code":202,"body_contract":["request_id","story_id","accepted","duplicate"]}},"story_generation":{"provider":"openai","endpoint":"https://api.openai.com/v1/responses","model":"configured_in_make","structured_output_mode":"json_schema_strict","story_schema_delivery":"resolved_bundle","unresolved_relative_refs_allowed":false,"maximum_attempts":3,"repair_attempts":1,"full_regeneration_attempts":1,"semantic_validation_required":true,"novelty_validation_required":true,"persistence_transaction_required":true},"asset_resolution":{"default_mode":"approved_assets_only","allowed_modes":["approved_assets_only","generate_and_queue_review"],"render_requires_selected_approved_asset_for_every_scene":true,"generated_assets_auto_approved":false,"generated_asset_initial_status":"validation_pending","generated_asset_storage_bucket":"assets-public","image_provider":"openai","image_model":"gpt-image-1.5","reference_images_required":true,"embedded_text_forbidden":true,"manual_or_separate_validation_required_before_approval":true,"image_endpoint":"https://api.openai.com/v1/images/edits"},"rendering":{"provider":"json2video","create_endpoint":"https://api.json2video.com/v2/movies","status_endpoint":"https://api.json2video.com/v2/movies?project={project_id}","template_version":"json2video_moki_luma_v1","render_input_schema":"schemas/render-input.schema.json","payload_contract":"automation/make/request-templates.json#json2video_create","approved_assets_required":true,"persist_external_project_id_immediately":true,"resubmit_when_external_project_id_exists":false,"polling_fallback_enabled":true,"polling_interval_seconds":10,"maximum_polling_window_seconds":600,"terminal_statuses":["done","error","timeout"],"output_bucket":"renders-public","manual_review_handoff_required":true},"idempotency":{"database_rpc_claim":"claim_idempotency_key","database_rpc_complete":"complete_idempotency_key","claim_before_external_side_effect":true,"payload_hash_match_required":true,"scopes":["workflow","story_generation","asset_generation","render"],"external_provider_ids_persisted_before_retry":true,"duplicate_provider_submission_forbidden":true,"operation_request_id_strategy":"deterministic_sha256_uuid_v5_shape","database_scope_request_uniqueness_respected":true,"callback_finalization_scope":"workflow"},"error_handling":{"maximum_external_attempts":3,"retryable_http_statuses":[408,409,425,429,500,502,503,504],"non_retryable_http_status_range":"400-499_except_explicit_retryable","backoff_seconds":[10,30,90],"sanitize_provider_error_before_persistence":true,"persist_failures_to":"workflow_errors","story_status_on_persistent_generation_failure":"validation_failed","story_status_on_persistent_render_failure":"render_failed"},"publishing":{"included_in_wp09":false,"zernio_modules_allowed":false,"social_platform_modules_allowed":false,"public_publishing_allowed":false,"allowed_development_visibility":["private","unlisted","manual_review_without_publishing"],"final_gate":"WP10_private_end_to_end_test"},"implementation_status":{"scenario_architecture":"completed","module_binding_spec":"completed","request_templates":"completed","trigger_and_callback_schemas":"completed","idempotency_routes":"completed","error_routes":"completed","asset_review_gate":"completed","render_submission_and_polling_contract":"completed","static_validator":"completed","make_account_deployment":"not_completed","connections_and_secrets":"not_bound","live_execution":"not_run"},"next_work_package":"WP10_private_end_to_end_test_after_wp09_deployment","runtime_binding_requirements":{"persist_generated_story_bundle":"specified_not_deployed","finalize_render_output_bundle":"specified_not_deployed","non_transactional_rest_fallback_allowed":false}}
+{
+  "config_version": "1.1",
+  "status": "completed_scenario_contract_not_deployed",
+  "last_updated": "2026-07-15",
+  "project_id": "relationship_motion_comic",
+  "work_package": "WP09",
+  "platform": "make",
+  "deployment_status": "not_deployed_to_make",
+  "runtime_status": "blocked_by_unapplied_supabase_and_unbound_connections",
+  "scenario_contract_path": "automation/make/wp09-scenario-spec.json",
+  "request_templates_path": "automation/make/request-templates.json",
+  "workflow_trigger_schema_path": "schemas/workflow-trigger.schema.json",
+  "render_callback_schema_path": "schemas/render-status-callback.schema.json",
+  "runtime_bindings_config_path": "config/runtime-bindings-config.json",
+  "runtime_bindings_migration_path": "sql/wp09_runtime_bindings.sql",
+  "runtime_bindings_verification_path": "sql/verify_wp09_runtime_bindings.sql",
+  "validator_path": "tests/wp09/validate_make_contract.py",
+  "runtime_bindings_validator_path": "tests/wp09/validate_runtime_bindings.py",
+  "documentation_path": "docs/wp09-make-automation.md",
+  "architecture_addendum_path": "docs/architecture-wp09-addendum.md",
+  "decision_path": "docs/decision-log-wp09-addendum.md",
+  "audit_path": "docs/wp09-automation-audit.md",
+  "make_blueprint": {
+    "repository_scenario_spec_is_binding": true,
+    "importable_blueprint_generated": false,
+    "reason": "Make connection IDs, webhook IDs, data structures, and account-specific module metadata must be bound in the target Make organization.",
+    "deployment_method": "build_or_import_from_binding_spec_then_bind_connections",
+    "connections_must_be_created_in_make": true
+  },
+  "scenario_set": [
+    {
+      "scenario_id": "wp09_ingest_story_request",
+      "name": "Moki & Luma — Ingest Story Request",
+      "trigger": "secure_custom_webhook",
+      "execution_mode": "instant",
+      "sequential_processing": true,
+      "enabled_after_repository_delivery": false,
+      "responsibility": "Validate and idempotently persist a draft story request, then return HTTP 202."
+    },
+    {
+      "scenario_id": "wp09_pipeline_worker",
+      "name": "Moki & Luma — Pipeline Worker",
+      "trigger": "scheduled",
+      "schedule": "every_5_minutes",
+      "execution_mode": "state_machine_worker",
+      "sequential_processing": true,
+      "maximum_stories_per_run": 1,
+      "enabled_after_repository_delivery": false,
+      "responsibility": "Advance one eligible story through generation, validation, asset resolution, render submission, polling, and review handoff."
+    },
+    {
+      "scenario_id": "wp09_render_callback",
+      "name": "Moki & Luma — JSON2Video Callback",
+      "trigger": "secure_custom_webhook",
+      "execution_mode": "instant_fast_path",
+      "sequential_processing": true,
+      "enabled_after_repository_delivery": false,
+      "responsibility": "Normalize and persist JSON2Video status callbacks; polling remains the fallback."
+    }
+  ],
+  "runtime_prerequisites": {
+    "supabase_schema_applied": false,
+    "supabase_seed_applied": false,
+    "supabase_runtime_bindings_applied": false,
+    "supabase_verification_passed": false,
+    "make_scenarios_created": false,
+    "make_connections_bound": false,
+    "openai_connection_bound": false,
+    "json2video_connection_bound": false,
+    "supabase_connection_bound": false,
+    "ingest_webhook_api_key_bound": false,
+    "render_callback_auth_bound": false,
+    "live_activation_allowed": false
+  },
+  "connection_variables": {
+    "required_secret_values": [
+      "SUPABASE_URL",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "OPENAI_API_KEY",
+      "JSON2VIDEO_API_KEY",
+      "MAKE_INGEST_WEBHOOK_API_KEY",
+      "MAKE_RENDER_CALLBACK_API_KEY"
+    ],
+    "required_non_secret_values": [
+      "OPENAI_STORY_MODEL",
+      "OPENAI_IMAGE_MODEL",
+      "MAKE_SCENARIO_VERSION"
+    ],
+    "recommended_defaults": {
+      "OPENAI_STORY_MODEL": "configured_in_make",
+      "OPENAI_IMAGE_MODEL": "gpt-image-1.5",
+      "MAKE_SCENARIO_VERSION": "wp09_v1"
+    },
+    "storage_policy": "Make keychain or encrypted connection storage only",
+    "repository_secret_values_allowed": false
+  },
+  "webhook_security": {
+    "authentication_header": "x-make-apikey",
+    "ingest_schema_validation_required": true,
+    "callback_schema_validation_required": true,
+    "maximum_payload_bytes": 5242880,
+    "accepted_ingest_response": {
+      "status_code": 202,
+      "body_contract": [
+        "request_id",
+        "story_id",
+        "accepted",
+        "duplicate"
+      ]
+    }
+  },
+  "story_generation": {
+    "provider": "openai",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "model": "configured_in_make",
+    "structured_output_mode": "json_schema_strict",
+    "story_schema_delivery": "resolved_bundle",
+    "unresolved_relative_refs_allowed": false,
+    "maximum_attempts": 3,
+    "repair_attempts": 1,
+    "full_regeneration_attempts": 1,
+    "semantic_validation_required": true,
+    "novelty_validation_required": true,
+    "persistence_transaction_required": true,
+    "persistence_rpc": "persist_generated_story_bundle"
+  },
+  "asset_resolution": {
+    "default_mode": "approved_assets_only",
+    "allowed_modes": [
+      "approved_assets_only",
+      "generate_and_queue_review"
+    ],
+    "render_requires_selected_approved_asset_for_every_scene": true,
+    "generated_assets_auto_approved": false,
+    "generated_asset_initial_status": "validation_pending",
+    "generated_asset_storage_bucket": "assets-public",
+    "image_provider": "openai",
+    "image_model": "gpt-image-1.5",
+    "reference_images_required": true,
+    "embedded_text_forbidden": true,
+    "manual_or_separate_validation_required_before_approval": true,
+    "image_endpoint": "https://api.openai.com/v1/images/edits"
+  },
+  "rendering": {
+    "provider": "json2video",
+    "create_endpoint": "https://api.json2video.com/v2/movies",
+    "status_endpoint": "https://api.json2video.com/v2/movies?project={project_id}",
+    "template_version": "json2video_moki_luma_v1",
+    "render_input_schema": "schemas/render-input.schema.json",
+    "payload_contract": "automation/make/request-templates.json#json2video_create",
+    "approved_assets_required": true,
+    "persist_external_project_id_immediately": true,
+    "resubmit_when_external_project_id_exists": false,
+    "polling_fallback_enabled": true,
+    "polling_interval_seconds": 10,
+    "maximum_polling_window_seconds": 600,
+    "terminal_statuses": [
+      "done",
+      "error",
+      "timeout"
+    ],
+    "output_bucket": "renders-public",
+    "manual_review_handoff_required": true,
+    "finalization_rpc": "finalize_render_output_bundle"
+  },
+  "idempotency": {
+    "database_rpc_claim": "claim_idempotency_key",
+    "database_rpc_complete": "complete_idempotency_key",
+    "claim_before_external_side_effect": true,
+    "payload_hash_match_required": true,
+    "scopes": [
+      "workflow",
+      "story_generation",
+      "asset_generation",
+      "render"
+    ],
+    "external_provider_ids_persisted_before_retry": true,
+    "duplicate_provider_submission_forbidden": true,
+    "operation_request_id_strategy": "deterministic_sha256_uuid_v5_shape",
+    "database_scope_request_uniqueness_respected": true,
+    "callback_finalization_scope": "workflow"
+  },
+  "error_handling": {
+    "maximum_external_attempts": 3,
+    "retryable_http_statuses": [
+      408,
+      409,
+      425,
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "non_retryable_http_status_range": "400-499_except_explicit_retryable",
+    "backoff_seconds": [
+      10,
+      30,
+      90
+    ],
+    "sanitize_provider_error_before_persistence": true,
+    "persist_failures_to": "workflow_errors",
+    "story_status_on_persistent_generation_failure": "validation_failed",
+    "story_status_on_persistent_render_failure": "render_failed"
+  },
+  "publishing": {
+    "included_in_wp09": false,
+    "zernio_modules_allowed": false,
+    "social_platform_modules_allowed": false,
+    "public_publishing_allowed": false,
+    "allowed_development_visibility": [
+      "private",
+      "unlisted",
+      "manual_review_without_publishing"
+    ],
+    "final_gate": "WP10_private_end_to_end_test"
+  },
+  "implementation_status": {
+    "scenario_architecture": "completed",
+    "module_binding_spec": "completed",
+    "request_templates": "completed",
+    "trigger_and_callback_schemas": "completed",
+    "idempotency_routes": "completed",
+    "error_routes": "completed",
+    "asset_review_gate": "completed",
+    "render_submission_and_polling_contract": "completed",
+    "atomic_runtime_bindings": "completed_sql_not_applied",
+    "atomic_runtime_binding_verification": "passed_in_github_actions_run_29",
+    "static_validator": "completed",
+    "make_account_deployment": "not_completed",
+    "connections_and_secrets": "not_bound",
+    "live_execution": "not_run"
+  },
+  "runtime_binding_requirements": {
+    "persist_generated_story_bundle": "specified_not_deployed",
+    "finalize_render_output_bundle": "specified_not_deployed",
+    "migration_path": "sql/wp09_runtime_bindings.sql",
+    "verification_path": "sql/verify_wp09_runtime_bindings.sql",
+    "non_transactional_rest_fallback_allowed": false
+  },
+  "next_work_package": "WP10_private_end_to_end_test_after_supabase_and_make_deployment"
+}
