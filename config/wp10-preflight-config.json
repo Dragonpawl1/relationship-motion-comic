@@ -1,0 +1,149 @@
+{
+  "config_version": "1.0",
+  "status": "prepared_not_executed",
+  "last_updated": "2026-07-15",
+  "project_id": "relationship_motion_comic",
+  "work_package": "WP10",
+  "objective": "Run one controlled private end-to-end story-to-render test without public publishing.",
+  "execution_status": "not_started",
+  "public_publishing_allowed": false,
+  "default_test_visibility": "manual_review_without_publishing",
+  "allowed_test_visibility": [
+    "manual_review_without_publishing",
+    "private",
+    "unlisted"
+  ],
+  "repository_evidence": {
+    "wp06_story_contract": "passed",
+    "wp07_database_contract": "passed_in_ci_not_live",
+    "wp08_render_contract": "passed_in_ci_not_live",
+    "wp09_make_contract": "passed_in_ci_not_live",
+    "wp09_runtime_bindings": "passed_in_ci_not_live"
+  },
+  "live_prerequisites": {
+    "supabase_schema_applied": false,
+    "canonical_asset_seed_applied": false,
+    "runtime_bindings_applied": false,
+    "database_verification_passed": false,
+    "storage_buckets_verified": false,
+    "canonical_assets_https_reachable": false,
+    "make_ingest_scenario_created": false,
+    "make_pipeline_scenario_created": false,
+    "make_callback_scenario_created": false,
+    "make_connections_bound": false,
+    "openai_connection_bound": false,
+    "json2video_connection_bound": false,
+    "supabase_connection_bound": false,
+    "webhook_authentication_bound": false,
+    "sequential_processing_verified": false,
+    "approved_scene_assets_available": false,
+    "manual_reviewer_available": false,
+    "private_publish_connection_bound": false
+  },
+  "required_environment_names": {
+    "database_apply": [
+      "SUPABASE_DB_URL",
+      "CONFIRM_SUPABASE_APPLY"
+    ],
+    "make_runtime": [
+      "SUPABASE_URL",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "OPENAI_API_KEY",
+      "JSON2VIDEO_API_KEY",
+      "MAKE_INGEST_WEBHOOK_API_KEY",
+      "MAKE_RENDER_CALLBACK_API_KEY"
+    ],
+    "test_client": [
+      "MAKE_INGEST_WEBHOOK_URL",
+      "MAKE_INGEST_WEBHOOK_API_KEY"
+    ]
+  },
+  "database_application": {
+    "script": "scripts/apply_supabase_contract.sh",
+    "full_apply_mode": "--full",
+    "bindings_only_mode": "--bindings-only",
+    "verification_only_mode": "--verify-only",
+    "explicit_confirmation_value": "APPLY_MOKI_LUMA_CONTRACT",
+    "files_in_order": [
+      "sql/schema.sql",
+      "sql/seed_canonical_assets.sql",
+      "sql/wp09_runtime_bindings.sql",
+      "sql/verify_wp07.sql",
+      "sql/verify_wp09_runtime_bindings.sql"
+    ]
+  },
+  "test_stages": [
+    {
+      "stage": 1,
+      "id": "database_deployment",
+      "side_effects": "live_database_changes",
+      "required_result": "schema_seed_bindings_and_transactional_verifications_pass"
+    },
+    {
+      "stage": 2,
+      "id": "make_dry_run_ingestion",
+      "side_effects": "one_draft_story_request",
+      "required_result": "one_idempotent_draft_request_and_duplicate_replay_same_story"
+    },
+    {
+      "stage": 3,
+      "id": "structured_story_generation",
+      "side_effects": "one_openai_story_request",
+      "required_result": "validated_story_persisted_with_three_to_five_scenes"
+    },
+    {
+      "stage": 4,
+      "id": "approved_asset_gate",
+      "side_effects": "none_or_review_queued_candidate_generation",
+      "required_result": "one_selected_approved_https_primary_image_per_scene"
+    },
+    {
+      "stage": 5,
+      "id": "private_render",
+      "side_effects": "one_json2video_render",
+      "required_result": "one_1080x1920_mp4_registered_and_story_pending_review"
+    },
+    {
+      "stage": 6,
+      "id": "manual_quality_review",
+      "side_effects": "one_append_only_review_decision",
+      "required_result": "approved_private_test_or_changes_required_or_rejected"
+    },
+    {
+      "stage": 7,
+      "id": "optional_private_publish",
+      "side_effects": "private_or_unlisted_post_only",
+      "required_result": "external_post_id_persisted_or_stage_intentionally_skipped"
+    }
+  ],
+  "hard_stop_conditions": [
+    "any_schema_or_semantic_validation_failure_after_retry_budget",
+    "missing_or_unapproved_scene_asset",
+    "non_https_scene_asset_url",
+    "duplicate_provider_submission_risk",
+    "render_output_outside_1080x1920_or_22_to_32_seconds",
+    "missing_manual_review_record",
+    "visibility_outside_private_unlisted_or_manual_review_without_publishing",
+    "any_public_publish_route_or_state"
+  ],
+  "acceptance_criteria": [
+    "one_story_reaches_pending_review_without_partial_database_state",
+    "duplicate_ingest_does_not_create_a_second_story",
+    "duplicate_render_callback_does_not_create_a_second_output",
+    "all_scene_assets_are_approved_selected_and_https",
+    "rendered_video_is_1080x1920_and_22_to_32_seconds",
+    "speech_bubbles_are_readable_and_inside_safe_areas",
+    "canonical_character_identity_and_scale_are_preserved",
+    "no_public_publish_action_occurs",
+    "all_provider_ids_and_errors_are_persisted_without_secrets"
+  ],
+  "automation": {
+    "automatic_activation_allowed": false,
+    "automatic_publication_allowed": false,
+    "manual_stage_confirmation_required": true,
+    "repository_preflight_script": "scripts/wp10_preflight.py",
+    "validator": "tests/wp10/validate_preflight_contract.py",
+    "runbook": "docs/wp10-private-e2e-runbook.md"
+  },
+  "next_state_after_success": "WP10_private_e2e_passed_ready_for_WP11_launch_evaluation"
+}
