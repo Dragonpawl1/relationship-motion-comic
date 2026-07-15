@@ -1,6 +1,6 @@
 {
   "config_version": "1.1",
-  "status": "completed_scenario_and_runtime_binding_contract_not_deployed",
+  "status": "completed_scenario_contract_not_deployed",
   "last_updated": "2026-07-15",
   "project_id": "relationship_motion_comic",
   "work_package": "WP09",
@@ -232,8 +232,8 @@
     "live_execution": "not_run"
   },
   "runtime_binding_requirements": {
-    "persist_generated_story_bundle": "completed_sql_not_applied",
-    "finalize_render_output_bundle": "completed_sql_not_applied",
+    "persist_generated_story_bundle": "specified_not_deployed",
+    "finalize_render_output_bundle": "specified_not_deployed",
     "migration_path": "sql/wp09_runtime_bindings.sql",
     "verification_path": "sql/verify_wp09_runtime_bindings.sql",
     "non_transactional_rest_fallback_allowed": false
