@@ -1,0 +1,70 @@
+{
+  "config_version": "1.0",
+  "status": "completed_sql_not_applied",
+  "last_updated": "2026-07-15",
+  "project_id": "relationship_motion_comic",
+  "work_package": "WP09",
+  "provider": "supabase_postgresql",
+  "deployment_status": "not_applied_to_live_supabase",
+  "migration_path": "sql/wp09_runtime_bindings.sql",
+  "verification_path": "sql/verify_wp09_runtime_bindings.sql",
+  "apply_after": [
+    "sql/schema.sql",
+    "sql/seed_canonical_assets.sql"
+  ],
+  "functions": {
+    "persist_generated_story_bundle": {
+      "status": "completed_repository_not_applied",
+      "security": "security_definer_service_role_only",
+      "atomic_outputs": [
+        "stories",
+        "scenes",
+        "generation_runs",
+        "validation_results",
+        "story_fingerprints",
+        "idempotency_keys"
+      ],
+      "final_story_status": "persisted"
+    },
+    "finalize_render_output_bundle": {
+      "status": "completed_repository_not_applied",
+      "security": "security_definer_service_role_only",
+      "atomic_outputs": [
+        "assets",
+        "render_jobs",
+        "render_outputs",
+        "approval_decisions",
+        "stories",
+        "idempotency_keys"
+      ],
+      "final_story_status": "pending_review",
+      "duplicate_finalization_behavior": "return_existing_output_without_duplicate_rows"
+    }
+  },
+  "verification": {
+    "transactional": true,
+    "rolls_back": true,
+    "github_actions_run": 29,
+    "github_actions_result": "passed",
+    "covered_behaviors": [
+      "generated_story_bundle_persistence",
+      "normalized_scene_persistence",
+      "validation_result_persistence",
+      "novelty_fingerprint_persistence",
+      "generation_idempotency_completion",
+      "render_output_registration",
+      "pending_review_handoff",
+      "render_idempotency_completion",
+      "duplicate_callback_finalization"
+    ]
+  },
+  "runtime_prerequisites": {
+    "live_supabase_schema_applied": false,
+    "live_supabase_seed_applied": false,
+    "live_runtime_bindings_applied": false,
+    "make_rpc_mappings_bound": false,
+    "runtime_activation_allowed": false
+  },
+  "public_publishing_allowed": false,
+  "next_step": "apply_supabase_migrations_and_bind_make_rpc_calls_before_wp10"
+}
