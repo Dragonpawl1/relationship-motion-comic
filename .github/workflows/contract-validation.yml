@@ -108,8 +108,14 @@ jobs:
       - name: Seed canonical asset registry
         run: psql -v ON_ERROR_STOP=1 -f sql/seed_canonical_assets.sql
 
+      - name: Apply WP09 atomic runtime bindings
+        run: psql -v ON_ERROR_STOP=1 -f sql/wp09_runtime_bindings.sql
+
       - name: Run transactional WP07 verification
         run: psql -v ON_ERROR_STOP=1 -f sql/verify_wp07.sql
+
+      - name: Run transactional WP09 runtime binding verification
+        run: psql -v ON_ERROR_STOP=1 -f sql/verify_wp09_runtime_bindings.sql
 
   wp08-render-contract:
     runs-on: ubuntu-latest
