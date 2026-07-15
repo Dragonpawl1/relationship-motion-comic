@@ -171,3 +171,26 @@ jobs:
           python -m json.tool automation/make/request-templates.json > /dev/null
           python -m json.tool examples/workflow-trigger-example.json > /dev/null
           python -m json.tool examples/render-status-callback-example.json > /dev/null
+
+  wp10-preflight-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate WP10 private E2E preflight contract
+        run: python tests/wp10/validate_preflight_contract.py
+
+      - name: Exercise WP10 repository preflight utility
+        run: python scripts/wp10_preflight.py --json
+
+      - name: Validate WP10 JSON configuration
+        run: python -m json.tool config/wp10-preflight-config.json > /dev/null
+
+      - name: Validate Supabase deployment script syntax
+        run: bash -n scripts/apply_supabase_contract.sh
