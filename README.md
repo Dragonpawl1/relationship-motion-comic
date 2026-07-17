@@ -8,9 +8,9 @@ Automated short-form relationship-comic production system for TikTok, Instagram 
 |---|---|
 | WP05 – Canonical character system | completed |
 | WP06 – Story-generation contract | completed |
-| WP07 – Supabase data model | completed_schema_not_applied |
-| WP08 – JSON2Video rendering contract | completed_template_not_deployed |
-| WP09 – Make automation and runtime bindings | completed_repository_contract_not_deployed |
+| WP07 – Supabase data model | completed_applied_and_verified |
+| WP08 – JSON2Video rendering contract | edge_builder_deployed_provider_not_invoked |
+| WP09 – Make automation and runtime bindings | live_disabled_edge_bound |
 | WP10 – Private end-to-end test | preflight_prepared_not_executed |
 | WP11 – Public launch gate | pending |
 
@@ -111,9 +111,7 @@ These files prepare and validate the controlled deployment sequence. They do not
 
 ## Database deployment boundary
 
-The WP07 schema and WP09 runtime bindings are committed and automatically validated, but they have not been applied to the live Supabase project.
-
-Required application order before Make runtime activation:
+The WP07 schema and WP09 runtime bindings are applied to the live Supabase project and were verified transactionally. The recorded application order was:
 
 ```text
 1. sql/schema.sql
@@ -145,7 +143,7 @@ These prevent partial multi-table persistence during story generation and render
 
 ## Renderer deployment boundary
 
-The WP08 JSON2Video contract and deterministic payload builder are committed but not connected to a live JSON2Video account.
+The WP08 JSON2Video contract is committed. Its dependency-free Supabase Edge payload builder is deployed as `build-render-payload` with JWT verification enabled. JSON2Video has not been invoked.
 
 The builder creates:
 
@@ -159,13 +157,13 @@ The builder creates:
 
 ## Make deployment boundary
 
-WP09 defines three disabled Make scenarios:
+WP09 has three live but disabled Make scenarios:
 
 - secure ingestion webhook;
 - scheduled sequential pipeline worker; and
-- secure JSON2Video callback fast path.
+- secure JSON2Video callback shell.
 
-The repository specification defines module order, mappings, idempotency, retries, asset-review gates, render submission, polling, atomic database operations, and manual-review handoff. It does not claim an account-independent importable Make blueprint because webhook IDs, data structures, and provider connections must be bound in the target Make organization.
+The worker's private render-preparation route now loads only approved, selected HTTPS scene assets and calls the authenticated `build-render-payload` Edge Function. JSON2Video submission is still absent from that route. No scenario was activated or executed, and no publishing route exists.
 
 ## WP10 execution boundary
 
@@ -189,7 +187,7 @@ python scripts/wp10_preflight.py
 
 Full execution instructions are in `docs/wp10-private-e2e-runbook.md`.
 
-No live Supabase application, Make execution, OpenAI generation, image generation, JSON2Video render, Zernio request, or platform publication is claimed at this stage.
+The live Supabase schema, runtime bindings, and private Edge payload builder are deployed. No Make execution, OpenAI generation, image generation, JSON2Video render, Zernio request, or platform publication has occurred.
 
 ## Automated repository validation
 
@@ -202,6 +200,7 @@ No live Supabase application, Make execution, OpenAI generation, image generatio
 - WP07 transactional database verification
 - WP08 render-input schema
 - deterministic JSON2Video payload construction
+- dependency-free private Edge builder checks and Deno tests
 - speech-bubble safe areas
 - motion and transition mappings
 - WP09 trigger and callback schemas
