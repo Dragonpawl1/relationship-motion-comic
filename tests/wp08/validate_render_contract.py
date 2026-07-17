@@ -111,7 +111,12 @@ def main() -> int:
     movie = builder.build_movie_payload(render_input)
 
     story = render_input["story"]
-    require(config["status"] == "completed_template_not_deployed", "render config status drifted")
+    require(config["status"] == "edge_payload_builder_deployed_provider_not_invoked", "render config status drifted")
+    require(config["edge_builder_path"] == "supabase/functions/build-render-payload", "Edge builder path drifted")
+    require(config["edge_function_slug"] == "build-render-payload", "Edge function slug drifted")
+    require(config["edge_function_status"] == "active_v1", "Edge function deployment status drifted")
+    require(config["edge_function_verify_jwt"] is True, "Edge function JWT verification disabled")
+    require(config["webhook"]["inline_endpoint_allowed_for_development"] is False, "inline webhook endpoint enabled")
     require(config["provider_api_version"] == "v2", "provider API version drifted")
     require(config["output_requirements"]["public_publishing_allowed"] is False, "public publishing enabled")
     require(config["template"]["template_version"] == "1.0", "template config version drifted")
