@@ -141,6 +141,17 @@ jobs:
             --output /tmp/json2video-render-payload.json
           python -m json.tool /tmp/json2video-render-payload.json > /dev/null
 
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.3
+
+      - name: Check private Edge render builder
+        run: deno check supabase/functions/build-render-payload/builder.ts
+
+      - name: Test private Edge render builder
+        run: deno test --allow-read supabase/functions/build-render-payload/builder.test.ts
+
   wp09-make-contract:
     runs-on: ubuntu-latest
     steps:
