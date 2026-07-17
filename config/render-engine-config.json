@@ -1,1 +1,248 @@
-{"config_version":"1.1","status":"completed_template_not_deployed","last_updated":"2026-07-14","project_id":"relationship_motion_comic","work_package":"WP08","provider":"json2video","provider_api_version":"v2","provider_create_endpoint":"https://api.json2video.com/v2/movies","provider_status_endpoint":"https://api.json2video.com/v2/movies?project={project_id}","deployment_status":"not_uploaded_to_json2video_account","runtime_status":"builder_ready_make_contract_ready_not_connected","canonical_builder_path":"renderers/json2video/build_render_payload.py","render_input_schema_path":"schemas/render-input.schema.json","template_reference_path":"templates/json2video/movie-template-v1.json","example_input_path":"examples/render-input-waiting-by-the-door.json","validator_path":"tests/wp08/validate_render_contract.py","documentation_path":"docs/wp08-json2video-rendering-contract.md","architecture_addendum_path":"docs/architecture-wp08-addendum.md","decision_path":"docs/decision-log-wp08-addendum.md","audit_path":"docs/wp08-rendering-audit.md","downstream_make_automation":{"status":"completed_scenario_contract_not_deployed","config_path":"config/make-automation-config.json","scenario_spec_path":"automation/make/wp09-scenario-spec.json","request_templates_path":"automation/make/request-templates.json"},"template":{"template_id":"json2video_moki_luma_v1","template_version":"1.0","delivery_mode":"deterministic_payload_builder","saved_provider_template_required":false,"provider_template_upload_optional":true,"resolution":"custom","width_px":1080,"height_px":1920,"aspect_ratio":"9:16","quality":"high","cache":true,"background_color":"#F7F1E8"},"safe_areas":{"canvas":{"x":0,"y":0,"width":1080,"height":1920},"content_safe_area":{"left":64,"top":120,"right":184,"bottom":300},"dialogue_anchor_boxes":{"upper_left":{"x":64,"y":140,"width":430,"maximum_height":250},"upper_center":{"x":180,"y":130,"width":720,"maximum_height":250},"upper_right":{"x":466,"y":140,"width":430,"maximum_height":250},"middle_left":{"x":64,"y":610,"width":430,"maximum_height":250},"middle_right":{"x":466,"y":610,"width":430,"maximum_height":250}},"forbidden_overlay_zones":["right_platform_action_column","bottom_platform_caption_and_controls","extreme_top_device_and_platform_header"]},"speech_bubbles":{"renderer":"html_element","font_family":"Nunito","font_weight":800,"font_size_px":50,"minimum_font_size_px":42,"line_height":1.12,"text_color":"#2B2624","fill_color":"#FFFDF9","outline_width_px":6,"corner_radius_px":32,"shadow":"0 8px 22px rgba(43,38,36,0.18)","moki_accent_color":"#4C86C6","luma_accent_color":"#E982A1","fade_in_seconds":0.15,"fade_out_seconds":0.15,"maximum_bubbles_per_scene":2,"maximum_words_per_bubble":12,"generated_image_text_forbidden":true,"renderer_added_text_required":true},"dialogue_timing":{"single_bubble_start_seconds":0.4,"single_bubble_end_margin_seconds":0.35,"two_bubble_first_start_seconds":0.35,"two_bubble_second_start_ratio":0.5,"two_bubble_gap_seconds":0.15,"minimum_bubble_duration_seconds":1.2},"motion_mapping":{"static_hold":"single_static_image","slow_zoom":"native_image_zoom","slow_pan":"native_image_pan","slight_shake":"subtle_image_keyframes","two_frame_reaction":"alternate_image_switch_or_static_fallback","simple_blush_change":"alternate_image_switch_or_static_fallback","simple_eye_close_change":"alternate_image_switch_or_static_fallback","minimal_environmental_overlay":"overlay_image_or_static_fallback"},"motion_parameters":{"slow_zoom_percent":2,"slow_pan_distance":0.035,"slight_shake_pixels":3,"alternate_image_switch_ratio":0.52,"alternate_image_fade_in_seconds":0.12,"environment_overlay_opacity_control":"encoded_in_overlay_asset"},"transition_mapping":{"cut":{"provider_transition":null},"crossfade":{"type":"xfade","style":"fade","duration_seconds":0.3},"fade":{"type":"xfade","style":"fade","duration_seconds":0.45},"final_scene_transition":null,"final_scene_image_fade_out_seconds":0.45},"audio":{"enabled_by_default":false,"approved_asset_required":true,"storage_bucket":"audio-public","duration":-2,"loop":-1,"default_volume":0.12,"minimum_volume":0.0,"maximum_volume":0.25,"fade_in_seconds":0.5,"fade_out_seconds":0.7,"voiceover_enabled":false},"webhook":{"preferred":true,"preferred_strategy":"json2video_dashboard_connection_id","inline_endpoint_allowed_for_development":true,"connection_id_and_inline_endpoint_mutually_exclusive":true,"content_type":"json","persist_client_data":true,"fallback_polling_interval_seconds":10,"fallback_polling_maximum_seconds":600,"terminal_provider_statuses":["done","error","timeout"]},"provider_status_mapping":{"queued":"submitted","running":"rendering","done":"succeeded","error":"failed","timeout":"timed_out"},"idempotency":{"provider_post_is_idempotent":false,"database_claim_required_before_submit":true,"database_scope":"render","persist_project_id_immediately":true,"retry_existing_project_before_resubmit":true,"movie_cache_enabled":true,"element_cache_enabled":true},"input_requirements":{"story_statuses_allowed":["persisted","asset_resolution_pending","assets_ready","render_pending"],"story_schema_version":"1.0","minimum_scene_count":3,"maximum_scene_count":5,"minimum_duration_seconds":22,"maximum_duration_seconds":32,"one_primary_https_image_per_scene":true,"canonical_reference_order_required":true,"approved_assets_required":true,"publicly_retrievable_asset_urls_required":true},"output_requirements":{"mime_type":"video/mp4","width_px":1080,"height_px":1920,"minimum_duration_seconds":22,"maximum_duration_seconds":32,"manual_review_required":true,"public_publishing_allowed":false},"implementation_status":{"render_contract":"completed","render_input_schema":"completed","deterministic_payload_builder":"completed","safe_area_system":"completed","speech_bubble_renderer":"completed","motion_mapping":"completed_with_documented_fallbacks","transition_mapping":"completed","background_audio_mapping":"completed_optional","webhook_contract":"completed","static_validator":"completed","provider_account_template_upload":"not_required_not_completed","live_json2video_render":"pending_WP10","make_integration":"completed_scenario_contract_not_deployed"},"next_work_package":"WP10_private_end_to_end_test_after_wp09_deployment"}
+{
+  "config_version": "1.2",
+  "status": "edge_payload_builder_deployed_provider_not_invoked",
+  "last_updated": "2026-07-17",
+  "project_id": "relationship_motion_comic",
+  "work_package": "WP08",
+  "provider": "json2video",
+  "provider_api_version": "v2",
+  "provider_create_endpoint": "https://api.json2video.com/v2/movies",
+  "provider_status_endpoint": "https://api.json2video.com/v2/movies?project={project_id}",
+  "deployment_status": "edge_payload_builder_deployed_json2video_not_invoked",
+  "runtime_status": "edge_builder_active_make_bound_disabled_provider_submission_absent",
+  "canonical_builder_path": "renderers/json2video/build_render_payload.py",
+  "render_input_schema_path": "schemas/render-input.schema.json",
+  "template_reference_path": "templates/json2video/movie-template-v1.json",
+  "example_input_path": "examples/render-input-waiting-by-the-door.json",
+  "validator_path": "tests/wp08/validate_render_contract.py",
+  "documentation_path": "docs/wp08-json2video-rendering-contract.md",
+  "architecture_addendum_path": "docs/architecture-wp08-addendum.md",
+  "decision_path": "docs/decision-log-wp08-addendum.md",
+  "audit_path": "docs/wp08-rendering-audit.md",
+  "downstream_make_automation": {
+    "status": "deployed_disabled_edge_bound_provider_submission_absent",
+    "config_path": "config/make-automation-config.json",
+    "scenario_spec_path": "automation/make/wp09-scenario-spec.json",
+    "request_templates_path": "automation/make/request-templates.json"
+  },
+  "template": {
+    "template_id": "json2video_moki_luma_v1",
+    "template_version": "1.0",
+    "delivery_mode": "deterministic_payload_builder",
+    "saved_provider_template_required": false,
+    "provider_template_upload_optional": true,
+    "resolution": "custom",
+    "width_px": 1080,
+    "height_px": 1920,
+    "aspect_ratio": "9:16",
+    "quality": "high",
+    "cache": true,
+    "background_color": "#F7F1E8"
+  },
+  "safe_areas": {
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 1920
+    },
+    "content_safe_area": {
+      "left": 64,
+      "top": 120,
+      "right": 184,
+      "bottom": 300
+    },
+    "dialogue_anchor_boxes": {
+      "upper_left": {
+        "x": 64,
+        "y": 140,
+        "width": 430,
+        "maximum_height": 250
+      },
+      "upper_center": {
+        "x": 180,
+        "y": 130,
+        "width": 720,
+        "maximum_height": 250
+      },
+      "upper_right": {
+        "x": 466,
+        "y": 140,
+        "width": 430,
+        "maximum_height": 250
+      },
+      "middle_left": {
+        "x": 64,
+        "y": 610,
+        "width": 430,
+        "maximum_height": 250
+      },
+      "middle_right": {
+        "x": 466,
+        "y": 610,
+        "width": 430,
+        "maximum_height": 250
+      }
+    },
+    "forbidden_overlay_zones": [
+      "right_platform_action_column",
+      "bottom_platform_caption_and_controls",
+      "extreme_top_device_and_platform_header"
+    ]
+  },
+  "speech_bubbles": {
+    "renderer": "html_element",
+    "font_family": "Nunito",
+    "font_weight": 800,
+    "font_size_px": 50,
+    "minimum_font_size_px": 42,
+    "line_height": 1.12,
+    "text_color": "#2B2624",
+    "fill_color": "#FFFDF9",
+    "outline_width_px": 6,
+    "corner_radius_px": 32,
+    "shadow": "0 8px 22px rgba(43,38,36,0.18)",
+    "moki_accent_color": "#4C86C6",
+    "luma_accent_color": "#E982A1",
+    "fade_in_seconds": 0.15,
+    "fade_out_seconds": 0.15,
+    "maximum_bubbles_per_scene": 2,
+    "maximum_words_per_bubble": 12,
+    "generated_image_text_forbidden": true,
+    "renderer_added_text_required": true
+  },
+  "dialogue_timing": {
+    "single_bubble_start_seconds": 0.4,
+    "single_bubble_end_margin_seconds": 0.35,
+    "two_bubble_first_start_seconds": 0.35,
+    "two_bubble_second_start_ratio": 0.5,
+    "two_bubble_gap_seconds": 0.15,
+    "minimum_bubble_duration_seconds": 1.2
+  },
+  "motion_mapping": {
+    "static_hold": "single_static_image",
+    "slow_zoom": "native_image_zoom",
+    "slow_pan": "native_image_pan",
+    "slight_shake": "subtle_image_keyframes",
+    "two_frame_reaction": "alternate_image_switch_or_static_fallback",
+    "simple_blush_change": "alternate_image_switch_or_static_fallback",
+    "simple_eye_close_change": "alternate_image_switch_or_static_fallback",
+    "minimal_environmental_overlay": "overlay_image_or_static_fallback"
+  },
+  "motion_parameters": {
+    "slow_zoom_percent": 2,
+    "slow_pan_distance": 0.035,
+    "slight_shake_pixels": 3,
+    "alternate_image_switch_ratio": 0.52,
+    "alternate_image_fade_in_seconds": 0.12,
+    "environment_overlay_opacity_control": "encoded_in_overlay_asset"
+  },
+  "transition_mapping": {
+    "cut": {
+      "provider_transition": null
+    },
+    "crossfade": {
+      "type": "xfade",
+      "style": "fade",
+      "duration_seconds": 0.3
+    },
+    "fade": {
+      "type": "xfade",
+      "style": "fade",
+      "duration_seconds": 0.45
+    },
+    "final_scene_transition": null,
+    "final_scene_image_fade_out_seconds": 0.45
+  },
+  "audio": {
+    "enabled_by_default": false,
+    "approved_asset_required": true,
+    "storage_bucket": "audio-public",
+    "duration": -2,
+    "loop": -1,
+    "default_volume": 0.12,
+    "minimum_volume": 0,
+    "maximum_volume": 0.25,
+    "fade_in_seconds": 0.5,
+    "fade_out_seconds": 0.7,
+    "voiceover_enabled": false
+  },
+  "webhook": {
+    "preferred": true,
+    "preferred_strategy": "json2video_dashboard_connection_id",
+    "inline_endpoint_allowed_for_development": false,
+    "connection_id_and_inline_endpoint_mutually_exclusive": true,
+    "content_type": "json",
+    "persist_client_data": true,
+    "fallback_polling_interval_seconds": 10,
+    "fallback_polling_maximum_seconds": 600,
+    "terminal_provider_statuses": [
+      "done",
+      "error",
+      "timeout"
+    ]
+  },
+  "provider_status_mapping": {
+    "queued": "submitted",
+    "running": "rendering",
+    "done": "succeeded",
+    "error": "failed",
+    "timeout": "timed_out"
+  },
+  "idempotency": {
+    "provider_post_is_idempotent": false,
+    "database_claim_required_before_submit": true,
+    "database_scope": "render",
+    "persist_project_id_immediately": true,
+    "retry_existing_project_before_resubmit": true,
+    "movie_cache_enabled": true,
+    "element_cache_enabled": true
+  },
+  "input_requirements": {
+    "story_statuses_allowed": [
+      "persisted",
+      "asset_resolution_pending",
+      "assets_ready",
+      "render_pending"
+    ],
+    "story_schema_version": "1.0",
+    "minimum_scene_count": 3,
+    "maximum_scene_count": 5,
+    "minimum_duration_seconds": 22,
+    "maximum_duration_seconds": 32,
+    "one_primary_https_image_per_scene": true,
+    "canonical_reference_order_required": true,
+    "approved_assets_required": true,
+    "publicly_retrievable_asset_urls_required": true
+  },
+  "output_requirements": {
+    "mime_type": "video/mp4",
+    "width_px": 1080,
+    "height_px": 1920,
+    "minimum_duration_seconds": 22,
+    "maximum_duration_seconds": 32,
+    "manual_review_required": true,
+    "public_publishing_allowed": false
+  },
+  "implementation_status": {
+    "render_contract": "completed",
+    "render_input_schema": "completed",
+    "deterministic_payload_builder": "completed",
+    "safe_area_system": "completed",
+    "speech_bubble_renderer": "completed",
+    "motion_mapping": "completed_with_documented_fallbacks",
+    "transition_mapping": "completed",
+    "background_audio_mapping": "completed_optional",
+    "webhook_contract": "completed",
+    "static_validator": "completed",
+    "provider_account_template_upload": "not_required_not_completed",
+    "live_json2video_render": "pending_WP10",
+    "make_integration": "deployed_disabled_edge_bound_provider_submission_absent",
+    "edge_payload_builder": "deployed_active_v1"
+  },
+  "next_work_package": "WP10_private_end_to_end_test_requires_explicit_operator_start",
+  "edge_builder_path": "supabase/functions/build-render-payload",
+  "edge_function_slug": "build-render-payload",
+  "edge_function_status": "active_v1",
+  "edge_function_verify_jwt": true
+}
