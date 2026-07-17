@@ -1,5 +1,3 @@
-import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-
 import { prepareRenderPayload, RenderContractError, type JsonObject } from "./builder.ts";
 
 const JSON_HEADERS = {
