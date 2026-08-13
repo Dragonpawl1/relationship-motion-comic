@@ -67,51 +67,62 @@
             "minItems": 3,
             "maxItems": 3,
             "prefixItems": [
-              {"$ref": "#/$defs/qaPass1"},
-              {"$ref": "#/$defs/qaPass2"},
-              {"$ref": "#/$defs/qaPass3"}
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pass_number", "result", "semantic_match", "realism", "timing",
+                  "clean_audio", "mix_compatible"
+                ],
+                "properties": {
+                  "pass_number": {"const": 1},
+                  "result": {"const": "pass"},
+                  "semantic_match": {"const": true},
+                  "realism": {"const": true},
+                  "timing": {"const": true},
+                  "clean_audio": {"const": true},
+                  "mix_compatible": {"const": true}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pass_number", "result", "semantic_match", "realism", "timing",
+                  "clean_audio", "mix_compatible"
+                ],
+                "properties": {
+                  "pass_number": {"const": 2},
+                  "result": {"const": "pass"},
+                  "semantic_match": {"const": true},
+                  "realism": {"const": true},
+                  "timing": {"const": true},
+                  "clean_audio": {"const": true},
+                  "mix_compatible": {"const": true}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pass_number", "result", "semantic_match", "realism", "timing",
+                  "clean_audio", "mix_compatible"
+                ],
+                "properties": {
+                  "pass_number": {"const": 3},
+                  "result": {"const": "pass"},
+                  "semantic_match": {"const": true},
+                  "realism": {"const": true},
+                  "timing": {"const": true},
+                  "clean_audio": {"const": true},
+                  "mix_compatible": {"const": true}
+                }
+              }
             ],
             "items": false
           }
         }
       }
-    }
-  },
-  "$defs": {
-    "qaPassBase": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "pass_number", "result", "semantic_match", "realism", "timing",
-        "clean_audio", "mix_compatible"
-      ],
-      "properties": {
-        "pass_number": {"type": "integer", "minimum": 1, "maximum": 3},
-        "result": {"const": "pass"},
-        "semantic_match": {"const": true},
-        "realism": {"const": true},
-        "timing": {"const": true},
-        "clean_audio": {"const": true},
-        "mix_compatible": {"const": true}
-      }
-    },
-    "qaPass1": {
-      "allOf": [
-        {"$ref": "#/$defs/qaPassBase"},
-        {"properties": {"pass_number": {"const": 1}}}
-      ]
-    },
-    "qaPass2": {
-      "allOf": [
-        {"$ref": "#/$defs/qaPassBase"},
-        {"properties": {"pass_number": {"const": 2}}}
-      ]
-    },
-    "qaPass3": {
-      "allOf": [
-        {"$ref": "#/$defs/qaPassBase"},
-        {"properties": {"pass_number": {"const": 3}}}
-      ]
     }
   }
 }
