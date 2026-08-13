@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://relationship-motion-comic.local/schemas/production-render-v2.schema.json",
+  "title": "Moki & Luma Continuous Motion + Foley Production Render",
+  "description": "Strict production wrapper around the stable WP08 render input. Future production renders use this contract; the wrapped v1 input remains supported for legacy fixtures only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "production_contract", "render_input", "motion_assets", "sound_effects"],
+  "properties": {
+    "contract_version": {"const": "2.0"},
+    "production_contract": {"const": "continuous_motion_foley_v2"},
+    "render_input": {"$ref": "render-input.schema.json"},
+    "motion_assets": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scene_id", "asset_id", "asset_status", "storage_bucket", "url",
+          "contains_character_motion", "muted", "qa_status"
+        ],
+        "properties": {
+          "scene_id": {"type": "string", "pattern": "^scene_[1-5]$"},
+          "asset_id": {"type": "string", "minLength": 8, "maxLength": 200},
+          "asset_status": {"const": "approved"},
+          "storage_bucket": {"const": "assets-public"},
+          "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+          "contains_character_motion": {"const": true},
+          "muted": {"const": true},
+          "qa_status": {"const": "passed"}
+        }
+      }
+    },
+    "sound_effects": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id", "scene_id", "sfx_key", "asset_id", "asset_status",
+          "storage_bucket", "url", "start_seconds", "duration_seconds", "volume",
+          "qa_passes"
+        ],
+        "properties": {
+          "event_id": {"type": "string", "minLength": 4, "maxLength": 120},
+          "scene_id": {"type": "string", "pattern": "^scene_[1-5]$"},
+          "sfx_key": {
+            "enum": [
+              "kiss_soft_single", "kiss_soft_multiple", "hug_clothing_rustle",
+              "door_close_interior", "door_open_interior", "footsteps_indoor_soft",
+              "fabric_small_rustle", "sit_sofa_soft", "bed_blanket_move",
+              "phone_pickup", "keys_jingle_light"
+            ]
+          },
+          "asset_id": {"type": "string", "minLength": 8, "maxLength": 200},
+          "asset_status": {"const": "approved"},
+          "storage_bucket": {"const": "audio-public"},
+          "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+          "start_seconds": {"type": "number", "minimum": 0},
+          "duration_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 8},
+          "volume": {"type": "number", "minimum": 0, "maximum": 1},
+          "qa_passes": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {"$ref": "#/$defs/qaPass1"},
+              {"$ref": "#/$defs/qaPass2"},
+              {"$ref": "#/$defs/qaPass3"}
+            ],
+            "items": false
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "qaPassBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pass_number", "result", "semantic_match", "realism", "timing",
+        "clean_audio", "mix_compatible"
+      ],
+      "properties": {
+        "pass_number": {"type": "integer", "minimum": 1, "maximum": 3},
+        "result": {"const": "pass"},
+        "semantic_match": {"const": true},
+        "realism": {"const": true},
+        "timing": {"const": true},
+        "clean_audio": {"const": true},
+        "mix_compatible": {"const": true}
+      }
+    },
+    "qaPass1": {
+      "allOf": [
+        {"$ref": "#/$defs/qaPassBase"},
+        {"properties": {"pass_number": {"const": 1}}}
+      ]
+    },
+    "qaPass2": {
+      "allOf": [
+        {"$ref": "#/$defs/qaPassBase"},
+        {"properties": {"pass_number": {"const": 2}}}
+      ]
+    },
+    "qaPass3": {
+      "allOf": [
+        {"$ref": "#/$defs/qaPassBase"},
+        {"properties": {"pass_number": {"const": 3}}}
+      ]
+    }
+  }
+}
