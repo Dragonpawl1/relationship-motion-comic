@@ -1,0 +1,7 @@
+{
+  "manifest_version": "1.0",
+  "status": "no_audio_master_approved_yet",
+  "library_config": "config/sfx-library.json",
+  "approval_rule": "A non-silent asset is production-eligible only when three completed listen passes all equal pass. Any failure invalidates the asset and the replacement starts again at pass 1.",
+  "assets": []
+}
