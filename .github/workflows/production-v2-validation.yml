@@ -1,0 +1,47 @@
+name: Production v2 validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  continuous-motion-foley-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependency
+        run: pip install -r tests/wp06/requirements.txt
+
+      - name: Validate production v2 schema JSON
+        run: |
+          python -m json.tool schemas/production-render-v2.schema.json > /dev/null
+          python -m json.tool config/sfx-library.json > /dev/null
+          python -m json.tool config/sfx-assets.json > /dev/null
+
+      - name: Validate continuous motion and Foley production gate
+        run: python tests/wp08/validate_render_contract_v2.py
+
+      - name: Compile production payload builder
+        run: python -m py_compile renderers/json2video/build_render_payload_v2.py
+
+      - name: Confirm publishing remains outside this gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cfg = json.loads(Path('config/make-automation-config.json').read_text())
+          assert cfg['publishing']['public_publishing_allowed'] is False
+          print('PASS: public publishing remains disabled')
+          PY
