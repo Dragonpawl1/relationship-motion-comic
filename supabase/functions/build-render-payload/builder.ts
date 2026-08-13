@@ -1,4 +1,4 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v9_audio_gate";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v10_continuous_motion";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
@@ -64,7 +64,7 @@ const MUSIC_MODES = new Set([
 // intentionally not addressable from the render contract. A new effect only
 // becomes usable after a human has reviewed an actual Foley/generated-Foley
 // asset and supplied it explicitly for the render request.
-export const SOUND_LIBRARY_VERSION = "moki_luma_sfx_v3_review_gate";
+export const SOUND_LIBRARY_VERSION = "moki_luma_sfx_v4_real_foley_review";
 export const LEGACY_SOUND_LIBRARY_STATUS = "quarantined";
 
 const SOUND_VARIANT_EVENT = {
@@ -91,6 +91,48 @@ const SOUND_VARIANT_EVENT = {
 type SoundVariant = keyof typeof SOUND_VARIANT_EVENT;
 const SOUND_VARIANT_SET = new Set<string>(Object.keys(SOUND_VARIANT_EVENT));
 const SOUND_SOURCE_TYPES = new Set(["recorded_foley", "generated_foley"]);
+
+const RELEASED_SOUND_ASSETS = new Set([
+  // Intentionally empty until the candidate package passes the human
+  // listening-and-sync gate. Add only immutable, reviewed asset IDs here.
+]);
+
+const MOTION_ACTIONS = new Set([
+  "idle_breath",
+  "blink",
+  "eye_roll",
+  "head_turn",
+  "walk_cycle",
+  "foot_tap",
+  "stomp",
+  "kiss_contact",
+  "hug_squeeze",
+  "door_open",
+  "door_close",
+  "binocular_scan",
+  "boop_touch",
+  "phone_reaction",
+]);
+
+const SILENT_MOTION_ACTIONS = new Set([
+  "idle_breath",
+  "blink",
+  "eye_roll",
+  "head_turn",
+  "binocular_scan",
+]);
+
+const SOUND_EVENT_FOR_MOTION: Record<string, string> = {
+  walk_cycle: "walking",
+  foot_tap: "waiting",
+  stomp: "stomp",
+  kiss_contact: "kiss",
+  hug_squeeze: "hug",
+  door_open: "door",
+  door_close: "door",
+  boop_touch: "boop",
+  phone_reaction: "message",
+};
 
 export type JsonObject = Record<string, unknown>;
 
@@ -199,6 +241,7 @@ function validateStory(story: JsonObject): void {
     requireContract(arraysEqual(scene.canonical_reference_ids, CANONICAL_REFERENCE_IDS), `${sceneId}: CANONICAL_REFERENCE_ORDER_INVALID`);
     const motion = objectValue(scene.motion, `${sceneId}: MOTION_MISSING`);
     requireContract(SUPPORTED_MOTIONS.has(String(motion.type)), `${sceneId}: UNSUPPORTED_MOTION`);
+    validateMotionBeats(scene, sceneId);
     const dialogue = arrayValue(scene.dialogue ?? [], "DIALOGUE_COUNT_INVALID").map((value) => objectValue(value, "DIALOGUE_OBJECT_INVALID"));
     requireContract(dialogue.length <= 2, "DIALOGUE_COUNT_INVALID");
     requireContract(dialogue.every((bubble, index) => bubble.bubble_order === index + 1), `${sceneId}: DIALOGUE_ORDER_INVALID`);
@@ -222,6 +265,40 @@ function validateStory(story: JsonObject): void {
       requireContract(presentCharacters.has(String(bubble.speaker_character_id)), "DIALOGUE_SPEAKER_NOT_ON_SCREEN");
     }
   }
+}
+
+function validateMotionBeats(scene: JsonObject, sceneId: string): void {
+  const sceneDuration = numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID");
+  const beats = arrayValue(scene.motion_beats, `${sceneId}: MOTION_BEATS_MISSING`)
+    .map((entry) => objectValue(entry, `${sceneId}: MOTION_BEAT_INVALID`))
+    .sort((left, right) => Number(left.start_seconds) - Number(right.start_seconds));
+  requireContract(beats.length >= 1 && beats.length <= 8, `${sceneId}: MOTION_BEAT_COUNT_INVALID`);
+
+  const ids = new Set<string>();
+  const ranges: Array<[number, number]> = [];
+  for (const beat of beats) {
+    const beatId = stringValue(beat.motion_beat_id, `${sceneId}: MOTION_BEAT_ID_MISSING`);
+    requireContract(!ids.has(beatId), `${sceneId}: DUPLICATE_MOTION_BEAT_ID`);
+    ids.add(beatId);
+    const action = stringValue(beat.action, `${beatId}: MOTION_ACTION_MISSING`);
+    requireContract(MOTION_ACTIONS.has(action), `${beatId}: MOTION_ACTION_INVALID`);
+    const start = numberValue(beat.start_seconds, `${beatId}: MOTION_START_INVALID`);
+    const duration = numberValue(beat.duration_seconds, `${beatId}: MOTION_DURATION_INVALID`);
+    const repeatCount = beat.repeat_count === undefined ? 1 : numberValue(beat.repeat_count, `${beatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(Number.isInteger(repeatCount) && repeatCount >= 1 && repeatCount <= 8, `${beatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(beat.continuous === true, `${beatId}: MOTION_MUST_BE_CONTINUOUS`);
+    requireContract(start >= 0 && duration >= 0.12 && start + duration <= sceneDuration + 0.001, `${beatId}: MOTION_OUTSIDE_SCENE`);
+    ranges.push([start, Math.min(sceneDuration, start + duration)]);
+  }
+
+  let covered = 0;
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    if (end <= cursor) continue;
+    covered += end - Math.max(start, cursor);
+    cursor = Math.max(cursor, end);
+  }
+  requireContract(covered / sceneDuration >= 0.7, `${sceneId}: CONTINUOUS_MOTION_COVERAGE_TOO_LOW`);
 }
 
 function normalizeSceneAssetRows(rows: unknown): JsonObject[] {
@@ -317,8 +394,16 @@ function validateSoundCues(value: unknown, story: JsonObject): void {
     const sceneId = stringValue(cue.scene_id, `${cueId}: SOUND_CUE_SCENE_ID_MISSING`);
     const scene = scenes.get(sceneId);
     requireContract(scene !== undefined, `${cueId}: SOUND_CUE_SCENE_NOT_FOUND`);
+    const motionBeatId = stringValue(cue.motion_beat_id, `${cueId}: MOTION_BEAT_REFERENCE_MISSING`);
+    const motionBeat = arrayValue(scene.motion_beats, `${sceneId}: MOTION_BEATS_MISSING`)
+      .map((entry) => objectValue(entry, `${sceneId}: MOTION_BEAT_INVALID`))
+      .find((beat) => beat.motion_beat_id === motionBeatId);
+    requireContract(motionBeat !== undefined, `${cueId}: MOTION_BEAT_REFERENCE_INVALID`);
     const variant = stringValue(cue.variant, `${cueId}: SOUND_VARIANT_MISSING`);
     requireContract(SOUND_VARIANT_SET.has(variant), `${cueId}: SOUND_VARIANT_NOT_ALLOWED`);
+    const motionAction = stringValue(motionBeat.action, `${motionBeatId}: MOTION_ACTION_MISSING`);
+    requireContract(!SILENT_MOTION_ACTIONS.has(motionAction), `${cueId}: SILENT_MOTION_MUST_NOT_HAVE_SFX`);
+    requireContract(SOUND_EVENT_FOR_MOTION[motionAction] === SOUND_VARIANT_EVENT[variant as SoundVariant], `${cueId}: SOUND_DOES_NOT_MATCH_VISIBLE_ACTION`);
     requireContract(cue.review_status === "approved", `${cueId}: SOUND_ASSET_NOT_APPROVED`);
     requireContract(SOUND_SOURCE_TYPES.has(String(cue.source_type)), `${cueId}: SYNTHETIC_SOUND_SOURCE_FORBIDDEN`);
     requireContract(cue.rights_confirmed === true, `${cueId}: SOUND_RIGHTS_UNCONFIRMED`);
@@ -326,6 +411,7 @@ function validateSoundCues(value: unknown, story: JsonObject): void {
     requireContract(typeof cue.asset_id === "string" && cue.asset_id.length > 0, `${cueId}: SOUND_ASSET_ID_MISSING`);
     const start = numberValue(cue.start_seconds, `${cueId}: SOUND_START_INVALID`);
     requireContract(start >= 0 && start <= numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID") - 0.05, `${cueId}: SOUND_START_OUTSIDE_SCENE`);
+    requireContract(Math.abs(start - numberValue(motionBeat.start_seconds, `${motionBeatId}: MOTION_START_INVALID`)) <= 0.15, `${cueId}: SOUND_NOT_SYNCHRONIZED_TO_MOTION`);
     requireContract(typeof cue.volume === "number" && cue.volume >= 0.05 && cue.volume <= 0.6, `${cueId}: SOUND_VOLUME_INVALID`);
     const declaredCount = cue.action_count;
     const expectedCount = variant === "kiss_single_soft" || variant === "kiss_long_romantic"
@@ -340,6 +426,9 @@ function validateSoundCues(value: unknown, story: JsonObject): void {
       ? 5
       : null;
     requireContract(expectedCount === null || declaredCount === expectedCount, `${cueId}: SOUND_ACTION_COUNT_MISMATCH`);
+    const motionCount = motionBeat.repeat_count === undefined ? 1 : numberValue(motionBeat.repeat_count, `${motionBeatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(declaredCount === undefined || declaredCount === motionCount, `${cueId}: SOUND_MOTION_REPEAT_COUNT_MISMATCH`);
+    requireContract(RELEASED_SOUND_ASSETS.has(String(cue.asset_id)), `${cueId}: SOUND_ASSET_NOT_IN_RELEASE_CATALOG`);
   }
 }
 
@@ -903,12 +992,18 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
         return {
           cue_id: cue.cue_id,
           scene_id: cue.scene_id,
+          motion_beat_id: cue.motion_beat_id,
           variant: cue.variant,
           action_count: cue.action_count ?? 1,
           source_type: cue.source_type,
           review_status: cue.review_status,
         };
       }),
+      motion_contract: {
+        mode: "continuous_simple_motion",
+        minimum_scene_coverage: 0.7,
+        sfx_sync_tolerance_seconds: 0.15,
+      },
     },
     scenes,
   };
