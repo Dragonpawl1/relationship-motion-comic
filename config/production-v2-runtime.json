@@ -1,0 +1,50 @@
+{
+  "config_version": "1.0",
+  "status": "production_v2_gate_active_not_yet_bound_to_make",
+  "last_verified": "2026-08-13",
+  "project_id": "relationship_motion_comic",
+  "supabase_project_ref": "tkpwkhxtgyksuqbdpufx",
+  "production_contract": "continuous_motion_foley_v2",
+  "repository": {
+    "production_schema": "schemas/production-render-v2.schema.json",
+    "production_builder": "renderers/json2video/build_render_payload_v2.py",
+    "edge_gate_builder": "supabase/functions/apply-production-v2/builder.ts",
+    "ci_workflow": ".github/workflows/production-v2-validation.yml",
+    "ci_status": "passed",
+    "ci_run_id": 31736850518
+  },
+  "supabase_runtime": {
+    "production_gate": {
+      "slug": "apply-production-v2",
+      "version": 1,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "purpose": "Apply approved continuous-motion clips and scene-local Foley after the stable base render payload is built."
+    },
+    "legacy_base_builder": {
+      "slug": "build-render-payload",
+      "version": 16,
+      "status": "ACTIVE",
+      "observed_verify_jwt": false,
+      "repository_configuration_expected_verify_jwt": true,
+      "drift_status": "known_not_modified_during_v2_rollout",
+      "reason_not_modified": "Avoid changing the existing test/runtime path while the new v2 production gate is introduced independently."
+    }
+  },
+  "pipeline_binding": {
+    "make_override": "automation/make/production-v2-overrides.json",
+    "make_production_v2_bound": false,
+    "existing_make_scenario_status": "not_deployed",
+    "rule": "Any future Make deployment must invoke the v2 production gate before JSON2Video submission and must not use the legacy static-image-only path for new stories."
+  },
+  "asset_readiness": {
+    "approved_real_foley_masters": 0,
+    "approved_continuous_motion_clips": 0,
+    "release_gate": "closed_until_real_assets_pass_required_reviews",
+    "placeholder_approval_forbidden": true
+  },
+  "publishing": {
+    "public_publishing_allowed": false,
+    "manual_review_required": true
+  }
+}
