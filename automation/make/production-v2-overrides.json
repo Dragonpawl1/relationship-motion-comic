@@ -1,0 +1,63 @@
+{
+  "config_version": "2.0",
+  "status": "binding_override_for_future_pipeline_builds",
+  "supersedes": [
+    "static-image-only render assumptions in WP08/WP09",
+    "single background-audio-only production assumption"
+  ],
+  "production_contract": "continuous_motion_foley_v2",
+  "production_schema": "schemas/production-render-v2.schema.json",
+  "production_builder": "renderers/json2video/build_render_payload_v2.py",
+  "story_prompt": "prompts/story-generator-system.md",
+  "motion_rules": "docs/motion-rules-v2.md",
+  "pipeline_requirements": {
+    "story_generation": {
+      "continuous_action_progression_required": true,
+      "static_pose_only_story_rejected": true
+    },
+    "motion_asset_resolution": {
+      "one_approved_muted_motion_clip_per_scene": true,
+      "character_motion_required": true,
+      "camera_zoom_or_pan_only_rejected": true,
+      "auto_approval": false,
+      "provider": "provider_neutral",
+      "output_bucket": "assets-public"
+    },
+    "foley_asset_resolution": {
+      "canonical_library": "config/sfx-library.json",
+      "approved_manifest": "config/sfx-assets.json",
+      "unapproved_asset_rejected": true,
+      "output_bucket": "audio-public"
+    },
+    "foley_quality_review": {
+      "review_count": 3,
+      "reviews_must_be_independent": true,
+      "all_must_pass": true,
+      "failure_action": "reject_candidate_replace_or_regenerate_and_restart_at_review_1",
+      "recommended_model": "gpt-audio-1.5",
+      "required_checks": [
+        "semantic_match",
+        "realism",
+        "timing",
+        "clean_audio",
+        "mix_compatible"
+      ],
+      "machine_review_is_not_permission_to_fabricate_passes": true,
+      "actual_audio_input_required_for_each_review": true
+    },
+    "render_build": {
+      "json2video_audio_scope": "scene_local",
+      "sfx_start_is_relative_to_scene": true,
+      "motion_clip_element_type": "video",
+      "motion_clip_source_audio_muted": true,
+      "music_bed_max_volume": 0.2,
+      "provider_submission_requires_v2_gate_pass": true
+    },
+    "review_handoff": {
+      "manual_review_required": true,
+      "public_publish": false,
+      "allowed_visibility": ["private", "unlisted", "manual_review_without_publishing"]
+    }
+  },
+  "runtime_note": "The existing Make scenario is not deployed. When it is built or rebound, these overrides are mandatory and the old static-image render path must not be used for new stories."
+}
