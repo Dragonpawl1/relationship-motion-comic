@@ -1,0 +1,77 @@
+{
+  "config_version": "2.0",
+  "status": "binding_for_all_future_production_renders",
+  "effective_date": "2026-08-13",
+  "project_id": "relationship_motion_comic",
+  "production_contract": "continuous_motion_foley_v2",
+  "motion_rules": "docs/motion-rules-v2.md",
+  "legacy_motion_rules": {
+    "path": "docs/motion-rules.md",
+    "status": "superseded_for_future_production",
+    "allowed_use": "legacy_fixture_compatibility_only"
+  },
+  "rendering": {
+    "base_render_schema": "schemas/render-input.schema.json",
+    "production_schema": "schemas/production-render-v2.schema.json",
+    "base_builder": "renderers/json2video/build_render_payload.py",
+    "production_builder": "renderers/json2video/build_render_payload_v2.py",
+    "provider": "json2video_v2",
+    "continuous_motion_required_for_every_scene": true,
+    "camera_motion_alone_satisfies_motion_requirement": false,
+    "motion_clip_audio_must_be_muted": true,
+    "dialogue_overlay_preserved": true
+  },
+  "motion_asset_policy": {
+    "accepted_type": "approved_scene_motion_video",
+    "one_approved_motion_asset_per_scene_required": true,
+    "contains_character_motion_required": true,
+    "qa_status_required": "passed",
+    "examples_of_required_visible_motion": [
+      "idle_breathing",
+      "blink",
+      "gaze_shift",
+      "eye_roll",
+      "head_turn",
+      "ear_or_tail_secondary_motion",
+      "weight_shift",
+      "walking",
+      "sitting",
+      "leaning",
+      "hugging",
+      "kissing",
+      "small_prop_interaction"
+    ],
+    "provider_strategy": "provider_neutral_approved_clip_input",
+    "reason": "The render contract must not depend on a deprecated or account-specific video-generation provider. Any generator may be used upstream if its clip passes motion QA and canonical-character review."
+  },
+  "foley": {
+    "library": "config/sfx-library.json",
+    "asset_manifest": "config/sfx-assets.json",
+    "scene_local_audio_required": true,
+    "sync_reference": "visible_action_contact_or_mechanical_event",
+    "sync_tolerance_ms": 120,
+    "three_pass_qa_required": true,
+    "all_three_passes_must_pass": true,
+    "any_failure_resets_review_to_pass_1": true,
+    "unapproved_audio_forbidden": true,
+    "canonical_silent_actions": ["eye_roll", "blink"],
+    "music_bed_max_volume": 0.2
+  },
+  "qa_automation": {
+    "recommended_audio_review_model": "gpt-audio-1.5",
+    "model_role": "independent_audio_semantic_and_quality_auditor",
+    "three_separate_review_calls_required": true,
+    "same_failed_candidate_may_not_be_promoted": true,
+    "human_spot_check_before_public_launch": true,
+    "note": "Model review can enforce repeatable checks, but an asset is not marked approved until actual audio bytes have been supplied and all required reviews have completed."
+  },
+  "publishing": {
+    "automatic_public_publish": false,
+    "manual_review_required": true,
+    "allowed_test_visibility": ["private", "unlisted", "manual_review_without_publishing"]
+  },
+  "current_asset_readiness": {
+    "approved_foley_master_count": 0,
+    "reason": "No real audio bytes have yet been available in the connected runtime for the required three listening passes. The production gate therefore correctly blocks Foley-dependent release rather than approving placeholders."
+  }
+}
