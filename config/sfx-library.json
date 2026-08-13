@@ -1,0 +1,118 @@
+{
+  "config_version": "1.0",
+  "status": "active_quality_gate",
+  "project_id": "relationship_motion_comic",
+  "purpose": "Canonical Foley/SFX catalog for realistic, action-synchronous Moki & Luma videos.",
+  "storage_bucket": "audio-public",
+  "default_volume": 0.55,
+  "music_ducking_db": -5,
+  "approval_policy": {
+    "minimum_independent_listen_passes": 3,
+    "all_passes_required": true,
+    "reject_on_any_mismatch": true,
+    "on_rejection": "replace_or_regenerate_asset_then_restart_all_three_listen_passes",
+    "render_unapproved_assets": false,
+    "checks": [
+      "semantic_match_to_action",
+      "realism_and_natural_transient",
+      "timing_and_duration",
+      "absence_of_cartoon_or_synthetic_character_unless_explicitly_requested",
+      "absence_of_clipping_noise_or_artifacts",
+      "mix_compatibility_with_music"
+    ]
+  },
+  "events": {
+    "kiss_soft_single": {
+      "description": "One short, close, natural lip-kiss; soft contact/release, no pop, squeak, whistle or exaggerated cartoon smack.",
+      "preferred_duration_ms": [180, 650],
+      "repeat_policy": "one_event_per_visible_kiss_contact",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "kiss_soft_multiple": {
+      "description": "Two or three distinct gentle kisses with natural micro-pauses; never loop one identical sample mechanically.",
+      "preferred_duration_ms": [700, 2200],
+      "repeat_policy": "match_visible_kiss_count_exactly",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "hug_clothing_rustle": {
+      "description": "Soft fabric compression and clothing rustle caused by bodies/arms meeting; no impact thud and no generic whoosh.",
+      "preferred_duration_ms": [350, 1600],
+      "repeat_policy": "trigger_on_contact_and_optional_small_release_rustle",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "door_close_interior": {
+      "description": "Interior door movement ending in realistic latch engagement with frame/handle clicks and small material creaks where appropriate; not a single bass slam unless scene demands it.",
+      "preferred_duration_ms": [450, 1800],
+      "repeat_policy": "one close event per door action",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "door_open_interior": {
+      "description": "Handle/latch release followed by hinge/door movement; subtle room-appropriate creak only when natural.",
+      "preferred_duration_ms": [500, 2200],
+      "repeat_policy": "one open event per door action",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "footsteps_indoor_soft": {
+      "description": "Natural alternating indoor footsteps matching pace and visible step count; soft shoe/paw-floor contact, no metronomic loop.",
+      "preferred_duration_ms": [250, 6000],
+      "repeat_policy": "sync individual contacts to visible gait",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "fabric_small_rustle": {
+      "description": "Very light fabric movement for shifting, cuddling, sitting or turning.",
+      "preferred_duration_ms": [180, 1200],
+      "repeat_policy": "only where movement visibly causes fabric motion",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "sit_sofa_soft": {
+      "description": "Soft cushion compression with small fabric movement; no heavy impact.",
+      "preferred_duration_ms": [350, 1200],
+      "repeat_policy": "one event per visible sit-down",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "bed_blanket_move": {
+      "description": "Natural blanket/fabric sweep and settling, low-volume and close-mic without harsh high-frequency scraping.",
+      "preferred_duration_ms": [350, 1800],
+      "repeat_policy": "match visible blanket movement",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "eye_roll": {
+      "description": "No literal eyeball sound. Eye rolls stay silent unless accompanied by a visible head/fabric movement that warrants a tiny rustle.",
+      "preferred_duration_ms": [0, 0],
+      "repeat_policy": "silent",
+      "status": "canonical_silence_rule"
+    },
+    "blink": {
+      "description": "Silent. Do not add cartoon blink, sparkle or swoosh sounds.",
+      "preferred_duration_ms": [0, 0],
+      "repeat_policy": "silent",
+      "status": "canonical_silence_rule"
+    },
+    "head_turn_small": {
+      "description": "Normally silent; optional tiny clothing/fur movement only when visually justified.",
+      "preferred_duration_ms": [0, 500],
+      "repeat_policy": "usually_silent",
+      "status": "canonical_silence_rule"
+    },
+    "phone_pickup": {
+      "description": "Small hand/device contact plus surface release; no UI click unless screen interaction is visible.",
+      "preferred_duration_ms": [150, 700],
+      "repeat_policy": "one event per pickup",
+      "status": "asset_required_and_must_pass_3x_qa"
+    },
+    "keys_jingle_light": {
+      "description": "Short, restrained metal key movement; avoid oversized comedic jingle.",
+      "preferred_duration_ms": [180, 900],
+      "repeat_policy": "match actual key movement",
+      "status": "asset_required_and_must_pass_3x_qa"
+    }
+  },
+  "mix_rules": {
+    "music_is_bed_not_foreground": true,
+    "foley_must_be_audible_without_being_exaggerated": true,
+    "duck_music_during_key_foley": true,
+    "never_stack_multiple_unrelated_foley_events": true,
+    "avoid_identical_repeated_samples": true,
+    "sync_tolerance_ms": 120
+  }
+}
