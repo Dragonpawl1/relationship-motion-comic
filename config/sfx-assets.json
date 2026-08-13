@@ -1,7 +1,64 @@
 {
-  "manifest_version": "1.0",
-  "status": "no_audio_master_approved_yet",
+  "manifest_version": "1.1",
+  "status": "candidate_sources_selected_no_audio_master_approved_yet",
   "library_config": "config/sfx-library.json",
-  "approval_rule": "A non-silent asset is production-eligible only when three completed listen passes all equal pass. Any failure invalidates the asset and the replacement starts again at pass 1.",
+  "approval_rule": "A non-silent asset is production-eligible only when actual audio bytes are available and three completed independent listen passes all equal pass. Any failure invalidates the candidate and the replacement starts again at pass 1.",
+  "candidate_source_policy": {
+    "license_required": "CC0_or_equivalent_public_domain",
+    "source_metadata_review_required": true,
+    "source_selection_is_not_audio_approval": true,
+    "downloaded_audio_bytes_required_before_listening_qa": true,
+    "production_status_before_3x_qa": "candidate_only"
+  },
+  "candidate_sources": [
+    {
+      "sfx_key": "kiss_soft_single",
+      "source": "Freesound",
+      "source_sound_id": 486626,
+      "source_creator": "cabled_mess",
+      "source_title": "Kiss sound effect",
+      "license": "CC0",
+      "declared_format": "wav",
+      "declared_duration_seconds": 1.073,
+      "selection_reason": "Recorded/layered kiss source rather than procedural synthetic effect; short duration suitable for trimming to one visible kiss contact.",
+      "status": "candidate_download_requires_source_access_then_3x_qa"
+    },
+    {
+      "sfx_key": "door_close_interior",
+      "source": "Freesound",
+      "source_sound_id": 457042,
+      "source_creator": "Breviceps",
+      "source_title": "Door (Opening and Closing)",
+      "license": "CC0",
+      "declared_format": "wav",
+      "declared_duration_seconds": 2.18,
+      "selection_reason": "Real recorded interior door action includes handle/open/close mechanics and is suitable for extracting a natural close/latch event.",
+      "status": "candidate_download_requires_source_access_then_3x_qa"
+    },
+    {
+      "sfx_key": "hug_clothing_rustle",
+      "source": "Freesound",
+      "source_sound_id": 128233,
+      "source_creator": "trettfilms",
+      "source_title": "Clothing rustles",
+      "license": "CC0",
+      "declared_format": "wav",
+      "declared_duration_seconds": 8.533,
+      "selection_reason": "Real clothing Foley suitable for cutting a soft compression/rustle segment for hug contact without adding an artificial impact or whoosh.",
+      "status": "candidate_download_requires_source_access_then_3x_qa"
+    },
+    {
+      "sfx_key": "bed_blanket_move",
+      "source": "Freesound",
+      "source_sound_id": 320144,
+      "source_creator": "OwlStorm",
+      "source_title": "Blanket Movement 6",
+      "license": "CC0",
+      "declared_format": "wav",
+      "declared_duration_seconds": 1.155,
+      "selection_reason": "Recorded duvet/blanket Foley appropriate for short visible blanket settling or movement.",
+      "status": "candidate_download_requires_source_access_then_3x_qa"
+    }
+  ],
   "assets": []
 }
