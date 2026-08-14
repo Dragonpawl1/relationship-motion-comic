@@ -1,0 +1,98 @@
+{
+  "schema_version": "3.0",
+  "story_id": "story_one_minute_late_v3",
+  "motion_standard": "character_action_first_v3",
+  "camera_policy": "static_default_no_camera_motion_credit",
+  "scene_count": 4,
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "camera_mode": "static",
+      "start_pose": "Moki stands centered near the closed front door with floor space visible on both sides.",
+      "action_beats": [
+        {"order": 1, "actor": "moki", "action_type": "walk", "description": "Moki takes two clearly visible steps to the left across the floor.", "major_action": true},
+        {"order": 2, "actor": "moki", "action_type": "walk", "description": "Moki reverses direction and takes two clearly visible steps back to the right.", "major_action": true},
+        {"order": 3, "actor": "moki", "action_type": "prop_interaction", "description": "Moki raises the phone or wrist area and visibly checks the time.", "major_action": true},
+        {"order": 4, "actor": "moki", "action_type": "foot_tap", "description": "Moki performs a readable impatient foot tap with visible lower-leg movement.", "major_action": true}
+      ],
+      "end_pose": "Moki ends facing the door with one paw raised in a mildly annoyed gesture.",
+      "major_action_count": 4,
+      "visible_limb_or_body_displacement": true,
+      "micro_motion_role": "secondary_only",
+      "motion_asset_requirement": {
+        "real_character_motion_required": true,
+        "camera_motion_cannot_substitute": true,
+        "static_still_with_zoom_rejected": true
+      }
+    },
+    {
+      "scene_id": "scene_2",
+      "camera_mode": "static",
+      "start_pose": "Moki stands on the right side of the frame while the closed door is visible on the left.",
+      "action_beats": [
+        {"order": 1, "actor": "environment", "action_type": "door_open", "description": "The front door visibly swings open into the apartment.", "major_action": true},
+        {"order": 2, "actor": "luma", "action_type": "run_or_hurry", "description": "Luma hurries two to three visible steps through the doorway into the room.", "major_action": true},
+        {"order": 3, "actor": "luma", "action_type": "wave", "description": "Luma raises one arm and gives Moki a quick apologetic wave.", "major_action": true},
+        {"order": 4, "actor": "luma", "action_type": "open_arms", "description": "Luma raises both paws outward in a clear sorry and wait gesture.", "major_action": true},
+        {"order": 5, "actor": "moki", "action_type": "turn_body", "description": "Moki turns his torso and whole body partly away from Luma.", "major_action": true},
+        {"order": 6, "actor": "moki", "action_type": "cross_arms", "description": "Moki visibly crosses both arms over his chest.", "major_action": true},
+        {"order": 7, "actor": "moki", "action_type": "foot_stamp", "description": "Moki finishes with one small but visible annoyed foot stamp.", "major_action": true}
+      ],
+      "end_pose": "Luma stands inside the room facing Moki while Moki is half-turned away with crossed arms.",
+      "major_action_count": 7,
+      "visible_limb_or_body_displacement": true,
+      "micro_motion_role": "secondary_only",
+      "motion_asset_requirement": {
+        "real_character_motion_required": true,
+        "camera_motion_cannot_substitute": true,
+        "static_still_with_zoom_rejected": true
+      }
+    },
+    {
+      "scene_id": "scene_3",
+      "camera_mode": "static",
+      "start_pose": "Luma stands several steps left of Moki; Moki is on the right and partly turned away.",
+      "action_beats": [
+        {"order": 1, "actor": "luma", "action_type": "walk", "description": "Luma takes three visible steps across the floor toward Moki.", "major_action": true},
+        {"order": 2, "actor": "luma", "action_type": "take_hands", "description": "Luma reaches forward and gently takes both of Moki's paws.", "major_action": true},
+        {"order": 3, "actor": "moki", "action_type": "turn_body", "description": "Moki turns his whole torso back toward Luma while their paws remain connected.", "major_action": true},
+        {"order": 4, "actor": "luma", "action_type": "open_arms", "description": "Luma releases the paws and clearly opens both arms for an embrace.", "major_action": true},
+        {"order": 5, "actor": "moki", "action_type": "step_toward", "description": "Moki takes one visible step toward Luma and uncrosses his posture.", "major_action": true},
+        {"order": 6, "actor": "moki_and_luma", "action_type": "hug", "description": "Both characters close their arms around each other into a clear full-body hug and settle into contact.", "major_action": true}
+      ],
+      "end_pose": "Moki and Luma remain in a settled full-body embrace facing slightly toward the living room.",
+      "major_action_count": 6,
+      "visible_limb_or_body_displacement": true,
+      "micro_motion_role": "secondary_only",
+      "motion_asset_requirement": {
+        "real_character_motion_required": true,
+        "camera_motion_cannot_substitute": true,
+        "static_still_with_zoom_rejected": true
+      }
+    },
+    {
+      "scene_id": "scene_4",
+      "camera_mode": "static",
+      "start_pose": "Moki and Luma stand side by side directly in front of the sofa.",
+      "action_beats": [
+        {"order": 1, "actor": "moki_and_luma", "action_type": "sit_down", "description": "Both visibly bend their knees and lower their bodies onto the sofa seats.", "major_action": true},
+        {"order": 2, "actor": "luma", "action_type": "lean_in", "description": "Luma shifts her upper body and leans onto Moki's shoulder.", "major_action": true},
+        {"order": 3, "actor": "moki", "action_type": "reach", "description": "Moki lifts one arm and wraps it visibly around Luma's shoulders.", "major_action": true},
+        {"order": 4, "actor": "moki_and_luma", "action_type": "lean_in", "description": "Both turn toward each other and visibly lean their heads and upper bodies together.", "major_action": true},
+        {"order": 5, "actor": "moki_and_luma", "action_type": "kiss", "description": "Moki and Luma make one clear visible kiss contact.", "major_action": true},
+        {"order": 6, "actor": "moki_and_luma", "action_type": "release_contact", "description": "They separate their faces slightly for a short readable pause.", "major_action": true},
+        {"order": 7, "actor": "moki_and_luma", "action_type": "kiss", "description": "They lean together again for a second smaller visible kiss contact.", "major_action": true},
+        {"order": 8, "actor": "moki_and_luma", "action_type": "cuddle", "description": "They shift their bodies closer and settle into a final side-by-side cuddle.", "major_action": true}
+      ],
+      "end_pose": "Moki and Luma sit close together on the sofa in a settled cuddle after the second kiss.",
+      "major_action_count": 8,
+      "visible_limb_or_body_displacement": true,
+      "micro_motion_role": "secondary_only",
+      "motion_asset_requirement": {
+        "real_character_motion_required": true,
+        "camera_motion_cannot_substitute": true,
+        "static_still_with_zoom_rejected": true
+      }
+    }
+  ]
+}
