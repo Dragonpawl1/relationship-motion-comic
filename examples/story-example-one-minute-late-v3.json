@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0",
+  "story_id": "story_one_minute_late_v3",
+  "status": "generated",
+  "language": "en",
+  "title": "One Minute Late",
+  "logline": "Moki dramatically reacts to Luma being one minute late, but her playful apology ends in a hug, two kisses, and a cozy reunion.",
+  "primary_category": "light_misunderstanding",
+  "secondary_tags": ["waiting", "reunion", "romantic", "physical_affection"],
+  "archetype_id": "waiting_by_the_door",
+  "conflict_level": "very_light",
+  "conflict_type": "timing_mismatch",
+  "resolution_type": "reunion",
+  "ending_tone": "affectionate_reunion",
+  "duration_seconds": 24,
+  "scene_count": 4,
+  "positive_ending": true,
+  "temporary_long_distance": false,
+  "canonical_system": {
+    "style_id": "plain_chubby_comic_v2",
+    "character_ids": ["cat_moki_01", "fox_luma_01"],
+    "reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+    "character_freeze": "active"
+  },
+  "production_constraints": {
+    "aspect_ratio": "9:16",
+    "width_px": 1080,
+    "height_px": 1920,
+    "one_image_per_scene": true,
+    "embedded_text_forbidden": true,
+    "renderer_added_text_required": true,
+    "complete_anatomy_required": true,
+    "adult_couple_context_required": true
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "scene_number": 1,
+      "function": "setup",
+      "duration_seconds": 6,
+      "location_id": "front_door_interior",
+      "time_of_day": "evening",
+      "emotional_beat": "Moki is comically impatient because Luma is one minute late.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "center",
+          "pose": "standing near the front door with room to pace left and right",
+          "expression": "mock_annoyed",
+          "gaze_target": "door"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_character_id": "cat_moki_01",
+          "text": "Luma said 5:00...",
+          "delivery": "mock_annoyed",
+          "bubble_anchor": "upper_left",
+          "bubble_order": 1
+        },
+        {
+          "speaker_character_id": "cat_moki_01",
+          "text": "It's 5:01!",
+          "delivery": "mock_annoyed",
+          "bubble_anchor": "upper_right",
+          "bubble_order": 2
+        }
+      ],
+      "image_brief": {
+        "shot_type": "wide_full_body",
+        "composition": "Static full-body framing of Moki near the apartment door with clear floor space on both sides for readable leg movement.",
+        "action": "Start standing center. Moki walks two visible steps left, walks two steps right, checks the time, then performs a clear impatient foot tap and lifts one paw in an annoyed gesture before ending facing the door.",
+        "background": "Simple warm apartment entrance with a closed front door and uncluttered floor.",
+        "negative_space": "top_band",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": ["phone"],
+      "motion": {"type": "static_hold", "direction": "none", "intensity": "very_subtle"},
+      "transition_out": "cut",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 1
+      }
+    },
+    {
+      "scene_id": "scene_2",
+      "scene_number": 2,
+      "function": "development",
+      "duration_seconds": 5,
+      "location_id": "front_door_interior",
+      "time_of_day": "evening",
+      "emotional_beat": "Luma rushes in apologetically while Moki performs exaggerated mock annoyance.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "right",
+          "pose": "standing near the door with enough space to turn his torso away",
+          "expression": "mock_annoyed",
+          "gaze_target": "luma"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "left",
+          "pose": "entering through the door mid-step with both arms free for gestures",
+          "expression": "apologetic",
+          "gaze_target": "moki"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_character_id": "fox_luma_01",
+          "text": "Sorry! I ran here!",
+          "delivery": "apologetic",
+          "bubble_anchor": "upper_left",
+          "bubble_order": 1
+        },
+        {
+          "speaker_character_id": "cat_moki_01",
+          "text": "Hmph.",
+          "delivery": "mock_annoyed",
+          "bubble_anchor": "upper_right",
+          "bubble_order": 2
+        }
+      ],
+      "image_brief": {
+        "shot_type": "two_shot_full_body",
+        "composition": "Static full-body two-shot covering the open doorway and both characters with enough width for Luma to enter and Moki to turn away.",
+        "action": "The door opens. Luma visibly hurries two to three steps into the room, waves one arm, then raises both paws in a sorry gesture. Moki turns his whole torso away, crosses both arms, and finishes with one small visible foot stamp.",
+        "background": "Same warm apartment entrance with the front door visibly open during Luma's entrance.",
+        "negative_space": "top_band",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": [],
+      "motion": {"type": "static_hold", "direction": "none", "intensity": "very_subtle"},
+      "transition_out": "cut",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 0
+      }
+    },
+    {
+      "scene_id": "scene_3",
+      "scene_number": 3,
+      "function": "turn",
+      "duration_seconds": 7,
+      "location_id": "simple_hallway",
+      "time_of_day": "evening",
+      "emotional_beat": "Luma physically closes the distance and Moki's mock annoyance melts into affection.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "right",
+          "pose": "half-turned away from Luma with arms initially closed",
+          "expression": "mock_annoyed",
+          "gaze_target": "luma"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "left",
+          "pose": "standing several steps away from Moki with arms ready to reach forward",
+          "expression": "affectionate",
+          "gaze_target": "moki"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_character_id": "fox_luma_01",
+          "text": "Don't be mad...",
+          "delivery": "reassuring",
+          "bubble_anchor": "upper_left",
+          "bubble_order": 1
+        },
+        {
+          "speaker_character_id": "fox_luma_01",
+          "text": "I missed you.",
+          "delivery": "warm",
+          "bubble_anchor": "upper_right",
+          "bubble_order": 2
+        }
+      ],
+      "image_brief": {
+        "shot_type": "two_shot_full_body",
+        "composition": "Static full-body two-shot with a clear three-step gap between Luma on the left and Moki on the right.",
+        "action": "Luma walks three visible steps toward Moki, reaches out and takes his paws, gently turns him toward her, opens her arms, and steps in. Moki uncrosses his arms and steps forward; both close their arms into a clear full-body hug and hold it.",
+        "background": "Simple continuation of the apartment hallway leading toward the living room.",
+        "negative_space": "top_band",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": [],
+      "motion": {"type": "static_hold", "direction": "none", "intensity": "very_subtle"},
+      "transition_out": "cut",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 0
+      }
+    },
+    {
+      "scene_id": "scene_4",
+      "scene_number": 4,
+      "function": "resolution",
+      "duration_seconds": 6,
+      "location_id": "living_room_sofa",
+      "time_of_day": "evening",
+      "emotional_beat": "They fully reconcile through visible affectionate actions on the sofa.",
+      "characters": [
+        {
+          "character_id": "cat_moki_01",
+          "visual_presence": "on_screen",
+          "screen_position": "left",
+          "pose": "standing directly in front of the sofa beside Luma, ready to sit",
+          "expression": "affectionate",
+          "gaze_target": "luma"
+        },
+        {
+          "character_id": "fox_luma_01",
+          "visual_presence": "on_screen",
+          "screen_position": "right",
+          "pose": "standing directly in front of the sofa beside Moki, ready to sit",
+          "expression": "playful",
+          "gaze_target": "moki"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_character_id": "cat_moki_01",
+          "text": "...okay.",
+          "delivery": "warm",
+          "bubble_anchor": "upper_left",
+          "bubble_order": 1
+        },
+        {
+          "speaker_character_id": "fox_luma_01",
+          "text": "Good.",
+          "delivery": "cheeky",
+          "bubble_anchor": "upper_right",
+          "bubble_order": 2
+        }
+      ],
+      "image_brief": {
+        "shot_type": "seated_two_shot",
+        "composition": "Static medium-wide sofa framing that initially includes both full bodies standing in front of the seat and keeps their upper bodies visible after sitting.",
+        "action": "Both visibly bend and sit down on the sofa. Luma leans onto Moki; Moki wraps one arm around her. They turn toward each other, lean in, make one clear kiss contact, separate briefly, lean in for a second smaller kiss, then settle into a cuddle.",
+        "background": "Simple cozy living room with one uncluttered sofa and warm evening light.",
+        "negative_space": "top_band",
+        "lighting": "warm_indoor",
+        "generated_text_forbidden": true
+      },
+      "prop_ids": [],
+      "motion": {"type": "static_hold", "direction": "none", "intensity": "very_subtle"},
+      "transition_out": "fade",
+      "canonical_reference_ids": ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"],
+      "quality_requirements": {
+        "canonical_identity_required": true,
+        "complete_anatomy_required": true,
+        "correct_tail_required": true,
+        "correct_outfit_required": true,
+        "relative_scale_required": true,
+        "embedded_text_forbidden": true,
+        "maximum_important_props": 0
+      }
+    }
+  ]
+}
