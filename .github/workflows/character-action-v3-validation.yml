@@ -1,0 +1,50 @@
+name: Character action v3 validation
+
+on:
+  push:
+    paths:
+      - 'docs/motion-rules-v3.md'
+      - 'schemas/character-action-plan-v3.schema.json'
+      - 'prompts/story-generator-system.md'
+      - 'prompts/motion-generator-system-v3.md'
+      - 'config/story-engine-config.json'
+      - 'config/production-contract-v3.json'
+      - 'examples/story-example-one-minute-late-v3.json'
+      - 'examples/character-action-plan-one-minute-late-v3.json'
+      - 'tests/wp08/validate_character_action_v3.py'
+      - '.github/workflows/character-action-v3-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  character-action-first-v3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install validator dependency
+        run: python -m pip install 'jsonschema>=4.22,<5'
+
+      - name: Validate v3 schemas and semantics
+        run: python tests/wp08/validate_character_action_v3.py
+
+      - name: Compile validator
+        run: python -m py_compile tests/wp08/validate_character_action_v3.py
+
+      - name: Confirm public auto-publish remains disabled
+        run: |
+          python - <<'PY'
+          import json
+          c=json.load(open('config/production-contract-v3.json'))
+          assert c['publishing']['automatic_public_publish'] is False
+          assert c['publishing']['manual_review_required'] is True
+          print('PASS: public auto-publish disabled; manual review required')
+          PY
