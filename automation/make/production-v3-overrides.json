@@ -1,0 +1,96 @@
+{
+  "config_version": "3.0",
+  "status": "binding_override_for_all_future_make_pipeline_builds",
+  "effective_date": "2026-08-14",
+  "production_contract": "character_action_first_v3",
+  "technical_render_contract": "continuous_motion_foley_v2",
+  "story_prompt": "prompts/story-generator-system.md",
+  "story_schema": "schemas/story.schema.json",
+  "motion_rules": "docs/motion-rules-v3.md",
+  "motion_plan_prompt": "prompts/motion-generator-system-v3.md",
+  "motion_plan_schema": "schemas/character-action-plan-v3.schema.json",
+  "production_render_schema": "schemas/production-render-v2.schema.json",
+  "production_builder": "renderers/json2video/build_render_payload_v2.py",
+  "pipeline_order": [
+    "story_generation",
+    "story_validation",
+    "character_action_plan_generation",
+    "character_action_plan_validation",
+    "motion_clip_generation_or_resolution",
+    "motion_clip_manual_or_qa_approval",
+    "foley_resolution_and_3x_qa",
+    "production_v2_render_gate",
+    "json2video_render",
+    "manual_review_handoff"
+  ],
+  "pipeline_requirements": {
+    "story_generation": {
+      "character_action_first_required": true,
+      "camera_default": "static",
+      "minimum_major_actions_per_normal_scene": 2,
+      "micro_motion_secondary_only": true,
+      "continuous_motion_required": false,
+      "legacy_scene_motion_hint_default": {
+        "type": "static_hold",
+        "direction": "none",
+        "intensity": "very_subtle"
+      },
+      "static_pose_plus_camera_motion_story_rejected": true
+    },
+    "character_action_plan_generation": {
+      "provider": "openai",
+      "model": "configured_in_make",
+      "input": "validated_story_json",
+      "system_prompt": "prompts/motion-generator-system-v3.md",
+      "structured_output_schema": "schemas/character-action-plan-v3.schema.json",
+      "camera_mode_must_be_static": true,
+      "minimum_major_actions_per_scene": 2,
+      "micro_motion_may_not_be_major": true,
+      "majority_of_scenes_require_visible_limb_or_body_displacement": true,
+      "persist_plan_before_motion_asset_generation": true
+    },
+    "motion_clip_generation_or_resolution": {
+      "one_motion_clip_per_scene": true,
+      "clip_must_visibly_execute_action_plan": true,
+      "camera_motion_cannot_substitute": true,
+      "static_still_with_zoom_rejected": true,
+      "walking_must_show_steps_and_translation": true,
+      "hug_must_show_approach_arm_closure_and_contact": true,
+      "kiss_must_show_approach_contact_and_release_or_follow_through": true,
+      "sit_down_must_show_body_lowering": true,
+      "generated_clips_auto_approved": false,
+      "provider": "provider_neutral",
+      "output_bucket": "assets-public"
+    },
+    "foley_asset_resolution": {
+      "canonical_library": "config/sfx-library.json",
+      "approved_manifest": "config/sfx-assets.json",
+      "unapproved_asset_rejected": true,
+      "output_bucket": "audio-public"
+    },
+    "foley_quality_review": {
+      "review_count": 3,
+      "reviews_must_be_independent": true,
+      "all_must_pass": true,
+      "failure_action": "reject_candidate_replace_or_regenerate_and_restart_at_review_1",
+      "actual_audio_input_required_for_each_review": true
+    },
+    "render_build": {
+      "technical_gate": "continuous_motion_foley_v2",
+      "motion_clip_element_type": "video",
+      "motion_clip_source_audio_muted": true,
+      "camera_animation_should_not_be_added_to_fake_motion": true,
+      "music_bed_max_volume": 0.2,
+      "provider_submission_requires_v2_gate_pass": true
+    },
+    "review_handoff": {
+      "manual_review_required": true,
+      "review_question_character_motion": "Do Moki/Luma visibly perform the planned major actions, with the camera remaining secondary/static?",
+      "public_publish": false,
+      "allowed_visibility": ["private", "unlisted", "manual_review_without_publishing"]
+    }
+  },
+  "reference_story": "examples/story-example-one-minute-late-v3.json",
+  "reference_motion_plan": "examples/character-action-plan-one-minute-late-v3.json",
+  "runtime_note": "The Make scenario is not deployed. When it is built or rebound, insert the character_action_plan_generation and validation stages between story validation and motion asset generation. Do not use the old static-image path for new videos."
+}
