@@ -9,6 +9,7 @@ on:
       - 'prompts/motion-generator-system-v3.md'
       - 'config/story-engine-config.json'
       - 'config/production-contract-v3.json'
+      - 'automation/make/production-v3-overrides.json'
       - 'examples/story-example-one-minute-late-v3.json'
       - 'examples/character-action-plan-one-minute-late-v3.json'
       - 'tests/wp08/validate_character_action_v3.py'
