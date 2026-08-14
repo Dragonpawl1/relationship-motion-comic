@@ -1,8 +1,12 @@
 {
-  "config_version": "3.0",
+  "config_version": "3.1",
   "status": "binding_override_for_all_future_make_pipeline_builds",
   "effective_date": "2026-08-14",
   "production_contract": "character_action_first_v3",
+  "orchestrator": "make",
+  "make_is_required_execution_layer": true,
+  "direct_external_video_agent_generation_forbidden": true,
+  "forbidden_video_agent_providers": ["heygen"],
   "technical_render_contract": "continuous_motion_foley_v2",
   "story_prompt": "prompts/story-generator-system.md",
   "story_schema": "schemas/story.schema.json",
@@ -12,19 +16,20 @@
   "production_render_schema": "schemas/production-render-v2.schema.json",
   "production_builder": "renderers/json2video/build_render_payload_v2.py",
   "pipeline_order": [
-    "story_generation",
-    "story_validation",
-    "character_action_plan_generation",
-    "character_action_plan_validation",
-    "motion_clip_generation_or_resolution",
+    "story_generation_in_make",
+    "story_validation_in_make",
+    "character_action_plan_generation_in_make",
+    "character_action_plan_validation_in_make",
+    "motion_clip_generation_or_resolution_in_make",
     "motion_clip_manual_or_qa_approval",
-    "foley_resolution_and_3x_qa",
+    "foley_resolution_and_3x_qa_in_make",
     "production_v2_render_gate",
-    "json2video_render",
+    "json2video_render_submitted_by_make",
     "manual_review_handoff"
   ],
   "pipeline_requirements": {
     "story_generation": {
+      "execution_layer": "make",
       "character_action_first_required": true,
       "camera_default": "static",
       "minimum_major_actions_per_normal_scene": 2,
@@ -38,6 +43,7 @@
       "static_pose_plus_camera_motion_story_rejected": true
     },
     "character_action_plan_generation": {
+      "execution_layer": "make",
       "provider": "openai",
       "model": "configured_in_make",
       "input": "validated_story_json",
@@ -50,6 +56,7 @@
       "persist_plan_before_motion_asset_generation": true
     },
     "motion_clip_generation_or_resolution": {
+      "execution_layer": "make",
       "one_motion_clip_per_scene": true,
       "clip_must_visibly_execute_action_plan": true,
       "camera_motion_cannot_substitute": true,
@@ -59,10 +66,12 @@
       "kiss_must_show_approach_contact_and_release_or_follow_through": true,
       "sit_down_must_show_body_lowering": true,
       "generated_clips_auto_approved": false,
-      "provider": "provider_neutral",
+      "provider": "configured_in_make",
+      "external_video_agent_provider_forbidden": "heygen",
       "output_bucket": "assets-public"
     },
     "foley_asset_resolution": {
+      "execution_layer": "make",
       "canonical_library": "config/sfx-library.json",
       "approved_manifest": "config/sfx-assets.json",
       "unapproved_asset_rejected": true,
@@ -76,7 +85,9 @@
       "actual_audio_input_required_for_each_review": true
     },
     "render_build": {
+      "execution_layer": "make",
       "technical_gate": "continuous_motion_foley_v2",
+      "final_render_engine": "json2video",
       "motion_clip_element_type": "video",
       "motion_clip_source_audio_muted": true,
       "camera_animation_should_not_be_added_to_fake_motion": true,
@@ -92,5 +103,5 @@
   },
   "reference_story": "examples/story-example-one-minute-late-v3.json",
   "reference_motion_plan": "examples/character-action-plan-one-minute-late-v3.json",
-  "runtime_note": "The Make scenario is not deployed. When it is built or rebound, insert the character_action_plan_generation and validation stages between story validation and motion asset generation. Do not use the old static-image path for new videos."
+  "runtime_note": "All new Moki & Luma video generation must be executed through the connected Make scenario. HeyGen and other direct video-agent bypasses are forbidden. The Make scenario must insert character-action planning and validation before motion generation, then submit the approved result to the existing production render gate and JSON2Video renderer."
 }
