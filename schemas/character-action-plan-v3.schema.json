@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://relationship-motion-comic.local/schemas/character-action-plan-v3.schema.json",
+  "title": "Moki & Luma Character Action Plan v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "story_id",
+    "motion_standard",
+    "camera_policy",
+    "scene_count",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": {"const": "3.0"},
+    "story_id": {"type": "string", "pattern": "^story_[a-z0-9][a-z0-9_]{5,95}$"},
+    "motion_standard": {"const": "character_action_first_v3"},
+    "camera_policy": {"const": "static_default_no_camera_motion_credit"},
+    "scene_count": {"type": "integer", "minimum": 3, "maximum": 5},
+    "scenes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scene_id",
+          "camera_mode",
+          "start_pose",
+          "action_beats",
+          "end_pose",
+          "major_action_count",
+          "visible_limb_or_body_displacement",
+          "micro_motion_role",
+          "motion_asset_requirement"
+        ],
+        "properties": {
+          "scene_id": {"type": "string", "pattern": "^scene_[1-5]$"},
+          "camera_mode": {"const": "static"},
+          "start_pose": {"type": "string", "minLength": 8, "maxLength": 240},
+          "action_beats": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["order", "actor", "action_type", "description", "major_action"],
+              "properties": {
+                "order": {"type": "integer", "minimum": 1, "maximum": 10},
+                "actor": {"enum": ["moki", "luma", "moki_and_luma", "environment"]},
+                "action_type": {
+                  "enum": [
+                    "walk",
+                    "run_or_hurry",
+                    "sit_down",
+                    "stand_up",
+                    "turn_body",
+                    "wave",
+                    "cross_arms",
+                    "open_arms",
+                    "reach",
+                    "take_hands",
+                    "step_toward",
+                    "step_away",
+                    "foot_tap",
+                    "foot_stamp",
+                    "prop_interaction",
+                    "door_open",
+                    "door_close",
+                    "hug",
+                    "lean_in",
+                    "kiss",
+                    "release_contact",
+                    "cuddle",
+                    "blanket_pull",
+                    "hold_pose",
+                    "blink",
+                    "gaze_shift",
+                    "eye_roll",
+                    "head_turn",
+                    "idle_breathing",
+                    "ear_or_tail_secondary_motion"
+                  ]
+                },
+                "description": {"type": "string", "minLength": 8, "maxLength": 260},
+                "major_action": {"type": "boolean"}
+              }
+            }
+          },
+          "end_pose": {"type": "string", "minLength": 8, "maxLength": 240},
+          "major_action_count": {"type": "integer", "minimum": 2, "maximum": 10},
+          "visible_limb_or_body_displacement": {"type": "boolean"},
+          "micro_motion_role": {"const": "secondary_only"},
+          "motion_asset_requirement": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "real_character_motion_required",
+              "camera_motion_cannot_substitute",
+              "static_still_with_zoom_rejected"
+            ],
+            "properties": {
+              "real_character_motion_required": {"const": true},
+              "camera_motion_cannot_substitute": {"const": true},
+              "static_still_with_zoom_rejected": {"const": true}
+            }
+          }
+        }
+      }
+    }
+  }
+}
