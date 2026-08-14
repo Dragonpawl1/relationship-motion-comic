@@ -24,6 +24,7 @@ def main():
     story = load("examples/story-example-one-minute-late-v3.json")
     plan = load("examples/character-action-plan-one-minute-late-v3.json")
     contract = load("config/production-contract-v3.json")
+    make_override = load("automation/make/production-v3-overrides.json")
 
     store = {scene_schema["$id"]: scene_schema}
     resolver = RefResolver(base_uri=story_schema["$id"], referrer=story_schema, store=store)
@@ -38,6 +39,30 @@ def main():
         fail("v3 must not require uninterrupted motion")
     if contract["character_action_policy"].get("micro_motion_counts_as_major_action") is not False:
         fail("micro motion must never count as a major action")
+
+    if make_override.get("production_contract") != "character_action_first_v3":
+        fail("Make v3 override must bind character_action_first_v3")
+    required_pipeline = [
+        "story_generation",
+        "story_validation",
+        "character_action_plan_generation",
+        "character_action_plan_validation",
+        "motion_clip_generation_or_resolution",
+        "motion_clip_manual_or_qa_approval",
+        "foley_resolution_and_3x_qa",
+        "production_v2_render_gate",
+        "json2video_render",
+        "manual_review_handoff",
+    ]
+    if make_override.get("pipeline_order") != required_pipeline:
+        fail("Make v3 pipeline order is incomplete or out of order")
+    motion_stage = make_override["pipeline_requirements"]["character_action_plan_generation"]
+    if motion_stage.get("camera_mode_must_be_static") is not True:
+        fail("Make v3 motion-plan stage must force static camera")
+    if motion_stage.get("micro_motion_may_not_be_major") is not True:
+        fail("Make v3 motion-plan stage must reject micro-motion as major")
+    if motion_stage.get("minimum_major_actions_per_scene") != 2:
+        fail("Make v3 motion-plan stage must require two major actions per scene")
 
     if story["story_id"] != plan["story_id"]:
         fail("story and action plan story_id mismatch")
@@ -122,6 +147,7 @@ def main():
     print(f"PASS: {len(plan['scenes'])} scenes; {displacement_scenes} with visible limb/body displacement")
     print(f"PASS: {sum(scene['major_action_count'] for scene in plan['scenes'])} major character-action beats")
     print("PASS: camera static; micro-motion secondary only; walk/hug/kiss/sit present")
+    print("PASS: Make pipeline contains story -> action plan -> motion clips -> v2 render gate")
 
 
 if __name__ == "__main__":
