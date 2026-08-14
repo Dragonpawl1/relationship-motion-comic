@@ -1,0 +1,100 @@
+{
+  "config_version": "3.0",
+  "status": "binding_for_all_newly_generated_videos",
+  "effective_date": "2026-08-14",
+  "project_id": "relationship_motion_comic",
+  "production_contract": "character_action_first_v3",
+  "motion_rules": "docs/motion-rules-v3.md",
+  "action_plan_schema": "schemas/character-action-plan-v3.schema.json",
+  "action_plan_prompt": "prompts/motion-generator-system-v3.md",
+  "technical_render_contract": "continuous_motion_foley_v2",
+  "technical_render_contract_config": "config/production-contract-v2.json",
+  "supersedes": {
+    "motion_policy": "continuous_motion_foley_v2 motion-selection rules",
+    "reason": "v2 allowed micro-motion to satisfy visible motion too easily; v3 requires explicit major character actions",
+    "retained_from_v2": [
+      "approved motion clip requirement",
+      "Foley event timing",
+      "three-pass Foley QA",
+      "manual review",
+      "public auto-publish disabled"
+    ]
+  },
+  "camera_policy": {
+    "default": "static",
+    "camera_motion_counts_as_character_motion": false,
+    "zoom_as_primary_motion_forbidden": true,
+    "pan_as_primary_motion_forbidden": true,
+    "shake_as_primary_motion_forbidden": true,
+    "ken_burns_as_primary_motion_forbidden": true,
+    "frame_drift_as_primary_motion_forbidden": true
+  },
+  "character_action_policy": {
+    "minimum_major_actions_per_normal_scene": 2,
+    "continuous_motion_required": false,
+    "short_holds_between_actions_allowed": true,
+    "micro_motion_counts_as_major_action": false,
+    "micro_motion_role": "secondary_only",
+    "minimum_share_of_scenes_with_visible_limb_or_body_displacement": 0.67,
+    "major_action_examples": [
+      "walk",
+      "run_or_hurry",
+      "sit_down",
+      "stand_up",
+      "turn_body",
+      "wave",
+      "cross_arms",
+      "open_arms",
+      "reach",
+      "take_hands",
+      "step_toward",
+      "step_away",
+      "foot_tap",
+      "foot_stamp",
+      "prop_interaction",
+      "hug",
+      "lean_in",
+      "kiss",
+      "release_contact",
+      "cuddle",
+      "blanket_pull"
+    ],
+    "secondary_only_examples": [
+      "idle_breathing",
+      "blink",
+      "gaze_shift",
+      "eye_roll",
+      "head_turn",
+      "ear_or_tail_secondary_motion",
+      "tiny_weight_shift"
+    ]
+  },
+  "story_integration": {
+    "legacy_story_schema_retained": "schemas/story.schema.json",
+    "reason": "preserve current renderer and database compatibility",
+    "ordered_action_sequence_written_into": "scene.image_brief.action",
+    "downstream_structured_motion_plan": "schemas/character-action-plan-v3.schema.json"
+  },
+  "rendering": {
+    "base_render_schema": "schemas/render-input.schema.json",
+    "production_render_schema": "schemas/production-render-v2.schema.json",
+    "production_render_builder": "renderers/json2video/build_render_payload_v2.py",
+    "production_edge_gate": "apply-production-v2",
+    "one_approved_real_motion_clip_per_scene_required": true,
+    "motion_clip_must_show_planned_character_actions": true,
+    "motion_clip_source_audio_muted": true,
+    "static_image_plus_camera_motion_rejected": true
+  },
+  "foley": {
+    "inherits_v2_foley_gate": true,
+    "library": "config/sfx-library.json",
+    "asset_manifest": "config/sfx-assets.json",
+    "three_pass_qa_required": true,
+    "unapproved_foley_forbidden": true
+  },
+  "publishing": {
+    "automatic_public_publish": false,
+    "manual_review_required": true,
+    "allowed_test_visibility": ["private", "unlisted", "manual_review_without_publishing"]
+  }
+}
