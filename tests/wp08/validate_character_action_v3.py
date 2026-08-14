@@ -40,29 +40,65 @@ def main():
     if contract["character_action_policy"].get("micro_motion_counts_as_major_action") is not False:
         fail("micro motion must never count as a major action")
 
+    orchestration = contract.get("orchestration", {})
+    if orchestration.get("provider") != "make":
+        fail("production-contract-v3 must use Make as orchestration provider")
+    if orchestration.get("make_required_for_video_generation") is not True:
+        fail("Make must be required for new video generation")
+    if orchestration.get("direct_external_video_agent_generation_forbidden") is not True:
+        fail("direct external video-agent generation must be forbidden")
+    if "heygen" not in orchestration.get("forbidden_video_agent_providers", []):
+        fail("HeyGen must be explicitly forbidden for Moki & Luma production")
+
     if make_override.get("production_contract") != "character_action_first_v3":
         fail("Make v3 override must bind character_action_first_v3")
+    if make_override.get("orchestrator") != "make":
+        fail("Make v3 override must bind Make as orchestrator")
+    if make_override.get("make_is_required_execution_layer") is not True:
+        fail("Make v3 override must require Make as execution layer")
+    if make_override.get("direct_external_video_agent_generation_forbidden") is not True:
+        fail("Make v3 override must forbid direct video-agent bypasses")
+    if "heygen" not in make_override.get("forbidden_video_agent_providers", []):
+        fail("Make v3 override must explicitly forbid HeyGen")
+
     required_pipeline = [
-        "story_generation",
-        "story_validation",
-        "character_action_plan_generation",
-        "character_action_plan_validation",
-        "motion_clip_generation_or_resolution",
+        "story_generation_in_make",
+        "story_validation_in_make",
+        "character_action_plan_generation_in_make",
+        "character_action_plan_validation_in_make",
+        "motion_clip_generation_or_resolution_in_make",
         "motion_clip_manual_or_qa_approval",
-        "foley_resolution_and_3x_qa",
+        "foley_resolution_and_3x_qa_in_make",
         "production_v2_render_gate",
-        "json2video_render",
+        "json2video_render_submitted_by_make",
         "manual_review_handoff",
     ]
     if make_override.get("pipeline_order") != required_pipeline:
         fail("Make v3 pipeline order is incomplete or out of order")
+
     motion_stage = make_override["pipeline_requirements"]["character_action_plan_generation"]
+    if motion_stage.get("execution_layer") != "make":
+        fail("Make v3 motion-plan stage must execute in Make")
     if motion_stage.get("camera_mode_must_be_static") is not True:
         fail("Make v3 motion-plan stage must force static camera")
     if motion_stage.get("micro_motion_may_not_be_major") is not True:
         fail("Make v3 motion-plan stage must reject micro-motion as major")
     if motion_stage.get("minimum_major_actions_per_scene") != 2:
         fail("Make v3 motion-plan stage must require two major actions per scene")
+
+    clip_stage = make_override["pipeline_requirements"]["motion_clip_generation_or_resolution"]
+    if clip_stage.get("execution_layer") != "make":
+        fail("motion clip generation/resolution must be routed through Make")
+    if clip_stage.get("external_video_agent_provider_forbidden") != "heygen":
+        fail("motion clip stage must forbid HeyGen")
+    if clip_stage.get("static_still_with_zoom_rejected") is not True:
+        fail("motion clip stage must reject static still plus zoom")
+
+    render_stage = make_override["pipeline_requirements"]["render_build"]
+    if render_stage.get("execution_layer") != "make":
+        fail("render submission must be routed through Make")
+    if render_stage.get("final_render_engine") != "json2video":
+        fail("Make must submit the final render to JSON2Video")
 
     if story["story_id"] != plan["story_id"]:
         fail("story and action plan story_id mismatch")
@@ -147,7 +183,7 @@ def main():
     print(f"PASS: {len(plan['scenes'])} scenes; {displacement_scenes} with visible limb/body displacement")
     print(f"PASS: {sum(scene['major_action_count'] for scene in plan['scenes'])} major character-action beats")
     print("PASS: camera static; micro-motion secondary only; walk/hug/kiss/sit present")
-    print("PASS: Make pipeline contains story -> action plan -> motion clips -> v2 render gate")
+    print("PASS: Make-only orchestration; HeyGen forbidden; JSON2Video render submitted by Make")
 
 
 if __name__ == "__main__":
