@@ -1,9 +1,17 @@
 {
-  "config_version": "3.0",
+  "config_version": "3.1",
   "status": "binding_for_all_newly_generated_videos",
   "effective_date": "2026-08-14",
   "project_id": "relationship_motion_comic",
   "production_contract": "character_action_first_v3",
+  "orchestration": {
+    "provider": "make",
+    "make_required_for_video_generation": true,
+    "direct_external_video_agent_generation_forbidden": true,
+    "forbidden_video_agent_providers": ["heygen"],
+    "execution_mode": "on_demand_manual_review",
+    "public_auto_publish": false
+  },
   "motion_rules": "docs/motion-rules-v3.md",
   "action_plan_schema": "schemas/character-action-plan-v3.schema.json",
   "action_plan_prompt": "prompts/motion-generator-system-v3.md",
@@ -76,10 +84,12 @@
     "downstream_structured_motion_plan": "schemas/character-action-plan-v3.schema.json"
   },
   "rendering": {
+    "orchestrated_by": "make",
     "base_render_schema": "schemas/render-input.schema.json",
     "production_render_schema": "schemas/production-render-v2.schema.json",
     "production_render_builder": "renderers/json2video/build_render_payload_v2.py",
     "production_edge_gate": "apply-production-v2",
+    "final_render_engine": "json2video",
     "one_approved_real_motion_clip_per_scene_required": true,
     "motion_clip_must_show_planned_character_actions": true,
     "motion_clip_source_audio_muted": true,
