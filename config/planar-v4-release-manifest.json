@@ -1,0 +1,21 @@
+{
+  "contract_version": "4.0",
+  "release_name": "waiting_by_the_door_private_review",
+  "release_ready": false,
+  "duration_seconds": 12,
+  "allowed_duration_seconds": { "minimum": 5, "maximum": 20 },
+  "visibility": { "tiktok": "SELF_ONLY", "youtube_shorts": "private" },
+  "blocking_reason": "Corrected motion files and normalized door Foley require remote re-upload; CC0 walking-in-socks Foley still requires download, local QA and remote upload.",
+  "motion_assets": [
+    { "asset_key": "motion:v4:moki-walk", "file": "moki-walk.mp4", "sha256": "6f8838a460c4cb7c49a18b010f815d6e2ebec4b9e060d52a253360dbaaa13793", "byte_size": 523812, "duration_seconds": 1.333333, "width_px": 628, "height_px": 628, "remote_verified": false, "required_for_launch": true },
+    { "asset_key": "motion:v4:luma-wait-wave", "file": "luma-wait-wave.mp4", "sha256": "d665a7d2500e3159baa1a1d80ea32c30ac979e7a55ac614b62aa0821c012f1ed", "byte_size": 485675, "duration_seconds": 1.333333, "width_px": 628, "height_px": 628, "remote_verified": false, "required_for_launch": true },
+    { "asset_key": "motion:v4:couple-hug", "file": "couple-hug.mp4", "sha256": "f2144914568751466c86c3bd601f0133580294efdb722a5edec2c23b14aa0e16", "byte_size": 631795, "duration_seconds": 1.333333, "width_px": 628, "height_px": 628, "remote_verified": false, "required_for_launch": true },
+    { "asset_key": "motion:v4:luma-idle-blink", "file": "luma-idle-blink.mp4", "sha256": "e10c1caf3b1318b366eeb3545ee31d78c492b1efcb80a9cd2d5da5607ea530b6", "byte_size": 463106, "duration_seconds": 1.333333, "width_px": 628, "height_px": 628, "remote_verified": false, "required_for_launch": false },
+    { "asset_key": "motion:v4:couple-cheek-kiss", "file": "couple-cheek-kiss.mp4", "sha256": "bcc5677ab8fed8df80351b0178f32cc545954ef5a5c8cd2f5bdcb8e7c0f95ced", "byte_size": 630343, "duration_seconds": 1.333333, "width_px": 628, "height_px": 628, "remote_verified": false, "required_for_launch": false }
+  ],
+  "audio_assets": [
+    { "asset_key": "foley:v4:walking-in-socks", "file": "walking-in-socks.mp3", "sha256": null, "source_url": "https://freesound.org/people/IENBA/sounds/864782/", "license": "CC0", "remote_verified": false, "required_for_launch": true },
+    { "asset_key": "foley:v4:clothing-rustle", "file": "clothing-rustle.mp3", "sha256": "4d049e7a3621a701d513fe454932cb6ff4023bd51791d89aec9577d33ee1cb1b", "source_url": "https://freesound.org/s/128233/", "license": "CC0", "remote_verified": true, "required_for_launch": true },
+    { "asset_key": "music:v4:soft-lofi-piano-cc0", "file": "soft-lofi-piano-cc0.mp3", "sha256": "3a2e0bb9020ba33d4d2c457ecf8ae4360690b7ad10531e0b6f5f3a3842c1449f", "source_url": "https://freesound.org/people/holizna/sounds/629176/", "license": "CC0", "remote_verified": true, "required_for_launch": true }
+  ]
+}

@@ -1,7 +1,43 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v1";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v14_planar_layered_motion";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
+
+const ANIMATION_ASSET_ROOT =
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/motion/v4";
+const BACKGROUND_ASSET_ROOT =
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/motion/v2/backgrounds";
+const SPRITE_SEQUENCES = new Set([
+  "moki_walk",
+  "luma_idle",
+  "luma_wait_wave",
+  "couple_hug",
+  "couple_cheek_kiss",
+]);
+const SPRITE_FILES: Record<string, string> = {
+  moki_walk: "moki-walk.mp4",
+  luma_idle: "luma-idle-blink.mp4",
+  luma_wait_wave: "luma-wait-wave.mp4",
+  couple_hug: "couple-hug.mp4",
+  couple_cheek_kiss: "couple-cheek-kiss.mp4",
+};
+const BACKGROUND_PLATES = new Set([
+  "apartment_entrance",
+  "living_room",
+  "kitchen",
+]);
+
+const BUBBLE_ASSET_ROOT =
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/templates/bubbles/comic_black_white_v1";
+
+function bubbleAssetUrl(mode: "speech" | "thought", side: string): string {
+  const resolvedSide = side === "right"
+    ? "right"
+    : mode === "thought" && side === "center"
+    ? "center"
+    : "left";
+  return `${BUBBLE_ASSET_ROOT}/${mode}_${resolvedSide}.png?v=${TEMPLATE_VERSION}`;
+}
 
 const CANONICAL_REFERENCE_IDS = [
   "ref_moki_standard_v2",
@@ -19,8 +55,8 @@ const ANCHORS: Record<string, { x: number; y: number; width: number }> = {
   upper_left: { x: 64, y: 140, width: 430 },
   upper_center: { x: 180, y: 130, width: 720 },
   upper_right: { x: 466, y: 140, width: 430 },
-  middle_left: { x: 64, y: 610, width: 430 },
-  middle_right: { x: 466, y: 610, width: 430 },
+  middle_left: { x: 64, y: 350, width: 430 },
+  middle_right: { x: 586, y: 350, width: 430 },
 };
 
 const ACCENT_COLORS: Record<string, string> = {
@@ -42,6 +78,85 @@ const SUPPORTED_MOTIONS = new Set([
   ...ALTERNATE_IMAGE_MOTIONS,
   "minimal_environmental_overlay",
 ]);
+
+const MUSIC_MODES = new Set([
+  "ORIGINAL_SAFE",
+  "TREND_STYLE_SAFE",
+]);
+
+// v1 and the later local review-v2 were oscillator/noise synthesis. They are
+// intentionally not addressable from the render contract. A new effect only
+// becomes usable after a human has reviewed an actual Foley/generated-Foley
+// asset and supplied it explicitly for the render request.
+export const SOUND_LIBRARY_VERSION = "moki_luma_sfx_v4_real_foley_review";
+export const LEGACY_SOUND_LIBRARY_STATUS = "quarantined";
+
+const SOUND_VARIANT_EVENT = {
+  kiss_single_soft: "kiss",
+  kiss_double_soft: "kiss",
+  kiss_triple_playful: "kiss",
+  kiss_flurry_four: "kiss",
+  kiss_flurry_five: "kiss",
+  kiss_long_romantic: "kiss",
+  hug_fabric_soft: "hug",
+  paw_steps_two_soft: "walking",
+  paw_steps_four_soft: "walking",
+  stomp_pair_soft: "stomp",
+  door_open_soft: "door",
+  door_close_soft: "door",
+  phone_message_soft: "message",
+  surprise_breath_soft: "surprise",
+  pout_hmph_soft: "pout",
+  waiting_foot_tap_soft: "waiting",
+  hoodie_fabric_shift_soft: "fabric",
+  binocular_adjust_soft: "binoculars",
+  boop_touch_soft: "boop",
+} as const;
+type SoundVariant = keyof typeof SOUND_VARIANT_EVENT;
+const SOUND_VARIANT_SET = new Set<string>(Object.keys(SOUND_VARIANT_EVENT));
+const SOUND_SOURCE_TYPES = new Set(["recorded_foley", "generated_foley"]);
+
+const RELEASED_SOUND_ASSETS = new Set([
+  // Intentionally empty until the candidate package passes the human
+  // listening-and-sync gate. Add only immutable, reviewed asset IDs here.
+]);
+
+const MOTION_ACTIONS = new Set([
+  "idle_breath",
+  "blink",
+  "eye_roll",
+  "head_turn",
+  "walk_cycle",
+  "foot_tap",
+  "stomp",
+  "kiss_contact",
+  "hug_squeeze",
+  "door_open",
+  "door_close",
+  "binocular_scan",
+  "boop_touch",
+  "phone_reaction",
+]);
+
+const SILENT_MOTION_ACTIONS = new Set([
+  "idle_breath",
+  "blink",
+  "eye_roll",
+  "head_turn",
+  "binocular_scan",
+]);
+
+const SOUND_EVENT_FOR_MOTION: Record<string, string> = {
+  walk_cycle: "walking",
+  foot_tap: "waiting",
+  stomp: "stomp",
+  kiss_contact: "kiss",
+  hug_squeeze: "hug",
+  door_open: "door",
+  door_close: "door",
+  boop_touch: "boop",
+  phone_reaction: "message",
+};
 
 export type JsonObject = Record<string, unknown>;
 
@@ -92,6 +207,14 @@ function isHttpsUrl(value: unknown): value is string {
   }
 }
 
+function cacheBustedAssetUrl(value: unknown): string {
+  const source = stringValue(value, "ASSET_URL_MISSING");
+  requireContract(isHttpsUrl(source), "ASSET_URL_INVALID");
+  const url = new URL(source);
+  url.searchParams.set("v", TEMPLATE_VERSION);
+  return url.toString();
+}
+
 function wordCount(value: string): number {
   return value.trim().split(/\s+/u).filter(Boolean).length;
 }
@@ -114,8 +237,8 @@ function validateStory(story: JsonObject): void {
   requireContract(story.status === "generated", "STORY_PAYLOAD_STATUS_INVALID");
   requireContract(story.language === "en", "STORY_LANGUAGE_INVALID");
   requireContract(story.positive_ending === true, "POSITIVE_ENDING_MISSING");
-  requireContract([3, 4, 5].includes(story.scene_count as number), "SCENE_COUNT_INVALID");
-  requireContract(typeof story.duration_seconds === "number" && story.duration_seconds >= 22 && story.duration_seconds <= 32, "STORY_DURATION_INVALID");
+  requireContract([3, 4, 5, 6].includes(story.scene_count as number), "SCENE_COUNT_INVALID");
+  requireContract(typeof story.duration_seconds === "number" && story.duration_seconds >= 5 && story.duration_seconds <= 20, "STORY_DURATION_INVALID");
 
   const canonical = objectValue(story.canonical_system, "CANONICAL_SYSTEM_MISSING");
   requireContract(canonical.style_id === "plain_chubby_comic_v2", "STYLE_ID_INVALID");
@@ -142,9 +265,15 @@ function validateStory(story: JsonObject): void {
     requireContract(arraysEqual(scene.canonical_reference_ids, CANONICAL_REFERENCE_IDS), `${sceneId}: CANONICAL_REFERENCE_ORDER_INVALID`);
     const motion = objectValue(scene.motion, `${sceneId}: MOTION_MISSING`);
     requireContract(SUPPORTED_MOTIONS.has(String(motion.type)), `${sceneId}: UNSUPPORTED_MOTION`);
+    validateMotionBeats(scene, sceneId);
     const dialogue = arrayValue(scene.dialogue ?? [], "DIALOGUE_COUNT_INVALID").map((value) => objectValue(value, "DIALOGUE_OBJECT_INVALID"));
     requireContract(dialogue.length <= 2, "DIALOGUE_COUNT_INVALID");
     requireContract(dialogue.every((bubble, index) => bubble.bubble_order === index + 1), `${sceneId}: DIALOGUE_ORDER_INVALID`);
+    // Free-text sound events used by older stories are unsafe: the renderer
+    // cannot know whether "kisses" means one kiss or a timed sequence. Audio
+    // is now accepted only as explicit reviewed sound_cues on the render
+    // request, never inferred from prose.
+    requireContract(scene.sound_events === undefined, `${sceneId}: LEGACY_SOUND_EVENTS_QUARANTINED`);
     const presentCharacters = new Set(
       arrayValue(scene.characters ?? [], "CHARACTERS_ARRAY_MISSING")
         .map((value) => objectValue(value, "CHARACTER_OBJECT_INVALID"))
@@ -154,10 +283,46 @@ function validateStory(story: JsonObject): void {
     for (const bubble of dialogue) {
       const text = stringValue(bubble.text, "DIALOGUE_TEXT_MISSING").trim();
       requireContract(wordCount(text) <= 12, "DIALOGUE_WORD_LIMIT_EXCEEDED");
+      const explicitMode = bubble.mode ?? bubble.dialogue_mode ?? bubble.bubble_type;
+      requireContract(explicitMode === undefined || explicitMode === "speech" || explicitMode === "thought", "DIALOGUE_MODE_INVALID");
       requireContract(typeof bubble.bubble_anchor === "string" && bubble.bubble_anchor in ANCHORS, "DIALOGUE_ANCHOR_INVALID");
       requireContract(presentCharacters.has(String(bubble.speaker_character_id)), "DIALOGUE_SPEAKER_NOT_ON_SCREEN");
     }
   }
+}
+
+function validateMotionBeats(scene: JsonObject, sceneId: string): void {
+  const sceneDuration = numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID");
+  const beats = arrayValue(scene.motion_beats, `${sceneId}: MOTION_BEATS_MISSING`)
+    .map((entry) => objectValue(entry, `${sceneId}: MOTION_BEAT_INVALID`))
+    .sort((left, right) => Number(left.start_seconds) - Number(right.start_seconds));
+  requireContract(beats.length >= 1 && beats.length <= 8, `${sceneId}: MOTION_BEAT_COUNT_INVALID`);
+
+  const ids = new Set<string>();
+  const ranges: Array<[number, number]> = [];
+  for (const beat of beats) {
+    const beatId = stringValue(beat.motion_beat_id, `${sceneId}: MOTION_BEAT_ID_MISSING`);
+    requireContract(!ids.has(beatId), `${sceneId}: DUPLICATE_MOTION_BEAT_ID`);
+    ids.add(beatId);
+    const action = stringValue(beat.action, `${beatId}: MOTION_ACTION_MISSING`);
+    requireContract(MOTION_ACTIONS.has(action), `${beatId}: MOTION_ACTION_INVALID`);
+    const start = numberValue(beat.start_seconds, `${beatId}: MOTION_START_INVALID`);
+    const duration = numberValue(beat.duration_seconds, `${beatId}: MOTION_DURATION_INVALID`);
+    const repeatCount = beat.repeat_count === undefined ? 1 : numberValue(beat.repeat_count, `${beatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(Number.isInteger(repeatCount) && repeatCount >= 1 && repeatCount <= 8, `${beatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(beat.continuous === true, `${beatId}: MOTION_MUST_BE_CONTINUOUS`);
+    requireContract(start >= 0 && duration >= 0.12 && start + duration <= sceneDuration + 0.001, `${beatId}: MOTION_OUTSIDE_SCENE`);
+    ranges.push([start, Math.min(sceneDuration, start + duration)]);
+  }
+
+  let covered = 0;
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    if (end <= cursor) continue;
+    covered += end - Math.max(start, cursor);
+    cursor = Math.max(cursor, end);
+  }
+  requireContract(covered / sceneDuration >= 0.7, `${sceneId}: CONTINUOUS_MOTION_COVERAGE_TOO_LOW`);
 }
 
 function normalizeSceneAssetRows(rows: unknown): JsonObject[] {
@@ -218,18 +383,91 @@ function validateRenderInput(renderInput: JsonObject): Map<string, JsonObject> {
   requireContract(typeof options.cache === "boolean", "RENDER_CACHE_FLAG_INVALID");
   requireContract(options.dialogue_mode === "speech_bubbles_only", "DIALOGUE_MODE_INVALID");
   const audio = objectValue(renderInput.background_audio, "BACKGROUND_AUDIO_MISSING");
-  requireContract(typeof audio.enabled === "boolean", "BACKGROUND_AUDIO_ENABLED_FLAG_INVALID");
+  requireContract(audio.enabled === true, "BACKGROUND_AUDIO_REQUIRED");
+  const musicMode = String(audio.music_mode ?? "ORIGINAL_SAFE");
+  requireContract(MUSIC_MODES.has(musicMode), "BACKGROUND_AUDIO_MODE_INVALID");
   if (audio.enabled) {
+    requireContract(musicMode !== "PLATFORM_TREND", "PLATFORM_TREND_AUDIO_MUST_BE_ADDED_IN_APP");
     requireContract(audio.asset_status === "approved", "BACKGROUND_AUDIO_NOT_APPROVED");
     requireContract(audio.storage_bucket === "audio-public", "BACKGROUND_AUDIO_BUCKET_INVALID");
     requireContract(isHttpsUrl(audio.url), "BACKGROUND_AUDIO_URL_INVALID");
     requireContract(typeof audio.volume === "number" && audio.volume >= 0 && audio.volume <= 0.25, "BACKGROUND_AUDIO_VOLUME_INVALID");
+    requireContract(audio.rights_confirmed === true, "BACKGROUND_AUDIO_RIGHTS_UNCONFIRMED");
+  }
+  validateSoundCues(renderInput.sound_cues ?? [], story);
+  const spriteMotion = objectValue(renderInput.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID");
+  requireContract(spriteMotion.enabled === true, "PLANAR_CHARACTER_MOTION_REQUIRED");
+  if (spriteMotion.enabled) {
+    requireContract(spriteMotion.mode === "planar_layered_v4", "SPRITE_MOTION_MODE_INVALID");
+    requireContract(spriteMotion.background_mode === "scene_plate_v2", "SPRITE_BACKGROUND_MODE_INVALID");
+    const sequenceByScene = objectValue(spriteMotion.sequence_by_scene, "SPRITE_SEQUENCE_MAP_MISSING");
+    const backgroundByScene = objectValue(spriteMotion.background_by_scene, "SPRITE_BACKGROUND_MAP_MISSING");
+    for (const sceneValue of arrayValue(story.scenes, "SCENES_ARRAY_MISSING")) {
+      const scene = objectValue(sceneValue, "SCENE_OBJECT_INVALID");
+      const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+      requireContract(SPRITE_SEQUENCES.has(String(sequenceByScene[sceneId])), `${sceneId}: SPRITE_SEQUENCE_INVALID`);
+      requireContract(BACKGROUND_PLATES.has(String(backgroundByScene[sceneId])), `${sceneId}: SPRITE_BACKGROUND_INVALID`);
+    }
   }
   const webhook = objectValue(renderInput.webhook, "WEBHOOK_MISSING");
   requireContract(["none", "connection_id"].includes(String(webhook.strategy)), "WEBHOOK_STRATEGY_INVALID");
   if (webhook.strategy === "connection_id") stringValue(webhook.connection_id, "WEBHOOK_CONNECTION_ID_MISSING");
   const assets = normalizeSceneAssetRows(renderInput.scene_assets);
   return validateSceneAssets(story, assets);
+}
+
+function validateSoundCues(value: unknown, story: JsonObject): void {
+  const cues = arrayValue(value, "SOUND_CUES_INVALID").map((entry) => objectValue(entry, "SOUND_CUE_INVALID"));
+  requireContract(cues.length <= 12, "TOO_MANY_SOUND_CUES");
+  const scenes = new Map(
+    arrayValue(story.scenes, "SCENES_ARRAY_MISSING")
+      .map((entry) => objectValue(entry, "SCENE_OBJECT_INVALID"))
+      .map((scene) => [String(scene.scene_id), scene]),
+  );
+  const cueIds = new Set<string>();
+  for (const cue of cues) {
+    const cueId = stringValue(cue.cue_id, "SOUND_CUE_ID_MISSING");
+    requireContract(!cueIds.has(cueId), "DUPLICATE_SOUND_CUE_ID");
+    cueIds.add(cueId);
+    const sceneId = stringValue(cue.scene_id, `${cueId}: SOUND_CUE_SCENE_ID_MISSING`);
+    const scene = scenes.get(sceneId);
+    requireContract(scene !== undefined, `${cueId}: SOUND_CUE_SCENE_NOT_FOUND`);
+    const motionBeatId = stringValue(cue.motion_beat_id, `${cueId}: MOTION_BEAT_REFERENCE_MISSING`);
+    const motionBeat = arrayValue(scene.motion_beats, `${sceneId}: MOTION_BEATS_MISSING`)
+      .map((entry) => objectValue(entry, `${sceneId}: MOTION_BEAT_INVALID`))
+      .find((beat) => beat.motion_beat_id === motionBeatId);
+    requireContract(motionBeat !== undefined, `${cueId}: MOTION_BEAT_REFERENCE_INVALID`);
+    const variant = stringValue(cue.variant, `${cueId}: SOUND_VARIANT_MISSING`);
+    requireContract(SOUND_VARIANT_SET.has(variant), `${cueId}: SOUND_VARIANT_NOT_ALLOWED`);
+    const motionAction = stringValue(motionBeat.action, `${motionBeatId}: MOTION_ACTION_MISSING`);
+    requireContract(!SILENT_MOTION_ACTIONS.has(motionAction), `${cueId}: SILENT_MOTION_MUST_NOT_HAVE_SFX`);
+    requireContract(SOUND_EVENT_FOR_MOTION[motionAction] === SOUND_VARIANT_EVENT[variant as SoundVariant], `${cueId}: SOUND_DOES_NOT_MATCH_VISIBLE_ACTION`);
+    requireContract(cue.review_status === "approved", `${cueId}: SOUND_ASSET_NOT_APPROVED`);
+    requireContract(SOUND_SOURCE_TYPES.has(String(cue.source_type)), `${cueId}: SYNTHETIC_SOUND_SOURCE_FORBIDDEN`);
+    requireContract(cue.rights_confirmed === true, `${cueId}: SOUND_RIGHTS_UNCONFIRMED`);
+    requireContract(isHttpsUrl(cue.url), `${cueId}: SOUND_URL_INVALID`);
+    requireContract(typeof cue.asset_id === "string" && cue.asset_id.length > 0, `${cueId}: SOUND_ASSET_ID_MISSING`);
+    const start = numberValue(cue.start_seconds, `${cueId}: SOUND_START_INVALID`);
+    requireContract(start >= 0 && start <= numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID") - 0.05, `${cueId}: SOUND_START_OUTSIDE_SCENE`);
+    requireContract(Math.abs(start - numberValue(motionBeat.start_seconds, `${motionBeatId}: MOTION_START_INVALID`)) <= 0.15, `${cueId}: SOUND_NOT_SYNCHRONIZED_TO_MOTION`);
+    requireContract(typeof cue.volume === "number" && cue.volume >= 0.05 && cue.volume <= 0.6, `${cueId}: SOUND_VOLUME_INVALID`);
+    const declaredCount = cue.action_count;
+    const expectedCount = variant === "kiss_single_soft" || variant === "kiss_long_romantic"
+      ? 1
+      : variant === "kiss_double_soft" || variant === "paw_steps_two_soft" || variant === "stomp_pair_soft"
+      ? 2
+      : variant === "kiss_triple_playful"
+      ? 3
+      : variant === "kiss_flurry_four" || variant === "paw_steps_four_soft"
+      ? 4
+      : variant === "kiss_flurry_five"
+      ? 5
+      : null;
+    requireContract(expectedCount === null || declaredCount === expectedCount, `${cueId}: SOUND_ACTION_COUNT_MISMATCH`);
+    const motionCount = motionBeat.repeat_count === undefined ? 1 : numberValue(motionBeat.repeat_count, `${motionBeatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(declaredCount === undefined || declaredCount === motionCount, `${cueId}: SOUND_MOTION_REPEAT_COUNT_MISMATCH`);
+    requireContract(RELEASED_SOUND_ASSETS.has(String(cue.asset_id)), `${cueId}: SOUND_ASSET_NOT_IN_RELEASE_CATALOG`);
+  }
 }
 
 function speakerPosition(scene: JsonObject, speakerId: string): string {
@@ -309,48 +547,299 @@ function dialogueTiming(count: number, sceneDuration: number): Array<[number, nu
   ];
 }
 
+type BubbleMode = "speech" | "thought";
+
+function resolveBubbleMode(bubble: JsonObject): BubbleMode {
+  const explicitMode = bubble.mode ?? bubble.dialogue_mode ?? bubble.bubble_type;
+  if (explicitMode !== undefined) {
+    requireContract(explicitMode === "speech" || explicitMode === "thought", "DIALOGUE_MODE_INVALID");
+    return explicitMode;
+  }
+  // Compatibility for stories created before explicit bubble modes existed.
+  return bubble.delivery === "quiet" ? "thought" : "speech";
+}
+
+function timedDecoration(
+  id: string,
+  text: string,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  start: number,
+  duration: number,
+  settings: JsonObject,
+  zIndex: number,
+): JsonObject {
+  return {
+    id,
+    type: "text",
+    style: "001",
+    text,
+    settings,
+    position: "custom",
+    x: Math.round(x),
+    y: Math.round(y),
+    width: Math.round(width),
+    height: Math.round(height),
+    start,
+    duration,
+    "fade-in": 0.15,
+    "fade-out": 0.15,
+    cache: true,
+    "z-index": zIndex,
+  };
+}
+
+function circleDecoration(
+  id: string,
+  x: number,
+  y: number,
+  size: number,
+  fill: string,
+  start: number,
+  duration: number,
+  zIndex: number,
+): JsonObject {
+  return timedDecoration(
+    id,
+    "•",
+    x,
+    y,
+    size,
+    size,
+    start,
+    duration,
+    {
+      "font-family": "Arial",
+      "font-size": "1px",
+      color: fill,
+      "background-color": fill,
+      "text-align": "center",
+      "vertical-position": "center",
+      "horizontal-position": "center",
+      "line-height": "1",
+      "border-radius": "50%",
+    },
+    zIndex,
+  );
+}
+
+function ringDecorations(
+  id: string,
+  centerX: number,
+  centerY: number,
+  outerSize: number,
+  accent: string,
+  start: number,
+  duration: number,
+  zIndex: number,
+): JsonObject[] {
+  const innerSize = Math.max(8, outerSize - 10);
+  return [
+    circleDecoration(id + "_outline", centerX - outerSize / 2, centerY - outerSize / 2, outerSize, accent, start, duration, zIndex),
+    circleDecoration(id + "_fill", centerX - innerSize / 2, centerY - innerSize / 2, innerSize, "#FFFDF9", start, duration, zIndex + 1),
+  ];
+}
+
+function pointerCenterX(width: number, side: string): number {
+  if (side === "left") return 78;
+  if (side === "right") return width - 78;
+  return width / 2;
+}
+
+function speechTailElements(
+  id: string,
+  anchor: { x: number; y: number; width: number },
+  height: number,
+  side: string,
+  accent: string,
+  start: number,
+  duration: number,
+): JsonObject[] {
+  const centerX = anchor.x + pointerCenterX(anchor.width, side);
+  return [
+    timedDecoration(
+      id + "_tail_outline",
+      "▼",
+      centerX - 38,
+      anchor.y + height - 8,
+      76,
+      76,
+      start,
+      duration,
+      {
+        "font-family": "Arial",
+        "font-size": "72px",
+        "font-weight": "900",
+        color: accent,
+        "text-align": "center",
+        "vertical-position": "center",
+        "horizontal-position": "center",
+        "line-height": "1",
+      },
+      20,
+    ),
+    timedDecoration(
+      id + "_tail_fill",
+      "▼",
+      centerX - 29,
+      anchor.y + height - 4,
+      58,
+      58,
+      start,
+      duration,
+      {
+        "font-family": "Arial",
+        "font-size": "54px",
+        "font-weight": "900",
+        color: "#FFFDF9",
+        "text-align": "center",
+        "vertical-position": "center",
+        "horizontal-position": "center",
+        "line-height": "1",
+      },
+      21,
+    ),
+  ];
+}
+
+function thoughtCloudElements(
+  id: string,
+  anchor: { x: number; y: number; width: number },
+  height: number,
+  side: string,
+  accent: string,
+  start: number,
+  duration: number,
+): JsonObject[] {
+  const elements: JsonObject[] = [];
+  const lobes = [
+    { x: 0.10, y: -0.03, size: 0.40 },
+    { x: 0.29, y: -0.12, size: 0.52 },
+    { x: 0.50, y: -0.16, size: 0.58 },
+    { x: 0.71, y: -0.11, size: 0.50 },
+    { x: 0.90, y: -0.02, size: 0.38 },
+  ];
+  for (const [index, lobe] of lobes.entries()) {
+    const outerSize = Math.round(height * lobe.size);
+    const centerX = anchor.x + anchor.width * lobe.x;
+    const centerY = anchor.y + height * lobe.y + outerSize / 2;
+    elements.push(...ringDecorations(id + "_cloud_" + index, centerX, centerY, outerSize, accent, start, duration, 20));
+  }
+
+  const originX = anchor.x + pointerCenterX(anchor.width, side);
+  const direction = side === "left" ? -1 : side === "right" ? 1 : 0;
+  const dots = [
+    { dx: 0, dy: height + 18, size: 48 },
+    { dx: direction * 24, dy: height + 64, size: 34 },
+    { dx: direction * 40, dy: height + 102, size: 24 },
+  ];
+  for (const [index, dot] of dots.entries()) {
+    elements.push(...ringDecorations(
+      id + "_thought_dot_" + index,
+      originX + dot.dx,
+      anchor.y + dot.dy,
+      dot.size,
+      accent,
+      start,
+      duration,
+      20,
+    ));
+  }
+  return elements;
+}
+
 function buildDialogueElements(scene: JsonObject): JsonObject[] {
   const dialogue = arrayValue(scene.dialogue ?? [], "DIALOGUE_COUNT_INVALID")
     .map((value) => objectValue(value, "DIALOGUE_OBJECT_INVALID"))
     .sort((a, b) => Number(a.bubble_order) - Number(b.bubble_order));
   const timing = dialogueTiming(dialogue.length, numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID"));
-  return dialogue.map((bubble, index) => {
+  const elements: JsonObject[] = [];
+
+  for (const [index, bubble] of dialogue.entries()) {
     const anchorName = stringValue(bubble.bubble_anchor, "DIALOGUE_ANCHOR_INVALID");
     const anchor = ANCHORS[anchorName];
     requireContract(anchor !== undefined, "DIALOGUE_ANCHOR_INVALID");
     const text = stringValue(bubble.text, "DIALOGUE_TEXT_MISSING").trim();
     const speakerId = stringValue(bubble.speaker_character_id, "DIALOGUE_SPEAKER_MISSING");
-    const accent = ACCENT_COLORS[speakerId];
-    requireContract(typeof accent === "string", "DIALOGUE_SPEAKER_INVALID");
+    requireContract(typeof ACCENT_COLORS[speakerId] === "string", "DIALOGUE_SPEAKER_INVALID");
     const bubbleTiming = timing[index];
     requireContract(bubbleTiming !== undefined, "DIALOGUE_TIMING_INVALID");
     const [start, duration] = bubbleTiming;
-    return {
-      id: `${scene.scene_id}_bubble_${bubble.bubble_order}`,
-      type: "html",
-      html: bubbleHtml(text, accent, tailSide(scene, speakerId, anchorName), bubbleFontSize(text, anchor.width)),
+    const side = tailSide(scene, speakerId, anchorName);
+    const mode = resolveBubbleMode(bubble);
+    const id = String(scene.scene_id) + "_bubble_" + String(bubble.bubble_order);
+
+    const renderedWidth = Math.min(anchor.width, 640);
+    const renderedHeight = Math.round(renderedWidth * (mode === "thought" ? 720 / 900 : 520 / 900));
+    const renderedX = Math.round(anchor.x + (anchor.width - renderedWidth) / 2);
+    const renderedY = Math.round(anchor.y);
+    const horizontalInset = Math.round(renderedWidth * (mode === "thought" ? 0.11 : 0.10));
+    const textY = renderedY + Math.round(renderedHeight * (mode === "thought" ? 0.06 : 0.07));
+    const textHeight = Math.round(renderedHeight * (mode === "thought" ? 0.62 : 0.66));
+
+    elements.push({
+      id: id + "_shape",
+      type: "image",
+      src: bubbleAssetUrl(mode, side),
       position: "custom",
-      x: anchor.x,
-      y: anchor.y,
-      width: anchor.width,
-      height: bubbleHeight(text, anchor.width),
+      x: renderedX,
+      y: renderedY,
+      width: Math.round(renderedWidth),
+      height: renderedHeight,
       start,
       duration,
       "fade-in": 0.15,
       "fade-out": 0.15,
-      wait: 0.4,
       cache: true,
       "z-index": 20,
-      comment: `Renderer-added dialogue for ${speakerId}; no text exists in source image.`,
-    };
-  });
+      comment: "Approved comic_black_white_v1 " + mode + " bubble template.",
+    });
+
+    elements.push({
+      id,
+      type: "text",
+      style: "001",
+      text,
+      settings: {
+        "font-family": "Nunito",
+        "font-size": String(bubbleFontSize(text, renderedWidth) - (mode === "thought" ? 2 : 0)) + "px",
+        "font-weight": "800",
+        color: "#111111",
+        "background-color": "rgba(255,255,255,0)",
+        "text-align": "center",
+        "vertical-position": "center",
+        "horizontal-position": "center",
+        "line-height": "1.12",
+        margin: "8px 12px",
+        border: "0px solid transparent",
+        "border-radius": "0px",
+        "box-shadow": "none",
+      },
+      position: "custom",
+      x: renderedX + horizontalInset,
+      y: textY,
+      width: Math.round(renderedWidth - horizontalInset * 2),
+      height: textHeight,
+      start,
+      duration,
+      "fade-in": 0.15,
+      "fade-out": 0.15,
+      cache: true,
+      "z-index": 22,
+      comment: mode + " bubble text for " + speakerId + "; shape is the approved black-and-white template.",
+    });
+  }
+
+  return elements;
 }
 
 function primaryImageElement(scene: JsonObject, asset: JsonObject): JsonObject {
   const element: JsonObject = {
     id: `${scene.scene_id}_primary_image`,
     type: "image",
-    src: asset.primary_image_url,
+    src: cacheBustedAssetUrl(asset.primary_image_url),
     duration: -2,
     resize: "cover",
     cache: true,
@@ -391,6 +880,65 @@ function primaryImageElement(scene: JsonObject, asset: JsonObject): JsonObject {
   return element;
 }
 
+function spriteBackgroundElement(renderInput: JsonObject, scene: JsonObject): JsonObject {
+  const spriteMotion = objectValue(renderInput.sprite_motion, "SPRITE_MOTION_INVALID");
+  const backgroundByScene = objectValue(spriteMotion.background_by_scene, "SPRITE_BACKGROUND_MAP_MISSING");
+  const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+  const background = String(backgroundByScene[sceneId]);
+  requireContract(BACKGROUND_PLATES.has(background), `${sceneId}: SPRITE_BACKGROUND_INVALID`);
+  return {
+    id: `${sceneId}_background_plate`,
+    type: "image",
+    src: `${BACKGROUND_ASSET_ROOT}/${background}.png?v=${TEMPLATE_VERSION}`,
+    duration: -2,
+    resize: "cover",
+    cache: true,
+    "z-index": 0,
+    comment: `Character-free motion/v2 background plate ${background}.`,
+  };
+}
+
+function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): JsonObject[] {
+  const spriteMotion = objectValue(renderInput.sprite_motion, "SPRITE_MOTION_INVALID");
+  const sequenceByScene = objectValue(spriteMotion.sequence_by_scene, "SPRITE_SEQUENCE_MAP_MISSING");
+  const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+  const sequence = String(sequenceByScene[sceneId]);
+  const spriteFile = SPRITE_FILES[sequence];
+  requireContract(typeof spriteFile === "string", `${sceneId}: SPRITE_FILE_INVALID`);
+  const sceneDuration = numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID");
+  const geometry = sequence === "moki_walk"
+    ? { x: -300, y: 1000, width: 500, height: 500 }
+    : sequence === "luma_idle" || sequence === "luma_wait_wave"
+    ? { x: 290, y: 1020, width: 500, height: 500 }
+    : { x: 120, y: 900, width: 840, height: 840 };
+  const element: JsonObject = {
+    id: `${sceneId}_${sequence}`,
+    type: "video",
+    src: `${ANIMATION_ASSET_ROOT}/${spriteFile}?v=${TEMPLATE_VERSION}`,
+    position: "custom",
+    ...geometry,
+    duration: round3(sceneDuration),
+    loop: -1,
+    volume: 0,
+    muted: true,
+    "chroma-key": {
+      color: "#00B140",
+      similarity: 0.18,
+      blend: 0.06,
+    },
+    cache: false,
+    "z-index": 5,
+    comment: "Approved looping planar character-motion layer from motion/v4.",
+  };
+  if (sequence === "moki_walk") {
+    element.keyframes = [
+      { time: 0, x: -300, y: 995, easing: "linear" },
+      { time: round3(sceneDuration), x: 900, y: 995, easing: "linear" },
+    ];
+  }
+  return [element];
+}
+
 function buildVisualElements(scene: JsonObject, asset: JsonObject, isFinalScene: boolean): JsonObject[] {
   const motion = objectValue(scene.motion, "MOTION_MISSING");
   const motionType = String(motion.type);
@@ -404,7 +952,7 @@ function buildVisualElements(scene: JsonObject, asset: JsonObject, isFinalScene:
     const alternate: JsonObject = {
       id: `${scene.scene_id}_alternate_image`,
       type: "image",
-      src: asset.alternate_image_url,
+      src: cacheBustedAssetUrl(asset.alternate_image_url),
       start: switchTime,
       duration: round3(sceneDuration - switchTime),
       resize: "cover",
@@ -425,7 +973,7 @@ function buildVisualElements(scene: JsonObject, asset: JsonObject, isFinalScene:
     elements.push({
       id: `${scene.scene_id}_environment_overlay`,
       type: "image",
-      src: asset.environment_overlay_url,
+      src: cacheBustedAssetUrl(asset.environment_overlay_url),
       duration: -2,
       resize: "cover",
       "fade-in": 0.2,
@@ -461,6 +1009,26 @@ function buildAudioElement(audio: JsonObject): JsonObject | null {
   };
 }
 
+function soundCuesForScene(renderInput: JsonObject, sceneId: string): JsonObject[] {
+  return arrayValue(renderInput.sound_cues ?? [], "SOUND_CUES_INVALID")
+    .map((entry) => objectValue(entry, "SOUND_CUE_INVALID"))
+    .filter((cue) => cue.scene_id === sceneId)
+    .sort((left, right) => Number(left.start_seconds) - Number(right.start_seconds));
+}
+
+function buildSceneSoundElements(renderInput: JsonObject, scene: JsonObject): JsonObject[] {
+  const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+  return soundCuesForScene(renderInput, sceneId).map((cue) => ({
+    id: `${sceneId}_sfx_${cue.cue_id}`,
+    type: "audio",
+    src: cue.url,
+    start: round3(numberValue(cue.start_seconds, "SOUND_START_INVALID")),
+    volume: cue.volume,
+    cache: true,
+    comment: `Human-approved ${cue.source_type} ${cue.variant}; asset ${cue.asset_id}; actions ${cue.action_count ?? 1}`,
+  }));
+}
+
 function buildExports(webhook: JsonObject): JsonObject[] | null {
   if (webhook.strategy === "none") return null;
   return [{ destinations: [{ id: webhook.connection_id }] }];
@@ -482,8 +1050,11 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
       "background-color": BACKGROUND_COLOR,
       cache: objectValue(renderInput.render_options, "RENDER_OPTIONS_MISSING").cache,
       elements: [
-        ...buildVisualElements(scene, asset, index === storyScenes.length - 1),
+        ...(objectValue(renderInput.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID").enabled
+          ? [spriteBackgroundElement(renderInput, scene), ...buildSpriteMotionElements(renderInput, scene)]
+          : buildVisualElements(scene, asset, index === storyScenes.length - 1)),
         ...buildDialogueElements(scene),
+        ...buildSceneSoundElements(renderInput, scene),
       ],
     };
     const transition = buildTransition(scene, index === storyScenes.length - 1);
@@ -509,6 +1080,30 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
       scene_count: story.scene_count,
       expected_storage_bucket: "renders-public",
       expected_storage_path: `${storyId}/${renderInput.render_job_id}.mp4`,
+      content_mode: story.content_mode ?? "evergreen",
+      trend_id: story.trend_id ?? null,
+      trend_score: story.trend_score ?? null,
+      music_mode: objectValue(renderInput.background_audio, "BACKGROUND_AUDIO_MISSING").music_mode ?? "ORIGINAL_SAFE",
+      sound_library_version: SOUND_LIBRARY_VERSION,
+      legacy_sound_library_status: LEGACY_SOUND_LIBRARY_STATUS,
+      sound_cues: arrayValue(renderInput.sound_cues ?? [], "SOUND_CUES_INVALID").map((entry) => {
+        const cue = objectValue(entry, "SOUND_CUE_INVALID");
+        return {
+          cue_id: cue.cue_id,
+          scene_id: cue.scene_id,
+          motion_beat_id: cue.motion_beat_id,
+          variant: cue.variant,
+          action_count: cue.action_count ?? 1,
+          source_type: cue.source_type,
+          review_status: cue.review_status,
+        };
+      }),
+      sprite_motion: renderInput.sprite_motion ?? { enabled: false },
+      motion_contract: {
+        mode: objectValue(renderInput.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID").enabled ? "planar_layered_chroma_motion_v4" : "continuous_simple_motion",
+        minimum_scene_coverage: 0.7,
+        sfx_sync_tolerance_seconds: 0.15,
+      },
     },
     scenes,
   };
@@ -561,9 +1156,11 @@ export async function prepareRenderPayload(request: JsonObject): Promise<JsonObj
     story_record_status: request.story_record_status ?? "assets_ready",
     story,
     scene_assets: normalizeSceneAssetRows(request.scene_assets ?? request.scene_asset_rows),
-    background_audio: request.background_audio ?? { enabled: false },
+    background_audio: request.background_audio ?? { enabled: false, music_mode: "ORIGINAL_SAFE" },
+    sound_cues: request.sound_cues ?? [],
     webhook: request.webhook ?? { strategy: "none" },
     render_options: request.render_options ?? { quality: "high", cache: true, dialogue_mode: "speech_bubbles_only" },
+    sprite_motion: request.sprite_motion ?? { enabled: false },
   };
   const movie = buildMoviePayload(renderInput);
   return {

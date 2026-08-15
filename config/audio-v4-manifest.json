@@ -1,0 +1,41 @@
+{
+  "library_version": "moki_luma_audio_v4",
+  "license_policy": "CC0_only",
+  "assets": [
+    {
+      "file": "foley/kiss-soft.mp3",
+      "role": "foley",
+      "expected_event": "soft kiss contact",
+      "source_url": "https://freesound.org/people/Sheyvan/sounds/486626/",
+      "license": "CC0"
+    },
+    {
+      "file": "foley/door-open-close.mp3",
+      "role": "foley",
+      "expected_event": "interior door open and close",
+      "source_url": "https://freesound.org/s/457042/",
+      "license": "CC0"
+    },
+    {
+      "file": "foley/clothing-rustle.mp3",
+      "role": "foley",
+      "expected_event": "clothing or fabric rustle",
+      "source_url": "https://freesound.org/s/128233/",
+      "license": "CC0"
+    },
+    {
+      "file": "foley/blanket-movement.mp3",
+      "role": "foley",
+      "expected_event": "blanket movement",
+      "source_url": "https://freesound.org/s/320144/",
+      "license": "CC0"
+    },
+    {
+      "file": "music/soft-lofi-piano-cc0.mp3",
+      "role": "music",
+      "expected_event": "soft warm looping background music",
+      "source_url": "https://freesound.org/people/holizna/sounds/629176/",
+      "license": "CC0"
+    }
+  ]
+}
