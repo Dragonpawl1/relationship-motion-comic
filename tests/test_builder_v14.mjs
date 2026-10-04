@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { prepareRenderPayload, SEQUENCE_GEOMETRY, TEMPLATE_VERSION, validateSequenceGeometry } from "../edge_v12/builder.ts";
+import { prepareRenderPayload, SEQUENCE_GEOMETRY, TEMPLATE_VERSION, validateSequenceGeometry } from "../supabase/functions/build-render-payload/builder.ts";
 
 const references = ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"];
 const character = (id, visual_presence) => ({

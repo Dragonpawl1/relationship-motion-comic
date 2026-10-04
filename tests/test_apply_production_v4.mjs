@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import { prepareRenderPayload } from "../edge_v12/builder.ts";
+import { prepareRenderPayload } from "../supabase/functions/build-render-payload/builder.ts";
 
 let handler;
 globalThis.Deno = {
   env: { get: (name) => name === "SUPABASE_SERVICE_ROLE_KEY" ? "test-service-key" : undefined },
   serve: (candidate) => { handler = candidate; },
 };
-await import("../edge_apply_v4/index.ts");
+await import("../supabase/functions/apply-production-v4/index.ts");
 assert.equal(typeof handler, "function");
 
 const references = ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"];
