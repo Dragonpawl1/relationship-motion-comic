@@ -1,86 +1,153 @@
-import { buildMoviePayload, prepareRenderPayload, RenderContractError, stableUuid } from "./builder.ts";
+import {
+  prepareRenderPayload,
+  RenderContractError,
+  SEQUENCE_GEOMETRY,
+  TEMPLATE_VERSION,
+  validateSequenceGeometry,
+} from "./builder.ts";
 
-function assertEquals(actual: unknown, expected: unknown): void {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`ASSERT_EQUALS_FAILED: ${JSON.stringify(actual)} !== ${JSON.stringify(expected)}`);
-  }
+function assert(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new Error(`ASSERT_FAILED: ${message}`);
 }
 
-async function assertRejects(
-  action: () => Promise<unknown>,
-  errorName: string,
-  message: string,
-): Promise<void> {
+async function assertRejectsMessage(action: () => Promise<unknown>, message: string): Promise<void> {
   try {
     await action();
   } catch (error) {
-    if (error instanceof Error && error.name === errorName && error.message === message) return;
+    if (error instanceof RenderContractError && error.message === message) return;
     throw error;
   }
   throw new Error(`ASSERT_REJECTS_FAILED: ${message}`);
 }
 
-const fixture = JSON.parse(await Deno.readTextFile(new URL("../../../examples/render-input-waiting-by-the-door.json", import.meta.url)));
-
-Deno.test("edge builder preserves the canonical WP08 payload", async () => {
-  const movie = buildMoviePayload(structuredClone(fixture));
-  const scenes = movie.scenes as Array<{ elements: Array<Record<string, unknown>> }>;
-  const clientData = movie["client-data"] as Record<string, unknown>;
-  assertEquals(movie.width, 1080);
-  assertEquals(movie.height, 1920);
-  assertEquals(scenes.length, 4);
-  assertEquals(scenes[0]?.elements[1]?.type, "html");
-  assertEquals(scenes[2]?.elements[1]?.src, fixture.scene_assets[2].alternate_image_url);
-  assertEquals(clientData.expected_storage_path, `${fixture.story.story_id}/${fixture.render_job_id}.mp4`);
+const references = ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"];
+const character = (id: string, visualPresence: string) => ({
+  character_id: id,
+  visual_presence: visualPresence,
+  screen_position: id === "cat_moki_01" ? "left" : "right",
+  pose: "standing",
+  expression: "soft_smile",
+  gaze_target: id === "cat_moki_01" ? "luma" : "moki",
+});
+const scene = (number: number, fn: string, action: string) => ({
+  scene_id: `scene_${number}`,
+  scene_number: number,
+  function: fn,
+  duration_seconds: 4,
+  canonical_reference_ids: references,
+  characters: [
+    character("cat_moki_01", number === 2 ? "off_screen" : "on_screen"),
+    character("fox_luma_01", number === 1 ? "off_screen" : "on_screen"),
+  ],
+  dialogue: [{
+    speaker_character_id: number === 2 ? "fox_luma_01" : "cat_moki_01",
+    text: "Home is better together.",
+    delivery: "warm",
+    mode: "speech",
+    bubble_anchor: number === 2 ? "upper_right" : "upper_left",
+    bubble_order: 1,
+  }],
+  motion: { type: "static_hold", direction: "none", intensity: "very_subtle" },
+  transition_out: number === 3 ? "fade" : "crossfade",
+  action,
 });
 
-Deno.test("runtime preparation is deterministic and blocks public visibility", async () => {
-  const request = {
-    story_record_status: "assets_ready",
-    story: fixture.story,
-    scene_assets: fixture.scene_assets,
-    development_visibility: "manual_review_without_publishing"
-  };
+const story = {
+  schema_version: "1.0",
+  story_id: "story_builder_v20_test",
+  status: "generated",
+  language: "en",
+  positive_ending: true,
+  scene_count: 3,
+  duration_seconds: 12,
+  content_mode: "evergreen",
+  canonical_system: {
+    style_id: "plain_chubby_comic_v2",
+    character_ids: ["cat_moki_01", "fox_luma_01"],
+    reference_ids: references,
+    character_freeze: "active",
+  },
+  production_constraints: {
+    width_px: 1080,
+    height_px: 1920,
+    aspect_ratio: "9:16",
+    embedded_text_forbidden: true,
+  },
+  scenes: [scene(1, "setup", "walk_cycle"), scene(2, "turn", "foot_tap"), scene(3, "resolution", "hug_squeeze")],
+};
+
+const request = {
+  story,
+  story_record_status: "assets_ready",
+  scene_assets: [],
+  development_visibility: "manual_review_without_publishing",
+  render_revision: 20,
+  background_audio: {
+    enabled: true,
+    music_mode: "ORIGINAL_SAFE",
+    asset_id: "music:v5:soft-lofi-piano-mastered-cc0",
+    asset_status: "approved",
+    storage_bucket: "audio-public",
+    url: "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/audio-public/music/v5/soft-lofi-piano-mastered-cc0.mp3",
+    volume: 0.12,
+    rights_confirmed: true,
+  },
+  sprite_motion: {
+    enabled: true,
+    mode: "planar_layered_v4",
+    background_mode: "scene_plate_v2",
+    sequence_by_scene: { scene_1: "moki_walk", scene_2: "luma_wait_wave", scene_3: "couple_hug" },
+    background_by_scene: { scene_1: "apartment_entrance", scene_2: "apartment_entrance", scene_3: "living_room" },
+  },
+  sound_cues: [],
+  webhook: { strategy: "none" },
+};
+
+Deno.test("v20 builder emits the fixed 12-second 30-fps contract", async () => {
+  const result = await prepareRenderPayload(structuredClone(request));
+  const movie = result.movie as Record<string, unknown>;
+  const scenes = movie.scenes as Array<Record<string, unknown>>;
+  assert(result.ok === true, "result is successful");
+  assert(result.template_version === TEMPLATE_VERSION, "template version matches");
+  assert(movie.width === 1080 && movie.height === 1920 && movie.fps === 30, "canvas and fps are fixed");
+  assert(scenes.length === 3, "exactly three scenes");
+  for (const rendered of scenes) {
+    assert(rendered.duration === 4, "each scene lasts four seconds");
+    const elements = rendered.elements as Array<Record<string, unknown>>;
+    const motion = elements.filter((entry) => entry.type === "video" && entry["z-index"] === 5);
+    const bubbles = elements.filter((entry) => /^scene_\d+_bubble_\d+$/.test(String(entry.id ?? "")));
+    assert(motion.length === 1 && String(motion[0].src).includes("/motion/v6/"), "one v6 motion layer");
+    assert(motion[0].volume === 0 && motion[0].loop === undefined, "motion is muted and single-play");
+    assert(bubbles.length === 1 && String(bubbles[0].html).includes("speech-v4"), "one anchored speech bubble");
+  }
+});
+
+Deno.test("v20 builder rejects unsafe geometry, visibility, motion, and speakers", async () => {
+  const originalX = SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x;
+  SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x = 0;
+  try {
+    validateSequenceGeometry("moki_walk");
+    throw new Error("unsafe geometry accepted");
+  } catch (error) {
+    assert(error instanceof RenderContractError && error.message.includes("CHARACTER_OUT_OF_SAFE_FRAME"), "unsafe geometry rejected");
+  } finally {
+    SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x = originalX;
+  }
+  await assertRejectsMessage(
+    () => prepareRenderPayload({ ...structuredClone(request), development_visibility: "unlisted" }),
+    "PUBLIC_VISIBILITY_FORBIDDEN",
+  );
+  const mismatched = structuredClone(request);
+  mismatched.sprite_motion.sequence_by_scene.scene_1 = "luma_wait_wave";
+  await assertRejectsMessage(() => prepareRenderPayload(mismatched), "scene_1: MOTION_ACTION_MISMATCH");
+  const wrongSpeaker = structuredClone(request);
+  wrongSpeaker.story.scenes[0].dialogue[0].speaker_character_id = "fox_luma_01";
+  await assertRejectsMessage(() => prepareRenderPayload(wrongSpeaker), "DIALOGUE_SPEAKER_NOT_ON_SCREEN");
+});
+
+Deno.test("v20 runtime preparation is deterministic", async () => {
   const first = await prepareRenderPayload(structuredClone(request));
   const second = await prepareRenderPayload(structuredClone(request));
-  assertEquals(first.render_job_id, second.render_job_id);
-  assertEquals(first.render_request_hash, second.render_request_hash);
-  assertEquals((first.movie as Record<string, unknown>).id, first.render_job_id);
-  assertEquals(first.render_operation_request_id, await stableUuid(`render_operation:${first.render_idempotency_key}`));
-  await assertRejects(
-    () => prepareRenderPayload({ ...request, development_visibility: "public" }),
-    RenderContractError.name,
-    "PUBLIC_VISIBILITY_FORBIDDEN"
-  );
-});
-
-Deno.test("runtime preparation accepts nested Supabase join rows only when approved", async () => {
-  const rows = fixture.scene_assets.map((asset: Record<string, unknown>) => ({
-    asset_id: asset.asset_id,
-    role: "primary_scene_image",
-    validation_status: "passed",
-    is_selected: true,
-    scenes: { scene_id: asset.scene_id },
-    assets: {
-      asset_id: asset.asset_id,
-      status: asset.asset_status,
-      storage_bucket: asset.storage_bucket,
-      public_url: asset.primary_image_url,
-      alternate_image_url: asset.alternate_image_url,
-      environment_overlay_url: asset.environment_overlay_url
-    }
-  }));
-  const result = await prepareRenderPayload({
-    story_record_status: "assets_ready",
-    story: fixture.story,
-    scene_asset_rows: rows,
-    development_visibility: "private"
-  });
-  assertEquals((result.movie as { scenes: unknown[] }).scenes.length, 4);
-  rows[0].is_selected = false;
-  await assertRejects(
-    () => prepareRenderPayload({ story: fixture.story, scene_asset_rows: rows }),
-    RenderContractError.name,
-    "SCENE_ASSET_NOT_SELECTED"
-  );
+  assert(first.render_job_id === second.render_job_id, "render job id is deterministic");
+  assert(first.render_request_hash === second.render_request_hash, "request hash is deterministic");
 });
