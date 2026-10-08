@@ -56,8 +56,8 @@ const request = {
     music_mode: "ORIGINAL_SAFE",
     asset_id: "music:v5:soft-lofi-piano-mastered-cc0",
     asset_status: "approved",
-    storage_bucket: "audio-public",
-    url: "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/audio-public/music/v5/soft-lofi-piano-mastered-cc0.mp3",
+    storage_bucket: "audio-private",
+    storage_path: "music/v5/soft-lofi-piano-mastered-cc0.mp3",
     volume: 0.12,
     rights_confirmed: true,
   },
@@ -72,7 +72,10 @@ const request = {
   webhook: { strategy: "none" },
 };
 
-const result = await prepareRenderPayload(request);
+const testSigner = async (bucket, path) =>
+  `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/${bucket}/${path}?token=test`;
+
+const result = await prepareRenderPayload(request, testSigner);
 assert.equal(result.ok, true);
 assert.equal(result.template_version, TEMPLATE_VERSION);
 assert.equal(result.movie.width, 1080);
@@ -121,16 +124,16 @@ assert.throws(() => validateSequenceGeometry("moki_walk"), /INVALID_ANCHOR/);
 SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.anchor_x = originalAnchor;
 
 await assert.rejects(
-  prepareRenderPayload({ ...request, development_visibility: "unlisted" }),
+  prepareRenderPayload({ ...request, development_visibility: "unlisted" }, testSigner),
   /PUBLIC_VISIBILITY_FORBIDDEN/,
 );
 
 const mismatchedMotion = structuredClone(request);
 mismatchedMotion.sprite_motion.sequence_by_scene.scene_1 = "luma_wait_wave";
-await assert.rejects(prepareRenderPayload(mismatchedMotion), /scene_1: MOTION_ACTION_MISMATCH/);
+await assert.rejects(prepareRenderPayload(mismatchedMotion, testSigner), /scene_1: MOTION_ACTION_MISMATCH/);
 
 const wrongSpeaker = structuredClone(request);
 wrongSpeaker.story.scenes[0].dialogue[0].speaker_character_id = "fox_luma_01";
-await assert.rejects(prepareRenderPayload(wrongSpeaker), /DIALOGUE_SPEAKER_NOT_ON_SCREEN/);
+await assert.rejects(prepareRenderPayload(wrongSpeaker, testSigner), /DIALOGUE_SPEAKER_NOT_ON_SCREEN/);
 
-console.log("builder-v20 geometry/30fps: PASS");
+console.log("builder-v21 geometry/30fps/private-assets: PASS");

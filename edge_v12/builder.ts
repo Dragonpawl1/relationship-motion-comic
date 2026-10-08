@@ -1,11 +1,11 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v20_geometry_30fps";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v21_private_assets";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
 export const OUTPUT_FPS = 30;
 
-const ANIMATION_ASSET_ROOT =
-  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/motion/v6";
+const PRIVATE_ASSET_SCHEME = "supabase-private://";
+const ANIMATION_ASSET_ROOT = `${PRIVATE_ASSET_SCHEME}assets-private/motion/v6`;
 const BACKGROUND_ASSET_ROOT =
   "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/motion/v2/backgrounds";
 const SPRITE_SEQUENCES = new Set([
@@ -538,8 +538,8 @@ function validateRenderInput(renderInput: JsonObject): Map<string, JsonObject> {
   if (audio.enabled) {
     requireContract(musicMode !== "PLATFORM_TREND", "PLATFORM_TREND_AUDIO_MUST_BE_ADDED_IN_APP");
     requireContract(audio.asset_status === "approved", "BACKGROUND_AUDIO_NOT_APPROVED");
-    requireContract(audio.storage_bucket === "audio-public", "BACKGROUND_AUDIO_BUCKET_INVALID");
-    requireContract(isHttpsUrl(audio.url), "BACKGROUND_AUDIO_URL_INVALID");
+    requireContract(audio.storage_bucket === "audio-private", "BACKGROUND_AUDIO_BUCKET_INVALID");
+    requireContract(typeof audio.storage_path === "string" && audio.storage_path.startsWith("music/v5/"), "BACKGROUND_AUDIO_PATH_INVALID");
     requireContract(typeof audio.volume === "number" && audio.volume >= 0 && audio.volume <= 0.25, "BACKGROUND_AUDIO_VOLUME_INVALID");
     requireContract(audio.rights_confirmed === true, "BACKGROUND_AUDIO_RIGHTS_UNCONFIRMED");
   }
@@ -1125,7 +1125,7 @@ function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): 
   const element: JsonObject = {
     id: `${sceneId}_${sequence}`,
     type: "video",
-    src: `${ANIMATION_ASSET_ROOT}/${spriteFile}?v=${TEMPLATE_VERSION}`,
+    src: `${ANIMATION_ASSET_ROOT}/${spriteFile}`,
     position: "custom",
     ...layer,
     duration: round3(sceneDuration),
@@ -1209,7 +1209,7 @@ function buildAudioElement(audio: JsonObject): JsonObject | null {
   return {
     id: "background_audio",
     type: "audio",
-    src: audio.url,
+    src: `${PRIVATE_ASSET_SCHEME}${audio.storage_bucket}/${audio.storage_path}`,
     duration: -2,
     loop: -1,
     // The user-approved quiet mix maps the stored 0.12 control value to 0.8x.
@@ -1349,7 +1349,34 @@ export async function stableUuid(seed: string): Promise<string> {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-export async function prepareRenderPayload(request: JsonObject): Promise<JsonObject> {
+export type PrivateAssetSigner = (bucket: string, path: string, expiresInSeconds: number) => Promise<string>;
+
+async function signPrivateAssetReferences(value: unknown, signer: PrivateAssetSigner): Promise<void> {
+  if (Array.isArray(value)) {
+    for (const item of value) await signPrivateAssetReferences(item, signer);
+    return;
+  }
+  if (value === null || typeof value !== "object") return;
+  const record = value as JsonObject;
+  for (const [key, entry] of Object.entries(record)) {
+    if (key === "src" && typeof entry === "string" && entry.startsWith(PRIVATE_ASSET_SCHEME)) {
+      const identity = entry.slice(PRIVATE_ASSET_SCHEME.length);
+      const separator = identity.indexOf("/");
+      requireContract(separator > 0, "PRIVATE_ASSET_IDENTITY_INVALID");
+      const bucket = identity.slice(0, separator);
+      const path = identity.slice(separator + 1);
+      requireContract(["assets-private", "audio-private"].includes(bucket), "PRIVATE_ASSET_BUCKET_INVALID");
+      requireContract(path.length > 0 && !path.includes(".."), "PRIVATE_ASSET_PATH_INVALID");
+      const signedUrl = await signer(bucket, path, 3600);
+      requireContract(isHttpsUrl(signedUrl), "PRIVATE_ASSET_SIGNING_FAILED");
+      record[key] = signedUrl;
+    } else {
+      await signPrivateAssetReferences(entry, signer);
+    }
+  }
+}
+
+export async function prepareRenderPayload(request: JsonObject, privateAssetSigner?: PrivateAssetSigner): Promise<JsonObject> {
   const sourceStory = objectValue(request.story, "STORY_OBJECT_MISSING");
   const spriteMotion = objectValue(request.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID");
   const story = spriteMotion.enabled ? structuredClone(sourceStory) : sourceStory;
@@ -1400,6 +1427,9 @@ export async function prepareRenderPayload(request: JsonObject): Promise<JsonObj
     sprite_motion: spriteMotion,
   };
   const movie = buildMoviePayload(renderInput);
+  const renderRequestHash = await sha256Hex(stableStringify(movie));
+  requireContract(typeof privateAssetSigner === "function", "PRIVATE_ASSET_SIGNER_REQUIRED");
+  await signPrivateAssetReferences(movie, privateAssetSigner);
   return {
     ok: true,
     development_visibility: visibility,
@@ -1408,7 +1438,7 @@ export async function prepareRenderPayload(request: JsonObject): Promise<JsonObj
     render_idempotency_key: renderIdempotencyKey,
     render_revision: revision,
     template_version: TEMPLATE_VERSION,
-    render_request_hash: await sha256Hex(stableStringify(movie)),
+    render_request_hash: renderRequestHash,
     render_input: renderInput,
     movie,
   };

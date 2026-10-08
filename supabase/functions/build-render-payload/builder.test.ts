@@ -87,8 +87,8 @@ const request = {
     music_mode: "ORIGINAL_SAFE",
     asset_id: "music:v5:soft-lofi-piano-mastered-cc0",
     asset_status: "approved",
-    storage_bucket: "audio-public",
-    url: "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/audio-public/music/v5/soft-lofi-piano-mastered-cc0.mp3",
+    storage_bucket: "audio-private",
+    storage_path: "music/v5/soft-lofi-piano-mastered-cc0.mp3",
     volume: 0.12,
     rights_confirmed: true,
   },
@@ -103,8 +103,11 @@ const request = {
   webhook: { strategy: "none" },
 };
 
-Deno.test("v20 builder emits the fixed 12-second 30-fps contract", async () => {
-  const result = await prepareRenderPayload(structuredClone(request));
+const testSigner = async (bucket: string, path: string): Promise<string> =>
+  `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/${bucket}/${path}?token=test`;
+
+Deno.test("v21 builder emits the fixed 12-second 30-fps private-asset contract", async () => {
+  const result = await prepareRenderPayload(structuredClone(request), testSigner);
   const movie = result.movie as Record<string, unknown>;
   const scenes = movie.scenes as Array<Record<string, unknown>>;
   assert(result.ok === true, "result is successful");
@@ -122,7 +125,7 @@ Deno.test("v20 builder emits the fixed 12-second 30-fps contract", async () => {
   }
 });
 
-Deno.test("v20 builder rejects unsafe geometry, visibility, motion, and speakers", async () => {
+Deno.test("v21 builder rejects unsafe geometry, visibility, motion, and speakers", async () => {
   const originalX = SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x;
   SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x = 0;
   try {
@@ -134,20 +137,20 @@ Deno.test("v20 builder rejects unsafe geometry, visibility, motion, and speakers
     SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x = originalX;
   }
   await assertRejectsMessage(
-    () => prepareRenderPayload({ ...structuredClone(request), development_visibility: "unlisted" }),
+    () => prepareRenderPayload({ ...structuredClone(request), development_visibility: "unlisted" }, testSigner),
     "PUBLIC_VISIBILITY_FORBIDDEN",
   );
   const mismatched = structuredClone(request);
   mismatched.sprite_motion.sequence_by_scene.scene_1 = "luma_wait_wave";
-  await assertRejectsMessage(() => prepareRenderPayload(mismatched), "scene_1: MOTION_ACTION_MISMATCH");
+  await assertRejectsMessage(() => prepareRenderPayload(mismatched, testSigner), "scene_1: MOTION_ACTION_MISMATCH");
   const wrongSpeaker = structuredClone(request);
   wrongSpeaker.story.scenes[0].dialogue[0].speaker_character_id = "fox_luma_01";
-  await assertRejectsMessage(() => prepareRenderPayload(wrongSpeaker), "DIALOGUE_SPEAKER_NOT_ON_SCREEN");
+  await assertRejectsMessage(() => prepareRenderPayload(wrongSpeaker, testSigner), "DIALOGUE_SPEAKER_NOT_ON_SCREEN");
 });
 
-Deno.test("v20 runtime preparation is deterministic", async () => {
-  const first = await prepareRenderPayload(structuredClone(request));
-  const second = await prepareRenderPayload(structuredClone(request));
+Deno.test("v21 runtime preparation is deterministic", async () => {
+  const first = await prepareRenderPayload(structuredClone(request), testSigner);
+  const second = await prepareRenderPayload(structuredClone(request), testSigner);
   assert(first.render_job_id === second.render_job_id, "render job id is deterministic");
   assert(first.render_request_hash === second.render_request_hash, "request hash is deterministic");
 });

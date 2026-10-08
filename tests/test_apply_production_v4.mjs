@@ -31,13 +31,16 @@ const story = {
   production_constraints: { width_px: 1080, height_px: 1920, aspect_ratio: "9:16", embedded_text_forbidden: true },
   scenes: [scene(1, "setup", "walk_cycle"), scene(2, "turn", "foot_tap"), scene(3, "resolution", "hug_squeeze")],
 };
+const testSigner = async (bucket, path) =>
+  `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/${bucket}/${path}?token=test`;
+
 const base = await prepareRenderPayload({
   story, story_record_status: "assets_ready", development_visibility: "manual_review_without_publishing", render_revision: 8,
   scene_assets: [],
-  background_audio: { enabled: true, music_mode: "ORIGINAL_SAFE", asset_id: "music-v5", asset_status: "approved", storage_bucket: "audio-public", url: "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/audio-public/music/v5/soft-lofi-piano-mastered-cc0.mp3", volume: 0.12, rights_confirmed: true },
+  background_audio: { enabled: true, music_mode: "ORIGINAL_SAFE", asset_id: "music-v5", asset_status: "approved", storage_bucket: "audio-private", storage_path: "music/v5/soft-lofi-piano-mastered-cc0.mp3", volume: 0.12, rights_confirmed: true },
   sprite_motion: { enabled: true, mode: "planar_layered_v4", background_mode: "scene_plate_v2", sequence_by_scene: { scene_1: "moki_walk", scene_2: "luma_wait_wave", scene_3: "couple_hug" }, background_by_scene: { scene_1: "apartment_entrance", scene_2: "apartment_entrance", scene_3: "living_room" } },
   sound_cues: [], webhook: { strategy: "none" },
-});
+}, testSigner);
 const qa = [1, 2, 3].map((pass) => ({ pass_number: pass, result: "pass", semantic_match: true, realism: true, timing: true, clean_audio: true, mix_compatible: true }));
 const effects = [
   { number: 1, key: "walking_soft", file: "walking-soft.mp3" },
@@ -48,7 +51,7 @@ const effects = [
   event_id: `test_foley_event_${index + 1}`,
   scene_id: `scene_${number}`,
   sfx_key: key,
-  url: `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/audio-public/foley/v4/${file}`,
+  url: `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/audio-private/foley/v4/${file}?token=test`,
   start_seconds: 0.2,
   duration_seconds: 1,
   volume: ({ walking_soft: 0.24, waiting_foot_tap_soft: 0.16, clothing_rustle: 0.14, hug_fabric_soft: 0.18 })[key],
@@ -61,7 +64,7 @@ const invoke = async (body) => {
   return { status: response.status, body: await response.json() };
 };
 
-const contract = { contract_version: "7.0", production_contract: "normalized_geometry_30fps_mastered_audio_v7" };
+const contract = { contract_version: "8.0", production_contract: "normalized_geometry_30fps_private_assets_v8" };
 const accepted = await invoke({ ...contract, base_movie: base.movie, sound_effects: effects });
 assert.equal(accepted.status, 200);
 assert.equal(accepted.body.ok, true);
@@ -114,4 +117,4 @@ const invalidTarget = await invoke({ ...contract, base_movie: invalidTargetMovie
 assert.equal(invalidTarget.status, 422);
 assert.equal(invalidTarget.body.error_code, "scene_1: BUBBLE_TARGET_INVALID");
 
-console.log("apply-production-v7 geometry/30fps/mastered-audio: PASS");
+console.log("apply-production-v8 geometry/30fps/private-assets: PASS");

@@ -24,4 +24,4 @@ awk -v value="$duration" 'BEGIN { exit !(value >= 11.999 && value <= 12.001) }'
 awk -v value="$lufs" 'BEGIN { exit !(value >= -17 && value <= -15) }'
 awk -v value="$true_peak" 'BEGIN { exit !(value <= -1) }'
 
-printf 'audio-v7 mix: PASS (duration=%ss, integrated=%s LUFS, true_peak=%s dBTP)\n' "$duration" "$lufs" "$true_peak"
+printf 'audio-v8 private-asset mix: PASS (duration=%ss, integrated=%s LUFS, true_peak=%s dBTP)\n' "$duration" "$lufs" "$true_peak"

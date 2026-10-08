@@ -224,8 +224,8 @@ def main() -> None:
         '{"story_record_status":"{{1.body[1].status}}","story":{{1.body[1].story_payload}},'
         '"scene_asset_rows":[],"development_visibility":"manual_review_without_publishing","render_revision":20,'
         '"background_audio":{"enabled":true,"music_mode":"ORIGINAL_SAFE","asset_id":"music:v5:soft-lofi-piano-mastered-cc0",'
-        '"asset_status":"approved","storage_bucket":"audio-public",'
-        '"url":"https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/audio-public/music/v5/soft-lofi-piano-mastered-cc0.mp3",'
+        '"asset_status":"approved","storage_bucket":"audio-private",'
+        '"storage_path":"music/v5/soft-lofi-piano-mastered-cc0.mp3",'
         '"volume":0.12,"rights_confirmed":true},'
         '"sprite_motion":{"enabled":true,"mode":"planar_layered_v4","background_mode":"scene_plate_v2",'
         '"sequence_by_scene":{"scene_1":"moki_walk","scene_2":"luma_wait_wave","scene_3":"couple_hug"},'
@@ -234,11 +234,24 @@ def main() -> None:
     )
     modules[35]["mapper"]["url"] = "/functions/v1/apply-production-v4"
     modules[35]["mapper"]["body"] = (
-        '{"contract_version":"7.0","production_contract":"normalized_geometry_30fps_mastered_audio_v7",'
+        '{"contract_version":"8.0","production_contract":"normalized_geometry_30fps_private_assets_v8",'
         '"story_id":"{{1.body[1].story_id}}","base_movie":{{31.body.movie}}}'
     )
-    modules[33]["mapper"]["body"] = "{{35.body.movie}}"
+    modules[33]["mapper"].pop("body", None)
     modules[33]["mapper"]["jsonStringBodyContent"] = "{{35.body.movie}}"
+
+    modules[44]["mapper"]["bucketID"] = "renders-private"
+    modules[45]["mapper"]["body"] = (
+        '{"p_render_job_id":"{{40.body[1].render_job_id}}","p_provider_status":"done",'
+        '"p_output_asset_key":"render:{{40.body[1].render_job_id}}:r1",'
+        '"p_storage_bucket":"renders-private",'
+        '"p_storage_path":"stories/{{40.body[1].story_id}}/renders/{{40.body[1].render_job_id}}.mp4",'
+        '"p_public_url":null,"p_mime_type":"video/mp4",'
+        '"p_sha256":"{{sha256(43.data; \\"hex\\")}}","p_byte_size":{{length(43.data)}},'
+        '"p_width_px":1080,"p_height_px":1920,"p_duration_seconds":{{1.body[1].duration_seconds}},'
+        '"p_qa_summary":{"provider_status":"done","source":"json2video_authenticated_poll",'
+        '"access":"private_signed_url"},"p_output_revision":1}'
+    )
     # Provider completion proves only that a file exists. Visual quality,
     # continuous motion and the final mix still require the review gate.
     remove_module(blueprint["flow"], 46)
@@ -248,8 +261,11 @@ def main() -> None:
         notes = notes.replace("continuous simple motion", "planar layered character motion")
         modules[93]["mapper"]["object"]["p_notes"] = notes
 
-    blueprint["name"] = "Moki & Luma — Pipeline Worker v6"
-    blueprint["scheduling"] = {"type": "daily", "time": "12:00"}
+    blueprint["name"] = "Moki & Luma — Pipeline Worker v8"
+    # scenarios_get returns these convenience fields, but scenarios_update's
+    # blueprint schema accepts only name, flow and metadata.
+    blueprint.pop("scheduling", None)
+    blueprint.pop("interface", None)
     payload = {
         "jsonrpc": "2.0",
         "id": 1001,

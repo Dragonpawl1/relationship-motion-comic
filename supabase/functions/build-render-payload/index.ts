@@ -1,3 +1,4 @@
+import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { prepareRenderPayload, RenderContractError, type JsonObject } from "./builder.ts";
 
 const JSON_HEADERS = {
@@ -39,6 +40,16 @@ function backendSecretFromApiKey(request: Request): boolean {
   return allowedKeys.some((candidate) => constantTimeEqual(apiKey, candidate));
 }
 
+async function signPrivateAssetUrl(bucket: string, path: string, expiresInSeconds: number): Promise<string> {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) throw new RenderContractError("PRIVATE_ASSET_SIGNER_CONFIGURATION_MISSING");
+  const client = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data, error } = await client.storage.from(bucket).createSignedUrl(path, expiresInSeconds);
+  if (error || !data?.signedUrl) throw new RenderContractError("PRIVATE_ASSET_SIGNING_FAILED");
+  return data.signedUrl;
+}
+
 Deno.serve(async (request: Request) => {
   if (request.method === "GET" || request.method === "HEAD") {
     // The former public /sfx/moki_luma_v1 endpoint served unreviewed
@@ -55,7 +66,7 @@ Deno.serve(async (request: Request) => {
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return response(400, { ok: false, error_code: "REQUEST_OBJECT_REQUIRED" });
     }
-    return response(200, await prepareRenderPayload(body as JsonObject));
+    return response(200, await prepareRenderPayload(body as JsonObject, signPrivateAssetUrl));
   } catch (error) {
     if (error instanceof RenderContractError) {
       console.error("build-render-payload contract", error.code);
@@ -66,4 +77,3 @@ Deno.serve(async (request: Request) => {
     return response(500, { ok: false, error_code: "INTERNAL_ERROR" });
   }
 });
-

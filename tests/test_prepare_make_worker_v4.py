@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as directory:
 
 blueprint = payload["params"]["arguments"]["blueprint"]
 modules = {module["id"]: module for module in walk(blueprint["flow"])}
-assert blueprint["scheduling"] == {"type": "daily", "time": "12:00"}
+assert payload["params"]["arguments"]["scheduling"] == {"type": "daily", "time": "12:00"}
 assert [module["id"] for module in blueprint["flow"]][:3] == [90, 92, 91]
 assert modules[92]["mapper"]["url"] == "/rest/v1/rpc/seed_daily_story_v4"
 assert modules[112]["mapper"]["url"] == "/rest/v1/rpc/resolve_production_assets_v4"
@@ -33,9 +33,11 @@ assert modules[31]["filter"]["name"] == "Private Edge render preparation"
 assert '"scene_asset_rows":[]' in modules[31]["mapper"]["body"]
 assert '"render_revision":20' in modules[31]["mapper"]["body"]
 assert '"asset_id":"music:v5:soft-lofi-piano-mastered-cc0"' in modules[31]["mapper"]["body"]
-assert "/audio-public/music/v5/soft-lofi-piano-mastered-cc0.mp3" in modules[31]["mapper"]["body"]
-assert '"contract_version":"7.0"' in modules[35]["mapper"]["body"]
-assert '"production_contract":"normalized_geometry_30fps_mastered_audio_v7"' in modules[35]["mapper"]["body"]
+assert '"storage_bucket":"audio-private"' in modules[31]["mapper"]["body"]
+assert '"storage_path":"music/v5/soft-lofi-piano-mastered-cc0.mp3"' in modules[31]["mapper"]["body"]
+assert "/audio-public/" not in modules[31]["mapper"]["body"]
+assert '"contract_version":"8.0"' in modules[35]["mapper"]["body"]
+assert '"production_contract":"normalized_geometry_30fps_private_assets_v8"' in modules[35]["mapper"]["body"]
 assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "status").startswith("in.(draft_request,validation_failed,")
 assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "make_scenario_version") == "eq.make_daily_v4"
 assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "order") == "status.desc,updated_at.asc"
@@ -59,8 +61,12 @@ assert '"scene_2":"luma_wait_wave"' in modules[31]["mapper"]["body"]
 assert modules[35]["mapper"]["url"] == "/functions/v1/apply-production-v4"
 assert "{{36.body.sound_effects}}" not in modules[35]["mapper"]["body"]
 assert '"story_id":"{{1.body[1].story_id}}"' in modules[35]["mapper"]["body"]
-assert modules[33]["mapper"]["body"] == "{{35.body.movie}}"
+assert "body" not in modules[33]["mapper"]
 assert modules[33]["mapper"]["jsonStringBodyContent"] == "{{35.body.movie}}"
-assert blueprint["name"] == "Moki & Luma — Pipeline Worker v6"
+assert modules[44]["mapper"]["bucketID"] == "renders-private"
+assert '"p_storage_bucket":"renders-private"' in modules[45]["mapper"]["body"]
+assert '"p_public_url":null' in modules[45]["mapper"]["body"]
+assert "renders-public" not in modules[45]["mapper"]["body"]
+assert blueprint["name"] == "Moki & Luma — Pipeline Worker v8"
 
 print("prepare-make-worker-v4: PASS")

@@ -4,14 +4,20 @@ const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
 };
-const CONTRACT_VERSION = "7.0";
-const CONTRACT = "normalized_geometry_30fps_mastered_audio_v7";
+const CONTRACT_VERSION = "8.0";
+const CONTRACT = "normalized_geometry_30fps_private_assets_v8";
 const ASSET_HOST = "tkpwkhxtgyksuqbdpufx.supabase.co";
-const MOTION_PREFIX = "/storage/v1/object/public/assets-public/motion/v6/";
+const MOTION_PREFIX = "/storage/v1/object/sign/assets-private/motion/v6/";
 const BACKGROUND_PREFIX = "/storage/v1/object/public/assets-public/motion/v2/backgrounds/";
 const BUBBLE_PREFIX = "/storage/v1/object/public/assets-public/templates/bubbles/comic_black_white_v1/";
-const MUSIC_PREFIX = "/storage/v1/object/public/audio-public/music/v5/";
-const FOLEY_PREFIX = "/storage/v1/object/public/audio-public/foley/v4/";
+const MUSIC_PREFIX = "/storage/v1/object/sign/audio-private/music/v5/";
+const FOLEY_PREFIX = "/storage/v1/object/sign/audio-private/foley/v4/";
+const FOLEY_PRIVATE_PATH: Record<string, string> = {
+  walking_soft: "foley/v4/walking-in-socks.mp3",
+  waiting_foot_tap_soft: "foley/v4/walking-in-socks.mp3",
+  clothing_rustle: "foley/v4/clothing-rustle.mp3",
+  hug_fabric_soft: "foley/v4/clothing-rustle.mp3",
+};
 const EXPECTED_MOTION_FILE: Record<string, string> = {
   scene_1: "moki-walk.mp4",
   scene_2: "luma-wait-wave.mp4",
@@ -68,7 +74,11 @@ function arrayValue(value: unknown, code: string): unknown[] {
 function trustedAssetUrl(value: unknown, prefix: string, code: string): string {
   requireContract(typeof value === "string", code);
   const url = new URL(value);
-  requireContract(url.protocol === "https:" && url.hostname === ASSET_HOST && url.pathname.startsWith(prefix), code);
+  requireContract(
+    url.protocol === "https:" && url.hostname === ASSET_HOST && url.pathname.startsWith(prefix)
+      && (prefix.includes("/object/sign/") ? url.searchParams.has("token") : true),
+    code,
+  );
   return value;
 }
 
@@ -113,7 +123,27 @@ async function loadApprovedFoley(storyId: string): Promise<unknown> {
   const payload = await response.json();
   const gate = objectValue(Array.isArray(payload) ? payload[0] : payload, "FOLEY_GATE_RESPONSE_INVALID");
   requireContract(gate.ok === true && gate.story_id === storyId, "FOLEY_GATE_RESPONSE_INVALID");
-  return gate.sound_effects;
+  const effects = arrayValue(gate.sound_effects, "FOLEY_GATE_RESPONSE_INVALID")
+    .map((entry) => structuredClone(objectValue(entry, "FOLEY_EVENT_INVALID")));
+  for (const effect of effects) {
+    const path = FOLEY_PRIVATE_PATH[String(effect.sfx_key)];
+    requireContract(typeof path === "string", `FOLEY_PRIVATE_PATH_MISSING:${String(effect.sfx_key)}`);
+    const signedResponse = await fetch(`${supabaseUrl}/storage/v1/object/sign/audio-private/${path}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+      },
+      body: JSON.stringify({ expiresIn: 3600 }),
+    });
+    requireContract(signedResponse.ok, "FOLEY_PRIVATE_SIGNING_FAILED");
+    const signedPayload = objectValue(await signedResponse.json(), "FOLEY_PRIVATE_SIGNING_FAILED");
+    const signedPath = String(signedPayload.signedURL ?? signedPayload.signedUrl ?? "");
+    requireContract(signedPath.startsWith("/storage/v1/object/sign/"), "FOLEY_PRIVATE_SIGNING_FAILED");
+    effect.url = `${supabaseUrl}${signedPath}`;
+  }
+  return effects;
 }
 
 function validateBaseMovie(movie: JsonObject): JsonObject[] {
