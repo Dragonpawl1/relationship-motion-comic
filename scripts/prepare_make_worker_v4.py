@@ -99,6 +99,11 @@ def main() -> None:
         creative["input"][1]["content"] += " Target runtime is exactly 12 seconds: three scenes of four seconds each."
     if "archetype_id must be exactly waiting_by_the_door" not in creative["input"][1]["content"]:
         creative["input"][1]["content"] += " For this launch, archetype_id must be exactly waiting_by_the_door even if another requested value is present."
+    if "Every dialogue speaker must be on_screen" not in creative["input"][1]["content"]:
+        creative["input"][1]["content"] += (
+            " Every dialogue speaker must be on_screen in the same scene."
+            " Characters marked off_screen_voice or off_screen_message must not have dialogue bubbles in that scene."
+        )
     creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"] = ["waiting_by_the_door"]
     modules[14]["mapper"]["jsonStringBodyContent"] = json.dumps(creative, separators=(",", ":"), ensure_ascii=False)
 

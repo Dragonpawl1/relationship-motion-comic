@@ -45,6 +45,7 @@ assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] 
 creative = json.loads(modules[14]["mapper"]["jsonStringBodyContent"])
 assert creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"] == ["waiting_by_the_door"]
 assert "exactly 12 seconds" in creative["input"][1]["content"]
+assert "Every dialogue speaker must be on_screen" in creative["input"][1]["content"]
 assert 110 not in modules
 registration = json.loads(modules[111]["mapper"]["body"])
 action_plan = registration["p_plan_payload"]
