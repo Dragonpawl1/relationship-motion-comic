@@ -93,7 +93,8 @@ export function normalizeSignedAssetUrl(
   let signed: URL;
   try {
     base = new URL(supabaseUrl);
-    signed = new URL(value, base);
+    const canonicalValue = value.startsWith("/object/sign/") ? `/storage/v1${value}` : value;
+    signed = new URL(canonicalValue, base);
   } catch {
     throw new ContractError(code);
   }
