@@ -1,4 +1,4 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v23_smooth_motion";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v24_verified_30fps";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
@@ -1290,6 +1290,8 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
       template_version: TEMPLATE_VERSION,
       story_schema_version: story.schema_version,
       expected_duration_seconds: story.duration_seconds,
+      requested_fps: OUTPUT_FPS,
+      accepted_output_fps: [30, 60],
       scene_count: story.scene_count,
       expected_storage_bucket: "renders-public",
       expected_storage_path: `${storyId}/${renderInput.render_job_id}.mp4`,

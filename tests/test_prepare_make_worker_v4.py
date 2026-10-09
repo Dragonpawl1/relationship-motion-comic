@@ -14,6 +14,17 @@ def walk(flow: list[dict]):
             yield from walk(route.get("flow", []))
 
 
+def find_flow_containing(flow: list[dict], target_id: int) -> list[dict] | None:
+    if any(candidate.get("id") == target_id for candidate in flow):
+        return flow
+    for candidate in flow:
+        for route in candidate.get("routes", []):
+            found = find_flow_containing(route.get("flow", []), target_id)
+            if found is not None:
+                return found
+    return None
+
+
 source = Path("/tmp/worker.json")
 assert source.exists(), "read-only live worker export is required for this contract test"
 with tempfile.TemporaryDirectory() as directory:
@@ -31,7 +42,7 @@ assert modules[113]["mapper"]["body"] == '{"status":"assets_ready"}'
 assert all(module_id not in modules for module_id in (30, 46, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 96, 97, 98, 99, 100, 120, 121))
 assert modules[31]["filter"]["name"] == "Private Edge render preparation"
 assert '"scene_asset_rows":[]' in modules[31]["mapper"]["body"]
-assert '"render_revision":22' in modules[31]["mapper"]["body"]
+assert '"render_revision":23' in modules[31]["mapper"]["body"]
 assert '"cache":false' in modules[31]["mapper"]["body"]
 assert '"asset_id":"music:v5:soft-lofi-piano-mastered-cc0"' in modules[31]["mapper"]["body"]
 assert '"storage_bucket":"audio-private"' in modules[31]["mapper"]["body"]
@@ -64,10 +75,15 @@ assert modules[35]["mapper"]["url"] == "/functions/v1/apply-production-v4"
 assert "{{36.body.sound_effects}}" not in modules[35]["mapper"]["body"]
 assert '"story_id":"{{1.body[1].story_id}}"' in modules[35]["mapper"]["body"]
 assert "body" not in modules[33]["mapper"]
-assert modules[33]["mapper"]["jsonStringBodyContent"] == "{{35.body.movie}}"
+assert modules[33]["mapper"]["jsonStringBodyContent"] == '{{toJSON(setProperty(35.body.movie; "fps"; 30))}}'
 assert modules[44]["mapper"]["bucketID"] == "renders-private"
+assert modules[114]["mapper"]["url"] == "/functions/v1/verify-render-output-v1"
+assert '"expected_fps":[30,60]' in modules[114]["mapper"]["body"]
+assert [module["id"] for module in find_flow_containing(blueprint["flow"], 44)][-3:] == [44, 114, 45]
 assert '"p_storage_bucket":"renders-private"' in modules[45]["mapper"]["body"]
 assert '"p_public_url":null' in modules[45]["mapper"]["body"]
+assert '"container_fps_verified":true' in modules[45]["mapper"]["body"]
+assert '"actual_fps":{{114.body.actual_fps}}' in modules[45]["mapper"]["body"]
 assert "renders-public" not in modules[45]["mapper"]["body"]
 assert blueprint["name"] == "Moki & Luma — Pipeline Worker v8"
 

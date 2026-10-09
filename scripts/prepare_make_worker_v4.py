@@ -227,7 +227,7 @@ def main() -> None:
         remove_module(blueprint["flow"], 30)
     modules[31]["mapper"]["body"] = (
         '{"story_record_status":"{{1.body[1].status}}","story":{{1.body[1].story_payload}},'
-        '"scene_asset_rows":[],"development_visibility":"manual_review_without_publishing","render_revision":22,'
+        '"scene_asset_rows":[],"development_visibility":"manual_review_without_publishing","render_revision":23,'
         '"render_options":{"quality":"high","cache":false,"dialogue_mode":"speech_bubbles_only"},'
         '"background_audio":{"enabled":true,"music_mode":"ORIGINAL_SAFE","asset_id":"music:v5:soft-lofi-piano-mastered-cc0",'
         '"asset_status":"approved","storage_bucket":"audio-private",'
@@ -244,9 +244,29 @@ def main() -> None:
         '"story_id":"{{1.body[1].story_id}}","base_movie":{{31.body.movie}}}'
     )
     modules[33]["mapper"].pop("body", None)
-    modules[33]["mapper"]["jsonStringBodyContent"] = "{{35.body.movie}}"
+    # The HTTP module's jsonString input must receive serialized JSON. Mapping
+    # the collection directly can fall back to provider defaults; explicitly
+    # set and serialize fps at the final boundary so JSON2Video receives 30.
+    modules[33]["mapper"]["jsonStringBodyContent"] = '{{toJSON(setProperty(35.body.movie; "fps"; 30))}}'
 
     modules[44]["mapper"]["bucketID"] = "renders-private"
+    modules = {module["id"]: module for module in walk_flows(blueprint["flow"])}
+    verifier = modules.get(114)
+    if verifier is None:
+        verifier = copy.deepcopy(modules[35])
+        verifier["id"] = 114
+        verifier.pop("filter", None)
+        if "designer" in verifier.get("metadata", {}):
+            verifier["metadata"]["designer"]["x"] = verifier["metadata"]["designer"].get("x", 0) + 220
+        if not insert_after(blueprint["flow"], 44, verifier):
+            raise SystemExit("module 44 not found")
+    verifier["mapper"]["url"] = "/functions/v1/verify-render-output-v1"
+    verifier["mapper"]["method"] = "POST"
+    verifier["mapper"]["body"] = (
+        '{"storage_bucket":"renders-private",'
+        '"storage_path":"stories/{{40.body[1].story_id}}/renders/{{40.body[1].render_job_id}}.mp4",'
+        '"expected_fps":[30,60],"expected_duration_seconds":{{1.body[1].duration_seconds}}}'
+    )
     modules[45]["mapper"]["body"] = (
         '{"p_render_job_id":"{{40.body[1].render_job_id}}","p_provider_status":"done",'
         '"p_output_asset_key":"render:{{40.body[1].render_job_id}}:r1",'
@@ -256,7 +276,8 @@ def main() -> None:
         '"p_sha256":"{{sha256(43.data; \\"hex\\")}}","p_byte_size":{{length(43.data)}},'
         '"p_width_px":1080,"p_height_px":1920,"p_duration_seconds":{{1.body[1].duration_seconds}},'
         '"p_qa_summary":{"provider_status":"done","source":"json2video_authenticated_poll",'
-        '"access":"private_signed_url"},"p_output_revision":1}'
+        '"access":"private_signed_url","container_fps_verified":true,'
+        '"actual_fps":{{114.body.actual_fps}},"requested_fps":30},"p_output_revision":1}'
     )
     # Provider completion proves only that a file exists. Visual quality,
     # continuous motion and the final mix still require the review gate.
