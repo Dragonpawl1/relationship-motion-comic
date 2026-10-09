@@ -1,4 +1,4 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v22_motion_fix";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v23_smooth_motion";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
@@ -15,7 +15,7 @@ const SPRITE_SEQUENCES = new Set([
 ]);
 const SPRITE_FILES: Record<string, string> = {
   moki_walk: "motion/v6/moki-walk.mp4",
-  luma_wait_wave: "motion/v6/luma-wait-wave.mp4",
+  luma_wait_wave: "motion/v7/luma-wait-wave.mp4",
   couple_hug: "motion/v7/couple-hug.mp4",
 };
 const SPRITE_MOTION_ACTIONS: Record<string, { action: string; repeat_count: number }> = {

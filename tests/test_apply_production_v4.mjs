@@ -104,7 +104,8 @@ assert.equal(noBackground.status, 422);
 assert.equal(noBackground.body.error_code, "scene_1: BACKGROUND_LAYER_REQUIRED");
 
 const wrongMotionMovie = structuredClone(base.movie);
-wrongMotionMovie.scenes[0].elements.find((entry) => entry.type === "video").src = wrongMotionMovie.scenes[1].elements.find((entry) => entry.type === "video").src;
+wrongMotionMovie.scenes[0].elements.find((entry) => entry.type === "video").src =
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v6/luma-wait-wave.mp4?token=test";
 const wrongMotion = await invoke({ ...contract, base_movie: wrongMotionMovie, sound_effects: effects });
 assert.equal(wrongMotion.status, 422);
 assert.equal(wrongMotion.body.error_code, "scene_1: MOTION_ACTION_MISMATCH");

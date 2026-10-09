@@ -31,7 +31,7 @@ assert modules[113]["mapper"]["body"] == '{"status":"assets_ready"}'
 assert all(module_id not in modules for module_id in (30, 46, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 96, 97, 98, 99, 100, 120, 121))
 assert modules[31]["filter"]["name"] == "Private Edge render preparation"
 assert '"scene_asset_rows":[]' in modules[31]["mapper"]["body"]
-assert '"render_revision":21' in modules[31]["mapper"]["body"]
+assert '"render_revision":22' in modules[31]["mapper"]["body"]
 assert '"cache":false' in modules[31]["mapper"]["body"]
 assert '"asset_id":"music:v5:soft-lofi-piano-mastered-cc0"' in modules[31]["mapper"]["body"]
 assert '"storage_bucket":"audio-private"' in modules[31]["mapper"]["body"]

@@ -9,7 +9,7 @@ const CONTRACT = "normalized_geometry_30fps_private_assets_v8";
 const ASSET_HOST = "tkpwkhxtgyksuqbdpufx.supabase.co";
 const MOTION_PREFIX_BY_SCENE: Record<string, string> = {
   scene_1: "/storage/v1/object/sign/assets-private/motion/v6/",
-  scene_2: "/storage/v1/object/sign/assets-private/motion/v6/",
+  scene_2: "/storage/v1/object/sign/assets-private/motion/v7/",
   scene_3: "/storage/v1/object/sign/assets-private/motion/v7/",
 };
 const BACKGROUND_PREFIX = "/storage/v1/object/public/assets-public/motion/v2/backgrounds/";

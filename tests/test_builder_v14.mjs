@@ -93,7 +93,7 @@ for (const [index, rendered] of result.movie.scenes.entries()) {
   assert.equal(motion.length, 1, `scene ${index + 1} motion`);
   assert.deepEqual(motion[0]["chroma-key"], { color: "#00B140", similarity: 0.18, blend: 0.06 });
   assert.equal(motion[0].loop, undefined);
-  assert.match(motion[0].src, index === 2 ? /\/motion\/v7\// : /\/motion\/v6\//);
+  assert.match(motion[0].src, index === 0 ? /\/motion\/v6\// : /\/motion\/v7\//);
   assert.equal(motion[0].volume, 0);
   assert.equal(result.render_input.story.scenes[index].motion_beats.length, 1);
   assert.equal(rendered.elements.filter((entry) => entry.id?.endsWith("_shape")).length, 0);

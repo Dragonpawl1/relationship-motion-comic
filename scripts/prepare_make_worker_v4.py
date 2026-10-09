@@ -227,7 +227,7 @@ def main() -> None:
         remove_module(blueprint["flow"], 30)
     modules[31]["mapper"]["body"] = (
         '{"story_record_status":"{{1.body[1].status}}","story":{{1.body[1].story_payload}},'
-        '"scene_asset_rows":[],"development_visibility":"manual_review_without_publishing","render_revision":21,'
+        '"scene_asset_rows":[],"development_visibility":"manual_review_without_publishing","render_revision":22,'
         '"render_options":{"quality":"high","cache":false,"dialogue_mode":"speech_bubbles_only"},'
         '"background_audio":{"enabled":true,"music_mode":"ORIGINAL_SAFE","asset_id":"music:v5:soft-lofi-piano-mastered-cc0",'
         '"asset_status":"approved","storage_bucket":"audio-private",'
