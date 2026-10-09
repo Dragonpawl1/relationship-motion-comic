@@ -1,11 +1,11 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v21_private_assets";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v22_motion_fix";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
 export const OUTPUT_FPS = 30;
 
 const PRIVATE_ASSET_SCHEME = "supabase-private://";
-const ANIMATION_ASSET_ROOT = `${PRIVATE_ASSET_SCHEME}assets-private/motion/v6`;
+const ANIMATION_ASSET_ROOT = `${PRIVATE_ASSET_SCHEME}assets-private`;
 const BACKGROUND_ASSET_ROOT =
   "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/motion/v2/backgrounds";
 const SPRITE_SEQUENCES = new Set([
@@ -14,9 +14,9 @@ const SPRITE_SEQUENCES = new Set([
   "couple_hug",
 ]);
 const SPRITE_FILES: Record<string, string> = {
-  moki_walk: "moki-walk.mp4",
-  luma_wait_wave: "luma-wait-wave.mp4",
-  couple_hug: "couple-hug.mp4",
+  moki_walk: "motion/v6/moki-walk.mp4",
+  luma_wait_wave: "motion/v6/luma-wait-wave.mp4",
+  couple_hug: "motion/v7/couple-hug.mp4",
 };
 const SPRITE_MOTION_ACTIONS: Record<string, { action: string; repeat_count: number }> = {
   moki_walk: { action: "walk_cycle", repeat_count: 4 },
@@ -1138,7 +1138,7 @@ function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): 
     },
     cache: false,
     "z-index": 5,
-    comment: `Approved 4-second, ${OUTPUT_FPS}-fps planar character-motion layer from motion/v6; normalized geometry; no intra-scene restart.`,
+    comment: `Approved 4-second, ${OUTPUT_FPS}-fps planar character-motion layer; normalized geometry; no intra-scene restart.`,
   };
   if (geometry.layer.end_x !== undefined) {
     const endX = Math.round(geometry.layer.end_x * CANVAS_WIDTH);
@@ -1423,7 +1423,7 @@ export async function prepareRenderPayload(request: JsonObject, privateAssetSign
     background_audio: request.background_audio ?? { enabled: false, music_mode: "ORIGINAL_SAFE" },
     sound_cues: request.sound_cues ?? [],
     webhook: request.webhook ?? { strategy: "none" },
-    render_options: request.render_options ?? { quality: "high", cache: true, dialogue_mode: "speech_bubbles_only" },
+    render_options: request.render_options ?? { quality: "high", cache: false, dialogue_mode: "speech_bubbles_only" },
     sprite_motion: spriteMotion,
   };
   const movie = buildMoviePayload(renderInput);

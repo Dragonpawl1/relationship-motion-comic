@@ -7,7 +7,11 @@ const JSON_HEADERS = {
 const CONTRACT_VERSION = "8.0";
 const CONTRACT = "normalized_geometry_30fps_private_assets_v8";
 const ASSET_HOST = "tkpwkhxtgyksuqbdpufx.supabase.co";
-const MOTION_PREFIX = "/storage/v1/object/sign/assets-private/motion/v6/";
+const MOTION_PREFIX_BY_SCENE: Record<string, string> = {
+  scene_1: "/storage/v1/object/sign/assets-private/motion/v6/",
+  scene_2: "/storage/v1/object/sign/assets-private/motion/v6/",
+  scene_3: "/storage/v1/object/sign/assets-private/motion/v7/",
+};
 const BACKGROUND_PREFIX = "/storage/v1/object/public/assets-public/motion/v2/backgrounds/";
 const BUBBLE_PREFIX = "/storage/v1/object/public/assets-public/templates/bubbles/comic_black_white_v1/";
 const MUSIC_PREFIX = "/storage/v1/object/sign/audio-private/music/v5/";
@@ -194,7 +198,7 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
     const motions = elements.filter((element) => element.type === "video" && element["z-index"] === 5);
     requireContract(motions.length === 1, `${sceneId}: CHARACTER_MOTION_LAYER_REQUIRED`);
     const motion = motions[0];
-    const motionUrl = trustedAssetUrl(motion.src, MOTION_PREFIX, `${sceneId}: MOTION_URL_INVALID`);
+    const motionUrl = trustedAssetUrl(motion.src, MOTION_PREFIX_BY_SCENE[sceneId], `${sceneId}: MOTION_URL_INVALID`);
     requireContract(new URL(motionUrl).pathname.endsWith(`/${EXPECTED_MOTION_FILE[sceneId]}`), `${sceneId}: MOTION_ACTION_MISMATCH`);
     requireContract(motion.loop === undefined && motion.duration === 4 && (motion.volume === 0 || motion.muted === true), `${sceneId}: MOTION_MUST_BE_MUTED_SINGLE_PLAY`);
     const geometry = EXPECTED_GEOMETRY[sceneId];

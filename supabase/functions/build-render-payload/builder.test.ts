@@ -119,13 +119,14 @@ Deno.test("v21 builder emits the fixed 12-second 30-fps private-asset contract",
     const elements = rendered.elements as Array<Record<string, unknown>>;
     const motion = elements.filter((entry) => entry.type === "video" && entry["z-index"] === 5);
     const bubbles = elements.filter((entry) => /^scene_\d+_bubble_\d+$/.test(String(entry.id ?? "")));
-    assert(motion.length === 1 && String(motion[0].src).includes("/motion/v6/"), "one v6 motion layer");
+    const expectedMotionPath = rendered.id === "scene_3" ? "/motion/v7/" : "/motion/v6/";
+    assert(motion.length === 1 && String(motion[0].src).includes(expectedMotionPath), "one versioned motion layer");
     assert(motion[0].volume === 0 && motion[0].loop === undefined, "motion is muted and single-play");
     assert(bubbles.length === 1 && String(bubbles[0].html).includes("speech-v4"), "one anchored speech bubble");
   }
 });
 
-Deno.test("v21 builder rejects unsafe geometry, visibility, motion, and speakers", async () => {
+Deno.test("v22 builder rejects unsafe geometry, visibility, motion, and speakers", async () => {
   const originalX = SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x;
   SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x = 0;
   try {
