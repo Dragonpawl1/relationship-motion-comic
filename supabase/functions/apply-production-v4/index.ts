@@ -82,6 +82,32 @@ function trustedAssetUrl(value: unknown, prefix: string, code: string): string {
   return value;
 }
 
+export function normalizeSignedAssetUrl(
+  supabaseUrl: string,
+  value: unknown,
+  prefix: string,
+  code = "FOLEY_PRIVATE_SIGNING_FAILED",
+): string {
+  requireContract(typeof value === "string" && value.length > 0, code);
+  let base: URL;
+  let signed: URL;
+  try {
+    base = new URL(supabaseUrl);
+    signed = new URL(value, base);
+  } catch {
+    throw new ContractError(code);
+  }
+  requireContract(
+    base.protocol === "https:"
+      && base.hostname === ASSET_HOST
+      && signed.origin === base.origin
+      && signed.pathname.startsWith(prefix)
+      && signed.searchParams.has("token"),
+    code,
+  );
+  return signed.toString();
+}
+
 function constantTimeEqual(left: string, right: string): boolean {
   if (left.length !== right.length || left.length === 0) return false;
   let difference = 0;
@@ -139,9 +165,11 @@ async function loadApprovedFoley(storyId: string): Promise<unknown> {
     });
     requireContract(signedResponse.ok, "FOLEY_PRIVATE_SIGNING_FAILED");
     const signedPayload = objectValue(await signedResponse.json(), "FOLEY_PRIVATE_SIGNING_FAILED");
-    const signedPath = String(signedPayload.signedURL ?? signedPayload.signedUrl ?? "");
-    requireContract(signedPath.startsWith("/storage/v1/object/sign/"), "FOLEY_PRIVATE_SIGNING_FAILED");
-    effect.url = `${supabaseUrl}${signedPath}`;
+    effect.url = normalizeSignedAssetUrl(
+      supabaseUrl,
+      signedPayload.signedURL ?? signedPayload.signedUrl,
+      FOLEY_PREFIX,
+    );
   }
   return effects;
 }
