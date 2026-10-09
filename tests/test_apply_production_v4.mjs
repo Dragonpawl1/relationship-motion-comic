@@ -6,8 +6,23 @@ globalThis.Deno = {
   env: { get: (name) => name === "SUPABASE_SERVICE_ROLE_KEY" ? "test-service-key" : undefined },
   serve: (candidate) => { handler = candidate; },
 };
-await import("../supabase/functions/apply-production-v4/index.ts");
+const { normalizeSignedAssetUrl } = await import("../supabase/functions/apply-production-v4/index.ts");
 assert.equal(typeof handler, "function");
+
+const supabaseUrl = "https://tkpwkhxtgyksuqbdpufx.supabase.co";
+const foleyPrefix = "/storage/v1/object/sign/audio-private/foley/v4/";
+const relativeSignedUrl = "/storage/v1/object/sign/audio-private/foley/v4/walking-in-socks.mp3?token=test";
+const absoluteSignedUrl = `${supabaseUrl}${relativeSignedUrl}`;
+assert.equal(normalizeSignedAssetUrl(supabaseUrl, relativeSignedUrl, foleyPrefix), absoluteSignedUrl);
+assert.equal(normalizeSignedAssetUrl(supabaseUrl, absoluteSignedUrl, foleyPrefix), absoluteSignedUrl);
+assert.throws(
+  () => normalizeSignedAssetUrl(supabaseUrl, "https://evil.example/storage/v1/object/sign/audio-private/foley/v4/walking-in-socks.mp3?token=test", foleyPrefix),
+  /FOLEY_PRIVATE_SIGNING_FAILED/,
+);
+assert.throws(
+  () => normalizeSignedAssetUrl(supabaseUrl, "/storage/v1/object/sign/audio-private/foley/v4/walking-in-socks.mp3", foleyPrefix),
+  /FOLEY_PRIVATE_SIGNING_FAILED/,
+);
 
 const references = ["ref_moki_standard_v2", "ref_luma_standard_v2", "ref_couple_scale_v2"];
 const scene = (number, fn, action) => ({
