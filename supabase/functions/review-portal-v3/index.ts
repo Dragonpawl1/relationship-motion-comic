@@ -106,6 +106,16 @@ function reviewJson(data: { output: Row; story: Row | null; video: string }): Ro
   };
 }
 
+export function normalizeSignedStorageUrl(raw: unknown, bucket: string, storagePath: string): string {
+  const base = new URL(SUPABASE_URL);
+  const signed = new URL(String(raw ?? ""), base);
+  if (signed.protocol !== "https:" || signed.origin !== base.origin) throw new Error("VIDEO_SIGNING_FAILED");
+  if (signed.pathname.startsWith("/object/sign/")) signed.pathname = `/storage/v1${signed.pathname}`;
+  const expectedPath = `/storage/v1/object/sign/${bucket}/${storagePath}`;
+  if (signed.pathname !== expectedPath || !signed.searchParams.get("token")) throw new Error("VIDEO_SIGNING_FAILED");
+  return signed.toString();
+}
+
 function page(title: string, body: string): string {
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><style>
   body{margin:0;background:#0b1220;color:#f7f8fb;font:16px system-ui,sans-serif}.wrap{max-width:680px;margin:auto;padding:24px}.card{background:#151f31;border:1px solid #2b3952;border-radius:16px;padding:20px}video{width:100%;border-radius:12px;background:#000}h1{font-size:24px;margin:0 0 8px}.sub{color:#b9c4d6;margin:0 0 18px}.checklist{display:grid;gap:9px;margin:18px 0}.check{display:flex;gap:10px;align-items:flex-start;background:#0e1829;padding:10px;border-radius:9px}.check input{margin-top:3px;transform:scale(1.2)}.actions{display:grid;gap:10px;margin-top:18px}button{padding:13px;border:0;border-radius:10px;font-weight:700}.ok{background:#48d597}.change{background:#ffc85a}.reject{background:#ff7272}textarea{box-sizing:border-box;width:100%;min-height:90px;margin-top:14px;padding:10px;border-radius:10px;background:#0c1524;color:#fff;border:1px solid #35445e}small{color:#8fa0b9}
@@ -137,9 +147,7 @@ async function reviewData(outputId?: string): Promise<{ output: Row; story: Row 
     method: "POST",
     body: JSON.stringify({ expiresIn: 3600 }),
   }) as Row;
-  const signedPath = String(signed.signedURL ?? signed.signedUrl ?? "");
-  if (!signedPath.startsWith("/storage/v1/object/sign/renders-private/")) throw new Error("VIDEO_SIGNING_FAILED");
-  const video = `${SUPABASE_URL}${signedPath}`;
+  const video = normalizeSignedStorageUrl(signed.signedURL ?? signed.signedUrl, "renders-private", storagePath);
   return { output, story, video };
 }
 
@@ -239,4 +247,3 @@ Deno.serve(async (request) => {
     return json({ ok: false, error_code: "INTERNAL_ERROR", message: "Das Review-Portal konnte nicht geladen werden." }, 500);
   }
 });
-
