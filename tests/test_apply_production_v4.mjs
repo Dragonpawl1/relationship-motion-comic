@@ -12,8 +12,10 @@ assert.equal(typeof handler, "function");
 const supabaseUrl = "https://tkpwkhxtgyksuqbdpufx.supabase.co";
 const foleyPrefix = "/storage/v1/object/sign/audio-private/foley/v4/";
 const relativeSignedUrl = "/storage/v1/object/sign/audio-private/foley/v4/walking-in-socks.mp3?token=test";
+const storageApiRelativeSignedUrl = "/object/sign/audio-private/foley/v4/walking-in-socks.mp3?token=test";
 const absoluteSignedUrl = `${supabaseUrl}${relativeSignedUrl}`;
 assert.equal(normalizeSignedAssetUrl(supabaseUrl, relativeSignedUrl, foleyPrefix), absoluteSignedUrl);
+assert.equal(normalizeSignedAssetUrl(supabaseUrl, storageApiRelativeSignedUrl, foleyPrefix), absoluteSignedUrl);
 assert.equal(normalizeSignedAssetUrl(supabaseUrl, absoluteSignedUrl, foleyPrefix), absoluteSignedUrl);
 assert.throws(
   () => normalizeSignedAssetUrl(supabaseUrl, "https://evil.example/storage/v1/object/sign/audio-private/foley/v4/walking-in-socks.mp3?token=test", foleyPrefix),
