@@ -8,16 +8,16 @@ const CONTRACT_VERSION = "13.0";
 const CONTRACT = "five_profile_rotation_end_to_end_60fps_private_assets_v13";
 const ASSET_HOST = "tkpwkhxtgyksuqbdpufx.supabase.co";
 const MOTION_PREFIX_BY_SCENE: Record<string, string> = {
-  scene_1: "/storage/v1/object/sign/assets-private/motion/v8/",
-  scene_2: "/storage/v1/object/sign/assets-private/motion/v8/",
-  scene_3: "/storage/v1/object/sign/assets-private/motion/v8/",
+  scene_1: "/storage/v1/object/sign/assets-private/motion/v9/",
+  scene_2: "/storage/v1/object/sign/assets-private/motion/v9/",
+  scene_3: "/storage/v1/object/sign/assets-private/motion/v9/",
 };
 const BACKGROUND_PREFIX = "/storage/v1/object/public/assets-public/motion/v2/backgrounds/";
 const MUSIC_PREFIX = "/storage/v1/object/sign/audio-private/music/v5/";
 const FOLEY_PREFIX = "/storage/v1/object/sign/audio-private/foley/v4/";
 const FOLEY_PRIVATE_PATH: Record<string, string> = {
   walking_soft: "foley/v4/walking-in-socks.mp3",
-  waiting_foot_tap_soft: "foley/v4/walking-in-socks.mp3",
+  waiting_foot_tap_soft: "foley/v4/waiting-foot-taps-v9.mp3",
   clothing_rustle: "foley/v4/clothing-rustle.mp3",
   hug_fabric_soft: "foley/v4/clothing-rustle.mp3",
 };
@@ -263,7 +263,29 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
           && lineSettings.color === expectedColor;
       }), `${sceneId}: KINETIC_DIALOGUE_STYLE_INVALID`);
       requireContract(sortedLines.every((line, lineIndex) => lineIndex === 0 || Number(line.start) > Number(sortedLines[lineIndex - 1].start)), `${sceneId}: KINETIC_DIALOGUE_STAGGER_INVALID`);
+      const spatiallySortedLines = [...groupLines].sort((left, right) => Number(left.y) - Number(right.y));
+      requireContract(
+        spatiallySortedLines.every((line, lineIndex) =>
+          lineIndex === 0 ||
+          Number(spatiallySortedLines[lineIndex - 1].y) + Number(spatiallySortedLines[lineIndex - 1].height) <= Number(line.y)
+        ),
+        `${sceneId}: KINETIC_DIALOGUE_SPATIAL_OVERLAP`,
+      );
+      requireContract(
+        spatiallySortedLines.every((line) => Number(line.y) + Number(line.height) <= 480),
+        `${sceneId}: KINETIC_DIALOGUE_SAFE_BAND_EXCEEDED`,
+      );
     }
+    const chronologicallySortedNames = [...names].sort((left, right) => Number(left.start) - Number(right.start));
+    requireContract(
+      chronologicallySortedNames.every((name, nameIndex) =>
+        nameIndex === 0 ||
+        Number(chronologicallySortedNames[nameIndex - 1].start) +
+          Number(chronologicallySortedNames[nameIndex - 1].duration) +
+          Number(chronologicallySortedNames[nameIndex - 1]["fade-out"] ?? 0) <= Number(name.start)
+      ),
+      `${sceneId}: KINETIC_DIALOGUE_TEMPORAL_OVERLAP`,
+    );
     requireContract(lines.every((line) => names.some((name) => String(line.id).startsWith(String(name.id).replace(/_name$/, "_line_")))), `${sceneId}: KINETIC_DIALOGUE_ORPHAN_LINE`);
     requireContract(elements.filter((element) => element.type === "text").length === names.length + lines.length, `${sceneId}: UNAPPROVED_TEXT_LAYER`);
     requireContract(elements.filter((element) => element.type === "image").every((element) => element["z-index"] === 0), `${sceneId}: UNAPPROVED_IMAGE_LAYER`);

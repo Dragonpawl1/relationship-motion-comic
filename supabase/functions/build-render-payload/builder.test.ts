@@ -107,7 +107,7 @@ const request = {
 const testSigner = async (bucket: string, path: string): Promise<string> =>
   `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/${bucket}/${path}?token=test`;
 
-Deno.test("v30 builder emits the fixed 12-second end-to-end-60-fps private-asset contract", async () => {
+Deno.test("v33 builder emits crisp 60-fps motion and collision-free kinetic text", async () => {
   const result = await prepareRenderPayload(structuredClone(request), testSigner);
   const movie = result.movie as Record<string, unknown>;
   const scenes = movie.scenes as Array<Record<string, unknown>>;
@@ -124,13 +124,16 @@ Deno.test("v30 builder emits the fixed 12-second end-to-end-60-fps private-asset
     );
     const names = elements.filter((entry) => /^scene_\d+_dialogue_\d+_name$/.test(String(entry.id ?? "")));
     const lines = elements.filter((entry) => /^scene_\d+_dialogue_\d+_line_[123]$/.test(String(entry.id ?? "")));
-    const expectedMotionPath = "/motion/v8/";
+    const expectedMotionPath = "/motion/v9/";
     assert(motion.length === 1 && String(motion[0].src).includes(expectedMotionPath), "one versioned motion layer");
     assert(motion[0].volume === 0 && motion[0].loop === undefined, "motion is muted and single-play");
     assert(legacyBubbles.length === 0, "legacy speech bubbles are absent");
     assert(names.length === 1, "one speaker name label");
     assert(lines.length >= 2 && lines.length <= 3, "dialogue is split into two or three kinetic text lines");
     assert(lines.every((line, index) => index === 0 || Number(lines[index - 1].start) < Number(line.start)), "kinetic text lines are staggered");
+    const spatialLines = [...lines].sort((left, right) => Number(left.y) - Number(right.y));
+    assert(spatialLines.every((line, index) => index === 0 || Number(spatialLines[index - 1].y) + Number(spatialLines[index - 1].height) <= Number(line.y)), "kinetic text boxes never overlap");
+    assert(spatialLines.every((line) => Number(line.y) + Number(line.height) <= 480), "kinetic text remains inside the clear top band");
   }
 });
 

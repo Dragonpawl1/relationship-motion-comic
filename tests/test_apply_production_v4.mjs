@@ -62,7 +62,7 @@ const base = await prepareRenderPayload({
 const qa = [1, 2, 3].map((pass) => ({ pass_number: pass, result: "pass", semantic_match: true, realism: true, timing: true, clean_audio: true, mix_compatible: true }));
 const effects = [
   { number: 1, key: "walking_soft", file: "walking-soft.mp3" },
-  { number: 2, key: "waiting_foot_tap_soft", file: "walking-soft.mp3" },
+  { number: 2, key: "waiting_foot_tap_soft", file: "waiting-foot-taps-v9.mp3" },
   { number: 2, key: "clothing_rustle", file: "clothing-rustle.mp3" },
   { number: 3, key: "hug_fabric_soft", file: "clothing-rustle.mp3" },
 ].map(({ number, key, file }, index) => ({
@@ -106,7 +106,7 @@ assert.equal(noBackground.body.error_code, "scene_1: BACKGROUND_LAYER_REQUIRED")
 
 const wrongMotionMovie = structuredClone(base.movie);
 wrongMotionMovie.scenes[0].elements.find((entry) => entry.type === "video").src =
-  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v8/luma-wait-wave.mp4?token=test";
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v9/luma-wait-wave.mp4?token=test";
 const wrongMotion = await invoke({ ...contract, base_movie: wrongMotionMovie, sound_effects: effects });
 assert.equal(wrongMotion.status, 422);
 assert.equal(wrongMotion.body.error_code, "scene_1: MOTION_ACTION_MISMATCH");
@@ -136,4 +136,18 @@ const invalidStagger = await invoke({ ...contract, base_movie: invalidStaggerMov
 assert.equal(invalidStagger.status, 422);
 assert.equal(invalidStagger.body.error_code, "scene_1: KINETIC_DIALOGUE_STAGGER_INVALID");
 
-console.log("apply-production-v13 kinetic-dialogue/forward-motion/end-to-end-60fps: PASS");
+const spatialOverlapMovie = structuredClone(base.movie);
+const spatialLines = spatialOverlapMovie.scenes[0].elements.filter((entry) => entry.id?.startsWith("scene_1_dialogue_1_line_"));
+spatialLines[1].y = Number(spatialLines[0].y) + Number(spatialLines[0].height) - 1;
+const spatialOverlap = await invoke({ ...contract, base_movie: spatialOverlapMovie, sound_effects: effects });
+assert.equal(spatialOverlap.status, 422);
+assert.equal(spatialOverlap.body.error_code, "scene_1: KINETIC_DIALOGUE_SPATIAL_OVERLAP");
+
+const unsafeBandMovie = structuredClone(base.movie);
+const unsafeBandLine = unsafeBandMovie.scenes[0].elements.find((entry) => entry.id === "scene_1_dialogue_1_line_2");
+unsafeBandLine.y = 401;
+const unsafeBand = await invoke({ ...contract, base_movie: unsafeBandMovie, sound_effects: effects });
+assert.equal(unsafeBand.status, 422);
+assert.equal(unsafeBand.body.error_code, "scene_1: KINETIC_DIALOGUE_SAFE_BAND_EXCEEDED");
+
+console.log("apply-production-v13 crisp60/collision-free-text/end-to-end-60fps: PASS");

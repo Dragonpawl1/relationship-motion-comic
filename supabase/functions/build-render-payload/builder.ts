@@ -1,4 +1,4 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v30_end_to_end_60fps";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v33_crisp60_collisionfree_text";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
@@ -14,9 +14,9 @@ const SPRITE_SEQUENCES = new Set([
   "couple_hug",
 ]);
 const SPRITE_FILES: Record<string, string> = {
-  moki_walk: "motion/v8/moki-walk.mp4",
-  luma_wait_wave: "motion/v8/luma-wait-wave.mp4",
-  couple_hug: "motion/v8/couple-hug.mp4",
+  moki_walk: "motion/v9/moki-walk.mp4",
+  luma_wait_wave: "motion/v9/luma-wait-wave.mp4",
+  couple_hug: "motion/v9/couple-hug.mp4",
 };
 const SPRITE_MOTION_ACTIONS: Record<string, { action: string; repeat_count: number }> = {
   moki_walk: { action: "walk_cycle", repeat_count: 4 },
@@ -629,7 +629,7 @@ function dialogueTiming(count: number, sceneDuration: number): Array<[number, nu
   const secondStart = Math.max(1.6, round3(sceneDuration * 0.5));
   const firstStart = 0.35;
   return [
-    [firstStart, round3(Math.max(1.2, secondStart - firstStart - 0.15))],
+    [firstStart, round3(Math.max(1.2, secondStart - firstStart - 0.35))],
     [secondStart, round3(Math.max(1.2, sceneDuration - secondStart - 0.35))],
   ];
 }
@@ -677,7 +677,7 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
     const lines = splitDialogueLines(text);
     const left = 90;
     const width = 900;
-    const labelWidth = 220;
+    const labelWidth = 190;
     const labelX = alignment === "right"
       ? left + width - labelWidth
       : alignment === "center"
@@ -691,7 +691,7 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
       text: speaker.name,
       settings: {
         "font-family": "Nunito",
-        "font-size": "38px",
+        "font-size": "34px",
         "font-weight": "900",
         color: "#2A1A12",
         "background-color": speaker.background,
@@ -706,9 +706,9 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
       },
       position: "custom",
       x: Math.round(labelX),
-      y: 150,
+      y: 130,
       width: labelWidth,
-      height: 72,
+      height: 64,
       start,
       duration,
       "fade-in": 0.18,
@@ -729,14 +729,14 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
         text: line,
         settings: {
           "font-family": "Nunito",
-          "font-size": emphasized ? "92px" : "74px",
+          "font-size": emphasized ? "78px" : "68px",
           "font-weight": "900",
           color: emphasized ? "#FF6B61" : "#0B1F59",
           "background-color": "rgba(255,255,255,0)",
           "text-align": alignment,
           "vertical-position": "center",
           "horizontal-position": alignment,
-          "line-height": "1.02",
+          "line-height": "1",
           margin: "0px",
           border: "0px solid transparent",
           "border-radius": "0px",
@@ -745,9 +745,9 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
         },
         position: "custom",
         x: left,
-        y: 248 + lineIndex * 108,
+        y: 220 + lineIndex * 88,
         width,
-        height: 104,
+        height: 80,
         start: lineStart,
         duration: round3(Math.max(0.5, dialogueEnd - lineStart)),
         "fade-in": 0.18,
@@ -851,7 +851,7 @@ function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): 
     },
     cache: false,
     "z-index": 5,
-    comment: `Approved 4-second, ${OUTPUT_FPS}-fps planar character-motion layer; normalized geometry; no intra-scene restart.`,
+    comment: `Approved 4-second, ${OUTPUT_FPS}-fps crisp planar character-motion layer; no optical flow; normalized geometry; no intra-scene restart.`,
   };
   if (geometry.layer.end_x !== undefined) {
     const endX = Math.round(geometry.layer.end_x * CANVAS_WIDTH);
