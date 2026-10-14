@@ -1,8 +1,8 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v24_verified_30fps";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v30_end_to_end_60fps";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
-export const OUTPUT_FPS = 30;
+export const OUTPUT_FPS = 60;
 
 const PRIVATE_ASSET_SCHEME = "supabase-private://";
 const ANIMATION_ASSET_ROOT = `${PRIVATE_ASSET_SCHEME}assets-private`;
@@ -14,9 +14,9 @@ const SPRITE_SEQUENCES = new Set([
   "couple_hug",
 ]);
 const SPRITE_FILES: Record<string, string> = {
-  moki_walk: "motion/v6/moki-walk.mp4",
-  luma_wait_wave: "motion/v7/luma-wait-wave.mp4",
-  couple_hug: "motion/v7/couple-hug.mp4",
+  moki_walk: "motion/v8/moki-walk.mp4",
+  luma_wait_wave: "motion/v8/luma-wait-wave.mp4",
+  couple_hug: "motion/v8/couple-hug.mp4",
 };
 const SPRITE_MOTION_ACTIONS: Record<string, { action: string; repeat_count: number }> = {
   moki_walk: { action: "walk_cycle", repeat_count: 4 },
@@ -28,23 +28,18 @@ const RELEASED_SEQUENCE_BY_SCENE: Record<string, string> = {
   scene_2: "luma_wait_wave",
   scene_3: "couple_hug",
 };
+export const PRODUCTION_PROFILES: Record<string, Record<string, string>> = {
+  waiting_by_the_door: { scene_1: "apartment_entrance", scene_2: "apartment_entrance", scene_3: "living_room" },
+  kitchen_homecoming: { scene_1: "kitchen", scene_2: "kitchen", scene_3: "kitchen" },
+  living_room_reunion: { scene_1: "living_room", scene_2: "living_room", scene_3: "living_room" },
+  kitchen_to_living_reunion: { scene_1: "kitchen", scene_2: "kitchen", scene_3: "living_room" },
+  doorway_to_kitchen_reunion: { scene_1: "apartment_entrance", scene_2: "apartment_entrance", scene_3: "kitchen" },
+};
 const BACKGROUND_PLATES = new Set([
   "apartment_entrance",
   "living_room",
   "kitchen",
 ]);
-
-const BUBBLE_ASSET_ROOT =
-  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/templates/bubbles/comic_black_white_v1";
-
-function bubbleAssetUrl(mode: "speech" | "thought", side: string): string {
-  const resolvedSide = side === "right"
-    ? "right"
-    : mode === "thought" && side === "center"
-    ? "center"
-    : "left";
-  return `${BUBBLE_ASSET_ROOT}/${mode}_${resolvedSide}.png?v=${TEMPLATE_VERSION}`;
-}
 
 const CANONICAL_REFERENCE_IDS = [
   "ref_moki_standard_v2",
@@ -86,7 +81,9 @@ export const CHARACTER_SAFE_FRAME = Object.freeze({
 // from the same profile and validated before any provider request is built.
 export const SEQUENCE_GEOMETRY: Record<string, SequenceGeometry> = {
   moki_walk: {
-    layer: { x: 0.056, y: 0.450, width: 0.630, height: 0.350, end_x: 0.320 },
+    // The approved source animation faces left, so the layer must travel from
+    // right to left. The previous left-to-right path made Moki moonwalk.
+    layer: { x: 0.320, y: 0.450, width: 0.630, height: 0.350, end_x: 0.056 },
     characters: {
       cat_moki_01: {
         x: 0.415, y: 0.482, scale: 1, anchor_x: 0.5, anchor_y: 1,
@@ -134,9 +131,9 @@ const ANCHORS: Record<string, { x: number; y: number; width: number }> = {
   middle_right: { x: 586, y: 350, width: 430 },
 };
 
-const ACCENT_COLORS: Record<string, string> = {
-  cat_moki_01: "#4C86C6",
-  fox_luma_01: "#E982A1",
+const SPEAKER_LABELS: Record<string, { name: string; background: string; border: string }> = {
+  cat_moki_01: { name: "MOKI", background: "#F29A3D", border: "4px solid #2A1A12" },
+  fox_luma_01: { name: "LUMA", background: "#FFFFFF", border: "4px solid #2A1A12" },
 };
 
 const ALTERNATE_IMAGE_MOTIONS = new Set([
@@ -313,16 +310,6 @@ function pixelBox(box: { x: number; y: number; width: number; height: number }):
   };
 }
 
-function speakerHeadAnchor(sequence: string, speakerId: string): { x: number; y: number } {
-  const profile = validateSequenceGeometry(sequence);
-  const character = profile.characters[speakerId];
-  requireContract(character !== undefined, `${speakerId}: BUBBLE_SPEAKER_NOT_IN_MOTION_LAYER`);
-  return {
-    x: Math.round(character.head_anchor.x * CANVAS_WIDTH),
-    y: Math.round(character.head_anchor.y * CANVAS_HEIGHT),
-  };
-}
-
 function objectValue(value: unknown, code: string): JsonObject {
   requireContract(value !== null && typeof value === "object" && !Array.isArray(value), code);
   return value as JsonObject;
@@ -370,15 +357,6 @@ function wordCount(value: string): number {
 
 function round3(value: number): number {
   return Math.round((value + Number.EPSILON) * 1000) / 1000;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#x27;");
 }
 
 function validateStory(story: JsonObject): void {
@@ -527,10 +505,13 @@ function validateRenderInput(renderInput: JsonObject): Map<string, JsonObject> {
   requireContract(["persisted", "asset_resolution_pending", "assets_ready", "render_pending"].includes(String(renderInput.story_record_status)), "STORY_RECORD_STATUS_INVALID");
   const story = objectValue(renderInput.story, "STORY_OBJECT_MISSING");
   validateStory(story);
+  const archetypeId = stringValue(story.archetype_id, "ARCHETYPE_ID_MISSING");
+  const productionProfile = PRODUCTION_PROFILES[archetypeId];
+  requireContract(productionProfile !== undefined, "PRODUCTION_PROFILE_NOT_RELEASED");
   const options = objectValue(renderInput.render_options, "RENDER_OPTIONS_MISSING");
   requireContract(options.quality === "high", "RENDER_QUALITY_INVALID");
   requireContract(typeof options.cache === "boolean", "RENDER_CACHE_FLAG_INVALID");
-  requireContract(options.dialogue_mode === "speech_bubbles_only", "DIALOGUE_MODE_INVALID");
+  requireContract(options.dialogue_mode === "kinetic_text_v1", "DIALOGUE_MODE_INVALID");
   const audio = objectValue(renderInput.background_audio, "BACKGROUND_AUDIO_MISSING");
   requireContract(audio.enabled === true, "BACKGROUND_AUDIO_REQUIRED");
   const musicMode = String(audio.music_mode ?? "ORIGINAL_SAFE");
@@ -570,6 +551,7 @@ function validateRenderInput(renderInput: JsonObject): Map<string, JsonObject> {
       );
       const background = String(backgroundByScene[sceneId]);
       requireContract(BACKGROUND_PLATES.has(background), `${sceneId}: SPRITE_BACKGROUND_INVALID`);
+      requireContract(productionProfile[sceneId] === background, `${sceneId}: BACKGROUND_PROFILE_MISMATCH`);
       spriteAssetIndex.set(sceneId, {
         scene_id: sceneId,
         asset_id: `background_plate:${background}`,
@@ -641,64 +623,6 @@ function validateSoundCues(value: unknown, story: JsonObject): void {
   }
 }
 
-function sequenceForScene(scene: JsonObject): string {
-  const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
-  const sequence = RELEASED_SEQUENCE_BY_SCENE[sceneId];
-  requireContract(typeof sequence === "string", `${sceneId}: SPRITE_SEQUENCE_INVALID`);
-  return sequence;
-}
-
-function tailSideForTarget(targetX: number): string {
-  if (targetX < CANVAS_WIDTH * 0.45) return "left";
-  if (targetX > CANVAS_WIDTH * 0.55) return "right";
-  return "center";
-}
-
-function bubbleHeight(text: string, width: number): number {
-  const count = text.trim().length;
-  if (width >= 700) return count <= 42 ? 170 : 210;
-  if (count <= 22) return 170;
-  if (count <= 45) return 210;
-  return 245;
-}
-
-function bubbleFontSize(text: string, width: number): number {
-  const count = text.trim().length;
-  if (width >= 700) return count <= 58 ? 50 : 46;
-  if (count <= 34) return 50;
-  if (count <= 56) return 46;
-  return 42;
-}
-
-function bubbleHtml(
-  text: string,
-  elementWidth: number,
-  elementHeight: number,
-  bodyX: number,
-  bodyWidth: number,
-  bodyHeight: number,
-  tailX: number,
-  tailY: number,
-  fontSize: number,
-  speakerId: string,
-): string {
-  const radius = 34;
-  const bottom = bodyHeight - 8;
-  const leftJoin = Math.max(bodyX + radius + 12, Math.min(bodyX + bodyWidth - radius - 44, tailX - 16));
-  const rightJoin = Math.max(bodyX + radius + 44, Math.min(bodyX + bodyWidth - radius - 12, tailX + 16));
-  const path = `M${bodyX + radius} 8H${bodyX + bodyWidth - radius}Q${bodyX + bodyWidth - 8} 8 ${bodyX + bodyWidth - 8} ${radius}` +
-    `V${bottom - radius}Q${bodyX + bodyWidth - 8} ${bottom} ${bodyX + bodyWidth - radius} ${bottom}` +
-    `H${rightJoin}L${tailX} ${tailY}L${leftJoin} ${bottom}H${bodyX + radius}` +
-    `Q${bodyX + 8} ${bottom} ${bodyX + 8} ${bottom - radius}V${radius}Q${bodyX + 8} 8 ${bodyX + radius} 8Z`;
-  const textInset = 34;
-  return `<div data-moki-luma-bubble='speech-v4' data-speaker-id='${speakerId}' data-tail-target-x='${Math.round(tailX)}' data-tail-target-y='${Math.round(tailY)}' style='width:100%;height:100%;overflow:hidden'>` +
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${elementWidth} ${elementHeight}' width='100%' height='100%'>` +
-    `<path d='${path}' fill='#FFFFFF' stroke='#111111' stroke-width='10' stroke-linejoin='round'/>` +
-    `<foreignObject x='${bodyX + textInset}' y='22' width='${bodyWidth - textInset * 2}' height='${bodyHeight - 52}'>` +
-    `<div xmlns='http://www.w3.org/1999/xhtml' style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Nunito,Arial,sans-serif;font-size:${fontSize}px;font-weight:800;line-height:1.12;color:#111111;overflow-wrap:anywhere;">${escapeHtml(text)}</div>` +
-    "</foreignObject></svg></div>";
-}
-
 function dialogueTiming(count: number, sceneDuration: number): Array<[number, number]> {
   if (count === 0) return [];
   if (count === 1) return [[0.4, round3(Math.max(1.2, sceneDuration - 0.4 - 0.35))]];
@@ -710,207 +634,25 @@ function dialogueTiming(count: number, sceneDuration: number): Array<[number, nu
   ];
 }
 
-type BubbleMode = "speech" | "thought";
-
-function resolveBubbleMode(bubble: JsonObject): BubbleMode {
-  const explicitMode = bubble.mode ?? bubble.dialogue_mode ?? bubble.bubble_type;
-  if (explicitMode !== undefined) {
-    requireContract(explicitMode === "speech" || explicitMode === "thought", "DIALOGUE_MODE_INVALID");
-    return explicitMode;
+function splitDialogueLines(text: string): string[] {
+  const words = text.trim().split(/\s+/u).filter(Boolean);
+  const lineCount = words.length <= 4 ? 2 : 3;
+  const lines: string[] = [];
+  let cursor = 0;
+  for (let line = 0; line < lineCount; line += 1) {
+    const remainingWords = words.length - cursor;
+    const remainingLines = lineCount - line;
+    const take = Math.ceil(remainingWords / remainingLines);
+    lines.push(words.slice(cursor, cursor + take).join(" "));
+    cursor += take;
   }
-  // Compatibility for stories created before explicit bubble modes existed.
-  return bubble.delivery === "quiet" ? "thought" : "speech";
+  return lines.filter(Boolean);
 }
 
-function timedDecoration(
-  id: string,
-  text: string,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  start: number,
-  duration: number,
-  settings: JsonObject,
-  zIndex: number,
-): JsonObject {
-  return {
-    id,
-    type: "text",
-    style: "001",
-    text,
-    settings,
-    position: "custom",
-    x: Math.round(x),
-    y: Math.round(y),
-    width: Math.round(width),
-    height: Math.round(height),
-    start,
-    duration,
-    "fade-in": 0.15,
-    "fade-out": 0.15,
-    cache: true,
-    "z-index": zIndex,
-  };
-}
-
-function circleDecoration(
-  id: string,
-  x: number,
-  y: number,
-  size: number,
-  fill: string,
-  start: number,
-  duration: number,
-  zIndex: number,
-): JsonObject {
-  return timedDecoration(
-    id,
-    "•",
-    x,
-    y,
-    size,
-    size,
-    start,
-    duration,
-    {
-      "font-family": "Arial",
-      "font-size": "1px",
-      color: fill,
-      "background-color": fill,
-      "text-align": "center",
-      "vertical-position": "center",
-      "horizontal-position": "center",
-      "line-height": "1",
-      "border-radius": "50%",
-    },
-    zIndex,
-  );
-}
-
-function ringDecorations(
-  id: string,
-  centerX: number,
-  centerY: number,
-  outerSize: number,
-  accent: string,
-  start: number,
-  duration: number,
-  zIndex: number,
-): JsonObject[] {
-  const innerSize = Math.max(8, outerSize - 10);
-  return [
-    circleDecoration(id + "_outline", centerX - outerSize / 2, centerY - outerSize / 2, outerSize, accent, start, duration, zIndex),
-    circleDecoration(id + "_fill", centerX - innerSize / 2, centerY - innerSize / 2, innerSize, "#FFFDF9", start, duration, zIndex + 1),
-  ];
-}
-
-function pointerCenterX(width: number, side: string): number {
-  if (side === "left") return 78;
-  if (side === "right") return width - 78;
-  return width / 2;
-}
-
-function speechTailElements(
-  id: string,
-  anchor: { x: number; y: number; width: number },
-  height: number,
-  side: string,
-  accent: string,
-  start: number,
-  duration: number,
-): JsonObject[] {
-  const centerX = anchor.x + pointerCenterX(anchor.width, side);
-  return [
-    timedDecoration(
-      id + "_tail_outline",
-      "▼",
-      centerX - 38,
-      anchor.y + height - 8,
-      76,
-      76,
-      start,
-      duration,
-      {
-        "font-family": "Arial",
-        "font-size": "72px",
-        "font-weight": "900",
-        color: accent,
-        "text-align": "center",
-        "vertical-position": "center",
-        "horizontal-position": "center",
-        "line-height": "1",
-      },
-      20,
-    ),
-    timedDecoration(
-      id + "_tail_fill",
-      "▼",
-      centerX - 29,
-      anchor.y + height - 4,
-      58,
-      58,
-      start,
-      duration,
-      {
-        "font-family": "Arial",
-        "font-size": "54px",
-        "font-weight": "900",
-        color: "#FFFDF9",
-        "text-align": "center",
-        "vertical-position": "center",
-        "horizontal-position": "center",
-        "line-height": "1",
-      },
-      21,
-    ),
-  ];
-}
-
-function thoughtCloudElements(
-  id: string,
-  anchor: { x: number; y: number; width: number },
-  height: number,
-  side: string,
-  accent: string,
-  start: number,
-  duration: number,
-): JsonObject[] {
-  const elements: JsonObject[] = [];
-  const lobes = [
-    { x: 0.10, y: -0.03, size: 0.40 },
-    { x: 0.29, y: -0.12, size: 0.52 },
-    { x: 0.50, y: -0.16, size: 0.58 },
-    { x: 0.71, y: -0.11, size: 0.50 },
-    { x: 0.90, y: -0.02, size: 0.38 },
-  ];
-  for (const [index, lobe] of lobes.entries()) {
-    const outerSize = Math.round(height * lobe.size);
-    const centerX = anchor.x + anchor.width * lobe.x;
-    const centerY = anchor.y + height * lobe.y + outerSize / 2;
-    elements.push(...ringDecorations(id + "_cloud_" + index, centerX, centerY, outerSize, accent, start, duration, 20));
-  }
-
-  const originX = anchor.x + pointerCenterX(anchor.width, side);
-  const direction = side === "left" ? -1 : side === "right" ? 1 : 0;
-  const dots = [
-    { dx: 0, dy: height + 18, size: 48 },
-    { dx: direction * 24, dy: height + 64, size: 34 },
-    { dx: direction * 40, dy: height + 102, size: 24 },
-  ];
-  for (const [index, dot] of dots.entries()) {
-    elements.push(...ringDecorations(
-      id + "_thought_dot_" + index,
-      originX + dot.dx,
-      anchor.y + dot.dy,
-      dot.size,
-      accent,
-      start,
-      duration,
-      20,
-    ));
-  }
-  return elements;
+function dialogueAlignment(anchorName: string): "left" | "center" | "right" {
+  if (anchorName.endsWith("_right")) return "right";
+  if (anchorName.endsWith("_center")) return "center";
+  return "left";
 }
 
 function buildDialogueElements(scene: JsonObject): JsonObject[] {
@@ -920,130 +662,101 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
   const timing = dialogueTiming(dialogue.length, numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID"));
   const elements: JsonObject[] = [];
 
-  for (const [index, bubble] of dialogue.entries()) {
-    const anchorName = stringValue(bubble.bubble_anchor, "DIALOGUE_ANCHOR_INVALID");
-    const anchor = ANCHORS[anchorName];
-    requireContract(anchor !== undefined, "DIALOGUE_ANCHOR_INVALID");
-    const text = stringValue(bubble.text, "DIALOGUE_TEXT_MISSING").trim();
-    const speakerId = stringValue(bubble.speaker_character_id, "DIALOGUE_SPEAKER_MISSING");
-    requireContract(typeof ACCENT_COLORS[speakerId] === "string", "DIALOGUE_SPEAKER_INVALID");
-    const sequence = sequenceForScene(scene);
-    const target = speakerHeadAnchor(sequence, speakerId);
-    const bubbleTiming = timing[index];
-    requireContract(bubbleTiming !== undefined, "DIALOGUE_TIMING_INVALID");
-    const [start, duration] = bubbleTiming;
-    const side = tailSideForTarget(target.x);
-    const mode = resolveBubbleMode(bubble);
-    const id = String(scene.scene_id) + "_bubble_" + String(bubble.bubble_order);
-
-    const renderedWidth = Math.min(anchor.width, 640);
-    const renderedHeight = Math.round(renderedWidth * (mode === "thought" ? 720 / 900 : 520 / 900));
-    const renderedX = Math.round(anchor.x + (anchor.width - renderedWidth) / 2);
-    const renderedY = Math.round(anchor.y);
-    const horizontalInset = Math.round(renderedWidth * (mode === "thought" ? 0.11 : 0.10));
-    const textY = renderedY + Math.round(renderedHeight * (mode === "thought" ? 0.06 : 0.07));
-    const textHeight = Math.round(renderedHeight * (mode === "thought" ? 0.62 : 0.66));
-
-    if (mode === "speech") {
-      const bodyHeight = bubbleHeight(text, renderedWidth);
-      const speechY = Math.max(renderedY, Math.round(target.y - 560));
-      const elementX = Math.min(renderedX, target.x - 24);
-      const elementRight = Math.max(renderedX + renderedWidth, target.x + 24);
-      const elementWidth = elementRight - elementX;
-      const elementHeight = target.y - speechY + 12;
-      const bodyX = renderedX - elementX;
-      const tailX = target.x - elementX;
-      const tailY = target.y - speechY;
-      requireContract(
-        elementX >= CHARACTER_SAFE_FRAME.left * CANVAS_WIDTH &&
-          elementRight <= CHARACTER_SAFE_FRAME.right * CANVAS_WIDTH &&
-          speechY >= CHARACTER_SAFE_FRAME.top * CANVAS_HEIGHT &&
-          speechY + elementHeight <= CHARACTER_SAFE_FRAME.bottom * CANVAS_HEIGHT,
-        `${scene.scene_id}: BUBBLE_OUT_OF_SAFE_FRAME`,
-      );
-      requireContract(Math.hypot(elementX + tailX - target.x, speechY + tailY - target.y) <= 1, `${scene.scene_id}: BUBBLE_TARGET_INVALID`);
-      elements.push({
-        id,
-        type: "html",
-        html: bubbleHtml(
-          text,
-          elementWidth,
-          elementHeight,
-          bodyX,
-          renderedWidth,
-          bodyHeight,
-          tailX,
-          tailY,
-          bubbleFontSize(text, renderedWidth),
-          speakerId,
-        ),
-        position: "custom",
-        x: elementX,
-        y: speechY,
-        width: elementWidth,
-        height: elementHeight,
-        start,
-        duration,
-        "fade-in": 0.15,
-        "fade-out": 0.15,
-        cache: true,
-        "z-index": 22,
-        comment: `Approved speech-v4 bubble whose tail targets ${speakerId}.head_anchor at canvas (${target.x},${target.y}).`,
-      });
-      continue;
-    }
+  for (const [index, entry] of dialogue.entries()) {
+    const anchorName = stringValue(entry.bubble_anchor, "DIALOGUE_ANCHOR_INVALID");
+    requireContract(ANCHORS[anchorName] !== undefined, "DIALOGUE_ANCHOR_INVALID");
+    const text = stringValue(entry.text, "DIALOGUE_TEXT_MISSING").trim();
+    const speakerId = stringValue(entry.speaker_character_id, "DIALOGUE_SPEAKER_MISSING");
+    const speaker = SPEAKER_LABELS[speakerId];
+    requireContract(speaker !== undefined, "DIALOGUE_SPEAKER_INVALID");
+    const entryTiming = timing[index];
+    requireContract(entryTiming !== undefined, "DIALOGUE_TIMING_INVALID");
+    const [start, duration] = entryTiming;
+    const alignment = dialogueAlignment(anchorName);
+    const groupId = `${String(scene.scene_id)}_dialogue_${String(entry.bubble_order)}`;
+    const lines = splitDialogueLines(text);
+    const left = 90;
+    const width = 900;
+    const labelWidth = 220;
+    const labelX = alignment === "right"
+      ? left + width - labelWidth
+      : alignment === "center"
+      ? left + (width - labelWidth) / 2
+      : left;
 
     elements.push({
-      id: id + "_shape",
-      type: "image",
-      src: bubbleAssetUrl(mode, side),
-      position: "custom",
-      x: renderedX,
-      y: renderedY,
-      width: Math.round(renderedWidth),
-      height: renderedHeight,
-      start,
-      duration,
-      "fade-in": 0.15,
-      "fade-out": 0.15,
-      cache: true,
-      "z-index": 20,
-      comment: "Approved comic_black_white_v1 " + mode + " bubble template.",
-    });
-
-    elements.push({
-      id,
+      id: `${groupId}_name`,
       type: "text",
       style: "001",
-      text,
+      text: speaker.name,
       settings: {
         "font-family": "Nunito",
-        "font-size": String(bubbleFontSize(text, renderedWidth) - (mode === "thought" ? 2 : 0)) + "px",
-        "font-weight": "800",
-        color: "#111111",
-        "background-color": "rgba(255,255,255,0)",
+        "font-size": "38px",
+        "font-weight": "900",
+        color: "#2A1A12",
+        "background-color": speaker.background,
         "text-align": "center",
         "vertical-position": "center",
         "horizontal-position": "center",
-        "line-height": "1.12",
-        margin: "8px 12px",
-        border: "0px solid transparent",
-        "border-radius": "0px",
-        "box-shadow": "none",
+        "line-height": "1",
+        margin: "8px 18px",
+        border: speaker.border,
+        "border-radius": "36px",
+        "box-shadow": "0 6px 0 rgba(42,26,18,0.20)",
       },
       position: "custom",
-      x: renderedX + horizontalInset,
-      y: textY,
-      width: Math.round(renderedWidth - horizontalInset * 2),
-      height: textHeight,
+      x: Math.round(labelX),
+      y: 150,
+      width: labelWidth,
+      height: 72,
       start,
       duration,
-      "fade-in": 0.15,
-      "fade-out": 0.15,
+      "fade-in": 0.18,
+      "fade-out": 0.2,
       cache: true,
       "z-index": 22,
-      comment: mode + " bubble text for " + speakerId + "; shape is the approved black-and-white template.",
+      comment: `kinetic-dialogue-v1 speaker=${speakerId} role=name`,
     });
+
+    const dialogueEnd = start + duration;
+    for (const [lineIndex, line] of lines.entries()) {
+      const lineStart = round3(start + 0.12 + lineIndex * 0.10);
+      const emphasized = lineIndex === Math.floor(lines.length / 2);
+      elements.push({
+        id: `${groupId}_line_${lineIndex + 1}`,
+        type: "text",
+        style: "001",
+        text: line,
+        settings: {
+          "font-family": "Nunito",
+          "font-size": emphasized ? "92px" : "74px",
+          "font-weight": "900",
+          color: emphasized ? "#FF6B61" : "#0B1F59",
+          "background-color": "rgba(255,255,255,0)",
+          "text-align": alignment,
+          "vertical-position": "center",
+          "horizontal-position": alignment,
+          "line-height": "1.02",
+          margin: "0px",
+          border: "0px solid transparent",
+          "border-radius": "0px",
+          "box-shadow": "none",
+          "text-shadow": "0 4px 0 #FFF8EE, 0 0 12px rgba(255,248,238,0.85)",
+        },
+        position: "custom",
+        x: left,
+        y: 248 + lineIndex * 108,
+        width,
+        height: 104,
+        start: lineStart,
+        duration: round3(Math.max(0.5, dialogueEnd - lineStart)),
+        "fade-in": 0.18,
+        "fade-out": 0.2,
+        cache: true,
+        "z-index": 22,
+        comment: `kinetic-dialogue-v1 speaker=${speakerId} role=line emphasis=${emphasized}`,
+      });
+    }
   }
 
   return elements;
@@ -1143,8 +856,8 @@ function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): 
   if (geometry.layer.end_x !== undefined) {
     const endX = Math.round(geometry.layer.end_x * CANVAS_WIDTH);
     element.keyframes = [
-      { time: 0, x: layer.x, y: layer.y, easing: "ease-in-out-sine" },
-      { time: round3(sceneDuration), x: endX, y: layer.y, easing: "ease-in-out-sine" },
+      { time: 0, x: layer.x, y: layer.y, easing: "linear" },
+      { time: round3(sceneDuration), x: endX, y: layer.y, easing: "linear" },
     ];
   }
   return [element];
@@ -1291,8 +1004,9 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
       story_schema_version: story.schema_version,
       expected_duration_seconds: story.duration_seconds,
       requested_fps: OUTPUT_FPS,
-      accepted_output_fps: [30, 60],
+      accepted_output_fps: [60],
       scene_count: story.scene_count,
+      production_profile_id: story.archetype_id,
       expected_storage_bucket: "renders-public",
       expected_storage_path: `${storyId}/${renderInput.render_job_id}.mp4`,
       content_mode: story.content_mode ?? "evergreen",
@@ -1383,6 +1097,10 @@ export async function prepareRenderPayload(request: JsonObject, privateAssetSign
   const spriteMotion = objectValue(request.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID");
   const story = spriteMotion.enabled ? structuredClone(sourceStory) : sourceStory;
   if (spriteMotion.enabled) {
+    const archetypeId = stringValue(story.archetype_id, "ARCHETYPE_ID_MISSING");
+    const productionProfile = PRODUCTION_PROFILES[archetypeId];
+    requireContract(productionProfile !== undefined, "PRODUCTION_PROFILE_NOT_RELEASED");
+    spriteMotion.background_by_scene = structuredClone(productionProfile);
     const sequenceByScene = objectValue(spriteMotion.sequence_by_scene, "SPRITE_SEQUENCE_MAP_MISSING");
     for (const sceneValue of arrayValue(story.scenes, "SCENES_ARRAY_MISSING")) {
       const scene = objectValue(sceneValue, "SCENE_OBJECT_INVALID");
@@ -1425,7 +1143,7 @@ export async function prepareRenderPayload(request: JsonObject, privateAssetSign
     background_audio: request.background_audio ?? { enabled: false, music_mode: "ORIGINAL_SAFE" },
     sound_cues: request.sound_cues ?? [],
     webhook: request.webhook ?? { strategy: "none" },
-    render_options: request.render_options ?? { quality: "high", cache: false, dialogue_mode: "speech_bubbles_only" },
+    render_options: request.render_options ?? { quality: "high", cache: false, dialogue_mode: "kinetic_text_v1" },
     sprite_motion: spriteMotion,
   };
   const movie = buildMoviePayload(renderInput);

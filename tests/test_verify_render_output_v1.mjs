@@ -27,7 +27,7 @@ function fixture(fps, seconds) {
   return box("moov", trak);
 }
 
-for (const fps of [30, 60]) {
+for (const fps of [60]) {
   const timing = inspectMp4VideoTiming(fixture(fps, 12));
   assert.equal(timing.fps, fps);
   assert.equal(timing.durationSeconds, 12);

@@ -4,16 +4,15 @@ const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
 };
-const CONTRACT_VERSION = "8.0";
-const CONTRACT = "normalized_geometry_30fps_private_assets_v8";
+const CONTRACT_VERSION = "13.0";
+const CONTRACT = "five_profile_rotation_end_to_end_60fps_private_assets_v13";
 const ASSET_HOST = "tkpwkhxtgyksuqbdpufx.supabase.co";
 const MOTION_PREFIX_BY_SCENE: Record<string, string> = {
-  scene_1: "/storage/v1/object/sign/assets-private/motion/v6/",
-  scene_2: "/storage/v1/object/sign/assets-private/motion/v7/",
-  scene_3: "/storage/v1/object/sign/assets-private/motion/v7/",
+  scene_1: "/storage/v1/object/sign/assets-private/motion/v8/",
+  scene_2: "/storage/v1/object/sign/assets-private/motion/v8/",
+  scene_3: "/storage/v1/object/sign/assets-private/motion/v8/",
 };
 const BACKGROUND_PREFIX = "/storage/v1/object/public/assets-public/motion/v2/backgrounds/";
-const BUBBLE_PREFIX = "/storage/v1/object/public/assets-public/templates/bubbles/comic_black_white_v1/";
 const MUSIC_PREFIX = "/storage/v1/object/sign/audio-private/music/v5/";
 const FOLEY_PREFIX = "/storage/v1/object/sign/audio-private/foley/v4/";
 const FOLEY_PRIVATE_PATH: Record<string, string> = {
@@ -27,10 +26,12 @@ const EXPECTED_MOTION_FILE: Record<string, string> = {
   scene_2: "luma-wait-wave.mp4",
   scene_3: "couple-hug.mp4",
 };
-const EXPECTED_BACKGROUND_FILE: Record<string, string> = {
-  scene_1: "apartment_entrance.png",
-  scene_2: "apartment_entrance.png",
-  scene_3: "living_room.png",
+const EXPECTED_BACKGROUND_BY_PROFILE: Record<string, Record<string, string>> = {
+  waiting_by_the_door: { scene_1: "apartment_entrance.png", scene_2: "apartment_entrance.png", scene_3: "living_room.png" },
+  kitchen_homecoming: { scene_1: "kitchen.png", scene_2: "kitchen.png", scene_3: "kitchen.png" },
+  living_room_reunion: { scene_1: "living_room.png", scene_2: "living_room.png", scene_3: "living_room.png" },
+  kitchen_to_living_reunion: { scene_1: "kitchen.png", scene_2: "kitchen.png", scene_3: "living_room.png" },
+  doorway_to_kitchen_reunion: { scene_1: "apartment_entrance.png", scene_2: "apartment_entrance.png", scene_3: "kitchen.png" },
 };
 const FOLEY_RENDER_VOLUME: Record<string, number> = {
   walking_soft: 1.2,
@@ -39,7 +40,7 @@ const FOLEY_RENDER_VOLUME: Record<string, number> = {
   hug_fabric_soft: 1.4,
 };
 const EXPECTED_GEOMETRY: Record<string, { x: number; y: number; width: number; height: number }> = {
-  scene_1: { x: 60, y: 864, width: 680, height: 672 },
+  scene_1: { x: 346, y: 864, width: 680, height: 672 },
   scene_2: { x: 200, y: 864, width: 680, height: 672 },
   scene_3: { x: 90, y: 820, width: 900, height: 900 },
 };
@@ -181,9 +182,13 @@ async function loadApprovedFoley(storyId: string): Promise<unknown> {
 
 function validateBaseMovie(movie: JsonObject): JsonObject[] {
   requireContract(movie.width === 1080 && movie.height === 1920, "MOVIE_DIMENSIONS_INVALID");
-  requireContract(movie.fps === 30, "MOVIE_FPS_INVALID");
+  requireContract(movie.fps === 60, "MOVIE_FPS_INVALID");
   const scenes = arrayValue(movie.scenes, "MOVIE_SCENES_MISSING").map((entry) => objectValue(entry, "MOVIE_SCENE_INVALID"));
   requireContract(scenes.length === 3, "MOVIE_SCENE_COUNT_INVALID");
+  const clientData = objectValue(movie["client-data"], "CLIENT_DATA_MISSING");
+  const profileId = String(clientData.production_profile_id ?? "");
+  const expectedBackground = EXPECTED_BACKGROUND_BY_PROFILE[profileId];
+  requireContract(expectedBackground !== undefined, "PRODUCTION_PROFILE_NOT_RELEASED");
 
   for (const [index, scene] of scenes.entries()) {
     const sceneId = `scene_${index + 1}`;
@@ -193,7 +198,7 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
     const backgrounds = elements.filter((element) => element.type === "image" && element["z-index"] === 0);
     requireContract(backgrounds.length === 1, `${sceneId}: BACKGROUND_LAYER_REQUIRED`);
     const backgroundUrl = trustedAssetUrl(backgrounds[0].src, BACKGROUND_PREFIX, `${sceneId}: BACKGROUND_URL_INVALID`);
-    requireContract(new URL(backgroundUrl).pathname.endsWith(`/${EXPECTED_BACKGROUND_FILE[sceneId]}`), `${sceneId}: BACKGROUND_ACTION_MISMATCH`);
+    requireContract(new URL(backgroundUrl).pathname.endsWith(`/${expectedBackground[sceneId]}`), `${sceneId}: BACKGROUND_ACTION_MISMATCH`);
 
     const motions = elements.filter((element) => element.type === "video" && element["z-index"] === 5);
     requireContract(motions.length === 1, `${sceneId}: CHARACTER_MOTION_LAYER_REQUIRED`);
@@ -205,64 +210,63 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
     requireContract(motion.x === geometry.x && motion.y === geometry.y && motion.width === geometry.width && motion.height === geometry.height, `${sceneId}: CHARACTER_SAFE_AREA_INVALID`);
     if (sceneId === "scene_1") {
       const keyframes = arrayValue(motion.keyframes, `${sceneId}: MOTION_KEYFRAMES_REQUIRED`).map((entry) => objectValue(entry, `${sceneId}: MOTION_KEYFRAME_INVALID`));
-      requireContract(keyframes.length === 2 && keyframes[0].x === 60 && keyframes[1].x === 346, `${sceneId}: MOTION_SAFE_PATH_INVALID`);
+      requireContract(
+        keyframes.length === 2
+          && keyframes[0].x === 346 && keyframes[1].x === 60
+          && keyframes.every((keyframe) => keyframe.easing === "linear"),
+        `${sceneId}: MOTION_SAFE_PATH_INVALID`,
+      );
     }
     const chroma = objectValue(motion["chroma-key"], `${sceneId}: CHROMA_KEY_REQUIRED`);
     requireContract(chroma.color === "#00B140" && chroma.similarity === 0.18 && chroma.blend === 0.06, `${sceneId}: CHROMA_KEY_INVALID`);
 
-    const bubbleShapes = elements.filter((element) => typeof element.id === "string" && element.id.endsWith("_shape"));
-    const bubbles = elements.filter((element) => typeof element.id === "string" && /^scene_\d+_bubble_\d+$/.test(element.id));
-    const speechBubbles = bubbles.filter((element) => element.type === "html");
-    const thoughtTexts = bubbles.filter((element) => element.type === "text");
-    requireContract(bubbleShapes.length === thoughtTexts.length, `${sceneId}: THOUGHT_BUBBLE_SHAPE_TEXT_MISMATCH`);
-    for (const speech of speechBubbles) {
-      const html = typeof speech.html === "string" ? speech.html : "";
-      const speakerId = html.match(/data-speaker-id='([^']+)'/)?.[1] ?? "";
-      const localTargetX = Number(html.match(/data-tail-target-x='([^']+)'/)?.[1]);
-      const localTargetY = Number(html.match(/data-tail-target-y='([^']+)'/)?.[1]);
-      const expectedTarget = EXPECTED_HEAD_ANCHOR[sceneId]?.[speakerId];
-      requireContract(
-        html.includes("data-moki-luma-bubble='speech-v4'")
-          && html.includes("fill='#FFFFFF'")
-          && html.includes("stroke='#111111'")
-          && html.includes("font-family:Nunito")
-          && speech["z-index"] === 22,
-        `${sceneId}: SPEECH_BUBBLE_STANDARD_INVALID`,
-      );
-      requireContract(expectedTarget !== undefined, `${sceneId}: BUBBLE_SPEAKER_MAPPING_INVALID`);
-      requireContract(
-        Math.hypot(Number(speech.x) + localTargetX - expectedTarget.x, Number(speech.y) + localTargetY - expectedTarget.y) <= 50,
-        `${sceneId}: BUBBLE_TARGET_INVALID`,
-      );
-      requireContract(
-        Number(speech.x) >= 54 && Number(speech.y) >= 77
-          && Number(speech.x) + Number(speech.width) <= 1026
-          && Number(speech.y) + Number(speech.height) <= 1805,
-        `${sceneId}: BUBBLE_OUT_OF_SAFE_FRAME`,
-      );
-    }
-    for (const text of thoughtTexts) {
-      const shape = bubbleShapes.find((candidate) => candidate.id === `${text.id}_shape`);
-      requireContract(shape !== undefined, `${sceneId}: BUBBLE_PAIR_INVALID`);
-      trustedAssetUrl(shape.src, BUBBLE_PREFIX, `${sceneId}: BUBBLE_TEMPLATE_INVALID`);
-      requireContract(shape.type === "image" && shape["z-index"] === 20, `${sceneId}: BUBBLE_SHAPE_STYLE_INVALID`);
-      const settings = objectValue(text.settings, `${sceneId}: BUBBLE_TEXT_SETTINGS_MISSING`);
-      requireContract(
-        text.type === "text" && text["z-index"] === 22
-          && settings["font-family"] === "Nunito" && settings["font-weight"] === "800"
-          && settings.color === "#111111" && settings["background-color"] === "rgba(255,255,255,0)"
-          && settings.border === "0px solid transparent",
-        `${sceneId}: BUBBLE_TEXT_STYLE_INVALID`,
-      );
-    }
+    const names = elements.filter((element) => typeof element.id === "string" && /^scene_\d+_dialogue_\d+_name$/.test(element.id));
+    const lines = elements.filter((element) => typeof element.id === "string" && /^scene_\d+_dialogue_\d+_line_[123]$/.test(element.id));
+    requireContract(elements.every((element) => element.type !== "html"), `${sceneId}: SPEECH_BUBBLE_FORBIDDEN`);
     requireContract(
-      elements.filter((element) => element.type === "image").every((element) => element["z-index"] === 0 || bubbleShapes.includes(element)),
-      `${sceneId}: UNAPPROVED_IMAGE_LAYER`,
+      elements.every((element) => typeof element.id !== "string" || !element.id.includes("_bubble_") && !element.id.endsWith("_shape")),
+      `${sceneId}: SPEECH_BUBBLE_FORBIDDEN`,
     );
-    requireContract(
-      elements.filter((element) => element.type === "html").every((element) => speechBubbles.includes(element)),
-      `${sceneId}: UNAPPROVED_HTML_LAYER`,
-    );
+    for (const name of names) {
+      const settings = objectValue(name.settings, `${sceneId}: DIALOGUE_NAME_SETTINGS_MISSING`);
+      const groupId = String(name.id).replace(/_name$/, "");
+      const groupLines = lines.filter((line) => String(line.id).startsWith(`${groupId}_line_`));
+      requireContract(groupLines.length >= 2 && groupLines.length <= 3, `${sceneId}: KINETIC_DIALOGUE_LINE_COUNT_INVALID`);
+      requireContract(
+        name.type === "text" && name["z-index"] === 22
+          && name["fade-in"] === 0.18 && name["fade-out"] === 0.2
+          && settings["font-family"] === "Nunito" && settings["font-weight"] === "900"
+          && settings.color === "#2A1A12" && settings.border === "4px solid #2A1A12"
+          && settings["border-radius"] === "36px",
+        `${sceneId}: DIALOGUE_NAME_STYLE_INVALID`,
+      );
+      if (name.text === "MOKI") {
+        requireContract(settings["background-color"] === "#F29A3D", `${sceneId}: MOKI_LABEL_COLOR_INVALID`);
+      } else if (name.text === "LUMA") {
+        requireContract(settings["background-color"] === "#FFFFFF", `${sceneId}: LUMA_LABEL_COLOR_INVALID`);
+      } else {
+        throw new ContractError(`${sceneId}: DIALOGUE_SPEAKER_LABEL_INVALID`);
+      }
+      const sortedLines = groupLines.sort((left, right) => Number(left.start) - Number(right.start));
+      requireContract(sortedLines.every((line, lineIndex) => {
+        const lineSettings = objectValue(line.settings, `${sceneId}: KINETIC_DIALOGUE_SETTINGS_MISSING`);
+        const expectedColor = lineIndex === Math.floor(sortedLines.length / 2) ? "#FF6B61" : "#0B1F59";
+        return line.type === "text" && line["z-index"] === 22
+          && line["fade-in"] === 0.18 && line["fade-out"] === 0.2
+          && Number(line.start) > Number(name.start)
+          && Number(line.x) >= 54 && Number(line.y) >= 77
+          && Number(line.x) + Number(line.width) <= 1026
+          && Number(line.y) + Number(line.height) <= 1805
+          && lineSettings["font-family"] === "Nunito" && lineSettings["font-weight"] === "900"
+          && lineSettings["background-color"] === "rgba(255,255,255,0)"
+          && lineSettings.border === "0px solid transparent"
+          && lineSettings.color === expectedColor;
+      }), `${sceneId}: KINETIC_DIALOGUE_STYLE_INVALID`);
+      requireContract(sortedLines.every((line, lineIndex) => lineIndex === 0 || Number(line.start) > Number(sortedLines[lineIndex - 1].start)), `${sceneId}: KINETIC_DIALOGUE_STAGGER_INVALID`);
+    }
+    requireContract(lines.every((line) => names.some((name) => String(line.id).startsWith(String(name.id).replace(/_name$/, "_line_")))), `${sceneId}: KINETIC_DIALOGUE_ORPHAN_LINE`);
+    requireContract(elements.filter((element) => element.type === "text").length === names.length + lines.length, `${sceneId}: UNAPPROVED_TEXT_LAYER`);
+    requireContract(elements.filter((element) => element.type === "image").every((element) => element["z-index"] === 0), `${sceneId}: UNAPPROVED_IMAGE_LAYER`);
     requireContract(elements.filter((element) => element.type === "video").length === 1, `${sceneId}: UNAPPROVED_VIDEO_LAYER`);
   }
   const total = scenes.reduce((sum, scene) => sum + Number(scene.duration), 0);
@@ -345,7 +349,7 @@ Deno.serve(async (request: Request) => {
     const clientData = objectValue(movie["client-data"], "CLIENT_DATA_MISSING");
     clientData.production_contract = CONTRACT;
     clientData.production_contract_version = CONTRACT_VERSION;
-    clientData.layer_model = "background_plus_planar_character_motion_plus_bubbles";
+    clientData.layer_model = "background_plus_planar_character_motion_plus_kinetic_dialogue";
     clientData.foley_event_count = foleyCount;
     clientData.music_required = true;
     return response(200, { ok: true, contract_version: CONTRACT_VERSION, production_contract: CONTRACT, movie });

@@ -44,6 +44,7 @@ const scene = (number, fn, action) => ({
 const story = {
   schema_version: "1.0", story_id: "story_apply_v4_test", status: "generated", language: "en", positive_ending: true,
   scene_count: 3, duration_seconds: 12,
+  archetype_id: "waiting_by_the_door",
   canonical_system: { style_id: "plain_chubby_comic_v2", character_ids: ["cat_moki_01", "fox_luma_01"], reference_ids: references, character_freeze: "active" },
   production_constraints: { width_px: 1080, height_px: 1920, aspect_ratio: "9:16", embedded_text_forbidden: true },
   scenes: [scene(1, "setup", "walk_cycle"), scene(2, "turn", "foot_tap"), scene(3, "resolution", "hug_squeeze")],
@@ -81,7 +82,7 @@ const invoke = async (body) => {
   return { status: response.status, body: await response.json() };
 };
 
-const contract = { contract_version: "8.0", production_contract: "normalized_geometry_30fps_private_assets_v8" };
+const contract = { contract_version: "13.0", production_contract: "five_profile_rotation_end_to_end_60fps_private_assets_v13" };
 const accepted = await invoke({ ...contract, base_movie: base.movie, sound_effects: effects });
 assert.equal(accepted.status, 200);
 assert.equal(accepted.body.ok, true);
@@ -105,16 +106,16 @@ assert.equal(noBackground.body.error_code, "scene_1: BACKGROUND_LAYER_REQUIRED")
 
 const wrongMotionMovie = structuredClone(base.movie);
 wrongMotionMovie.scenes[0].elements.find((entry) => entry.type === "video").src =
-  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v6/luma-wait-wave.mp4?token=test";
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v8/luma-wait-wave.mp4?token=test";
 const wrongMotion = await invoke({ ...contract, base_movie: wrongMotionMovie, sound_effects: effects });
 assert.equal(wrongMotion.status, 422);
 assert.equal(wrongMotion.body.error_code, "scene_1: MOTION_ACTION_MISMATCH");
 
-const tamperedBubbleMovie = structuredClone(base.movie);
-tamperedBubbleMovie.scenes[0].elements.find((entry) => entry.id === "scene_1_bubble_1").html = "<div>broken</div>";
-const tamperedBubble = await invoke({ ...contract, base_movie: tamperedBubbleMovie, sound_effects: effects });
-assert.equal(tamperedBubble.status, 422);
-assert.equal(tamperedBubble.body.error_code, "scene_1: SPEECH_BUBBLE_STANDARD_INVALID");
+const tamperedNameMovie = structuredClone(base.movie);
+tamperedNameMovie.scenes[0].elements.find((entry) => entry.id === "scene_1_dialogue_1_name").settings["background-color"] = "#FFFFFF";
+const tamperedName = await invoke({ ...contract, base_movie: tamperedNameMovie, sound_effects: effects });
+assert.equal(tamperedName.status, 422);
+assert.equal(tamperedName.body.error_code, "scene_1: MOKI_LABEL_COLOR_INVALID");
 
 const incompleteQa = structuredClone(effects);
 incompleteQa[0].qa_passes[2].semantic_match = false;
@@ -128,11 +129,11 @@ const invalidFps = await invoke({ ...contract, base_movie: invalidFpsMovie, soun
 assert.equal(invalidFps.status, 422);
 assert.equal(invalidFps.body.error_code, "MOVIE_FPS_INVALID");
 
-const invalidTargetMovie = structuredClone(base.movie);
-const bubble = invalidTargetMovie.scenes[0].elements.find((entry) => entry.id === "scene_1_bubble_1");
-bubble.html = bubble.html.replace(/data-tail-target-x='[^']+'/, "data-tail-target-x='0'");
-const invalidTarget = await invoke({ ...contract, base_movie: invalidTargetMovie, sound_effects: effects });
-assert.equal(invalidTarget.status, 422);
-assert.equal(invalidTarget.body.error_code, "scene_1: BUBBLE_TARGET_INVALID");
+const invalidStaggerMovie = structuredClone(base.movie);
+const lines = invalidStaggerMovie.scenes[0].elements.filter((entry) => entry.id?.startsWith("scene_1_dialogue_1_line_"));
+lines[1].start = lines[0].start;
+const invalidStagger = await invoke({ ...contract, base_movie: invalidStaggerMovie, sound_effects: effects });
+assert.equal(invalidStagger.status, 422);
+assert.equal(invalidStagger.body.error_code, "scene_1: KINETIC_DIALOGUE_STAGGER_INVALID");
 
-console.log("apply-production-v8 geometry/30fps/private-assets: PASS");
+console.log("apply-production-v13 kinetic-dialogue/forward-motion/end-to-end-60fps: PASS");

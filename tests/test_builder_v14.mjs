@@ -33,6 +33,7 @@ const story = {
   positive_ending: true,
   scene_count: 3,
   duration_seconds: 12,
+  archetype_id: "waiting_by_the_door",
   content_mode: "evergreen",
   canonical_system: { style_id: "plain_chubby_comic_v2", character_ids: ["cat_moki_01", "fox_luma_01"], reference_ids: references, character_freeze: "active" },
   production_constraints: { width_px: 1080, height_px: 1920, aspect_ratio: "9:16", embedded_text_forbidden: true },
@@ -80,7 +81,7 @@ assert.equal(result.ok, true);
 assert.equal(result.template_version, TEMPLATE_VERSION);
 assert.equal(result.movie.width, 1080);
 assert.equal(result.movie.height, 1920);
-assert.equal(result.movie.fps, 30);
+assert.equal(result.movie.fps, 60);
 assert.equal(result.movie.scenes.length, 3);
 assert.equal(result.movie.elements.length, 1);
 assert.equal(result.movie.elements[0].volume, 0.8);
@@ -93,19 +94,26 @@ for (const [index, rendered] of result.movie.scenes.entries()) {
   assert.equal(motion.length, 1, `scene ${index + 1} motion`);
   assert.deepEqual(motion[0]["chroma-key"], { color: "#00B140", similarity: 0.18, blend: 0.06 });
   assert.equal(motion[0].loop, undefined);
-  assert.match(motion[0].src, index === 0 ? /\/motion\/v6\// : /\/motion\/v7\//);
+  assert.match(motion[0].src, /\/motion\/v8\//);
   assert.equal(motion[0].volume, 0);
   assert.equal(result.render_input.story.scenes[index].motion_beats.length, 1);
-  assert.equal(rendered.elements.filter((entry) => entry.id?.endsWith("_shape")).length, 0);
-  const bubbles = rendered.elements.filter((entry) => /^scene_\d+_bubble_\d+$/.test(entry.id ?? ""));
-  assert.equal(bubbles.length, 1);
-  assert.equal(bubbles[0].type, "html");
-  assert.match(bubbles[0].html, /data-moki-luma-bubble='speech-v4'/);
-  assert.match(bubbles[0].html, /data-speaker-id=/);
-  assert.match(bubbles[0].html, /data-tail-target-x=/);
-  assert.match(bubbles[0].html, /data-tail-target-y=/);
-  assert.match(bubbles[0].html, /fill='#FFFFFF'/);
-  assert.match(bubbles[0].html, /stroke='#111111'/);
+  assert.equal(rendered.elements.filter((entry) => entry.type === "html" || entry.id?.includes("_bubble_") || entry.id?.endsWith("_shape")).length, 0);
+  const names = rendered.elements.filter((entry) => /^scene_\d+_dialogue_\d+_name$/.test(entry.id ?? ""));
+  const lines = rendered.elements.filter((entry) => /^scene_\d+_dialogue_\d+_line_[123]$/.test(entry.id ?? ""));
+  assert.equal(names.length, 1);
+  assert.ok(lines.length >= 2 && lines.length <= 3);
+  assert.equal(names[0].text, index === 1 ? "LUMA" : "MOKI");
+  assert.equal(names[0].settings["background-color"], index === 1 ? "#FFFFFF" : "#F29A3D");
+  assert.equal(names[0].settings.border, "4px solid #2A1A12");
+  assert.equal(lines[1].settings.color, "#FF6B61");
+  assert.equal(lines[0].settings.color, "#0B1F59");
+  assert.ok(lines.every((line, lineIndex) => lineIndex === 0 || lines[lineIndex - 1].start < line.start));
+  if (index === 0) {
+    assert.deepEqual(motion[0].keyframes, [
+      { time: 0, x: 346, y: 864, easing: "linear" },
+      { time: 4, x: 60, y: 864, easing: "linear" },
+    ]);
+  }
 }
 
 const originalX = SEQUENCE_GEOMETRY.moki_walk.characters.cat_moki_01.x;
@@ -132,8 +140,24 @@ const mismatchedMotion = structuredClone(request);
 mismatchedMotion.sprite_motion.sequence_by_scene.scene_1 = "luma_wait_wave";
 await assert.rejects(prepareRenderPayload(mismatchedMotion, testSigner), /scene_1: MOTION_ACTION_MISMATCH/);
 
+const profiles = {
+  waiting_by_the_door: ["apartment_entrance", "apartment_entrance", "living_room"],
+  kitchen_homecoming: ["kitchen", "kitchen", "kitchen"],
+  living_room_reunion: ["living_room", "living_room", "living_room"],
+  kitchen_to_living_reunion: ["kitchen", "kitchen", "living_room"],
+  doorway_to_kitchen_reunion: ["apartment_entrance", "apartment_entrance", "kitchen"],
+};
+for (const [profileId, backgrounds] of Object.entries(profiles)) {
+  const variant = structuredClone(request);
+  variant.story.archetype_id = profileId;
+  variant.sprite_motion.background_by_scene = { scene_1: "kitchen", scene_2: "kitchen", scene_3: "kitchen" };
+  const prepared = await prepareRenderPayload(variant, testSigner);
+  assert.equal(prepared.movie["client-data"].production_profile_id, profileId);
+  assert.deepEqual(prepared.movie.scenes.map((item) => item.elements.find((entry) => entry["z-index"] === 0).src.match(/backgrounds\/([^.?]+)/)[1]), backgrounds);
+}
+
 const wrongSpeaker = structuredClone(request);
 wrongSpeaker.story.scenes[0].dialogue[0].speaker_character_id = "fox_luma_01";
 await assert.rejects(prepareRenderPayload(wrongSpeaker, testSigner), /DIALOGUE_SPEAKER_NOT_ON_SCREEN/);
 
-console.log("builder-v21 geometry/30fps/private-assets: PASS");
+console.log("builder-v30 kinetic-dialogue/forward-motion/end-to-end-60fps: PASS");

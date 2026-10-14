@@ -60,6 +60,7 @@ const story = {
   positive_ending: true,
   scene_count: 3,
   duration_seconds: 12,
+    archetype_id: "waiting_by_the_door",
   content_mode: "evergreen",
   canonical_system: {
     style_id: "plain_chubby_comic_v2",
@@ -106,20 +107,20 @@ const request = {
 const testSigner = async (bucket: string, path: string): Promise<string> =>
   `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/${bucket}/${path}?token=test`;
 
-Deno.test("v21 builder emits the fixed 12-second 30-fps private-asset contract", async () => {
+Deno.test("v30 builder emits the fixed 12-second end-to-end-60-fps private-asset contract", async () => {
   const result = await prepareRenderPayload(structuredClone(request), testSigner);
   const movie = result.movie as Record<string, unknown>;
   const scenes = movie.scenes as Array<Record<string, unknown>>;
   assert(result.ok === true, "result is successful");
   assert(result.template_version === TEMPLATE_VERSION, "template version matches");
-  assert(movie.width === 1080 && movie.height === 1920 && movie.fps === 30, "canvas and fps are fixed");
+  assert(movie.width === 1080 && movie.height === 1920 && movie.fps === 60, "canvas and fps are fixed");
   assert(scenes.length === 3, "exactly three scenes");
   for (const rendered of scenes) {
     assert(rendered.duration === 4, "each scene lasts four seconds");
     const elements = rendered.elements as Array<Record<string, unknown>>;
     const motion = elements.filter((entry) => entry.type === "video" && entry["z-index"] === 5);
     const bubbles = elements.filter((entry) => /^scene_\d+_bubble_\d+$/.test(String(entry.id ?? "")));
-    const expectedMotionPath = rendered.id === "scene_1" ? "/motion/v6/" : "/motion/v7/";
+    const expectedMotionPath = "/motion/v8/";
     assert(motion.length === 1 && String(motion[0].src).includes(expectedMotionPath), "one versioned motion layer");
     assert(motion[0].volume === 0 && motion[0].loop === undefined, "motion is muted and single-play");
     assert(bubbles.length === 1 && String(bubbles[0].html).includes("speech-v4"), "one anchored speech bubble");

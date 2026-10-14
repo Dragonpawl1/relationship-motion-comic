@@ -36,28 +36,32 @@ blueprint = payload["params"]["arguments"]["blueprint"]
 modules = {module["id"]: module for module in walk(blueprint["flow"])}
 assert payload["params"]["arguments"]["scheduling"] == {"type": "daily", "time": "12:00"}
 assert [module["id"] for module in blueprint["flow"]][:3] == [90, 92, 91]
-assert modules[92]["mapper"]["url"] == "/rest/v1/rpc/seed_daily_story_v4"
+assert modules[92]["mapper"]["url"] == "/rest/v1/rpc/seed_daily_story_v5"
 assert modules[112]["mapper"]["url"] == "/rest/v1/rpc/resolve_production_assets_v4"
 assert modules[113]["mapper"]["body"] == '{"status":"assets_ready"}'
 assert all(module_id not in modules for module_id in (30, 46, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 96, 97, 98, 99, 100, 120, 121))
 assert modules[31]["filter"]["name"] == "Private Edge render preparation"
 assert '"scene_asset_rows":[]' in modules[31]["mapper"]["body"]
-assert '"render_revision":23' in modules[31]["mapper"]["body"]
+assert '"render_revision":30' in modules[31]["mapper"]["body"]
 assert '"cache":false' in modules[31]["mapper"]["body"]
 assert '"asset_id":"music:v5:soft-lofi-piano-mastered-cc0"' in modules[31]["mapper"]["body"]
 assert '"storage_bucket":"audio-private"' in modules[31]["mapper"]["body"]
 assert '"storage_path":"music/v5/soft-lofi-piano-mastered-cc0.mp3"' in modules[31]["mapper"]["body"]
 assert "/audio-public/" not in modules[31]["mapper"]["body"]
-assert '"contract_version":"8.0"' in modules[35]["mapper"]["body"]
-assert '"production_contract":"normalized_geometry_30fps_private_assets_v8"' in modules[35]["mapper"]["body"]
+assert '"contract_version":"13.0"' in modules[35]["mapper"]["body"]
+assert '"production_contract":"five_profile_rotation_end_to_end_60fps_private_assets_v13"' in modules[35]["mapper"]["body"]
 assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "status").startswith("in.(draft_request,validation_failed,")
-assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "make_scenario_version") == "eq.make_daily_v4"
+assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "make_scenario_version") == "eq.make_daily_v5"
 assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "order") == "status.desc,updated_at.asc"
 
 creative = json.loads(modules[14]["mapper"]["jsonStringBodyContent"])
-assert creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"] == ["waiting_by_the_door"]
+assert len(creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"]) == 5
+assert "Five production profiles rotate" in creative["input"][0]["content"]
+assert "Return archetype_id exactly as requested" in creative["input"][1]["content"]
 assert "exactly 12 seconds" in creative["input"][1]["content"]
 assert "Every dialogue speaker must be on_screen" in creative["input"][1]["content"]
+assert "scene 1 contains only Moki on_screen and only Moki may speak" in creative["input"][0]["content"]
+assert "scene 2 contains only Luma on_screen and only Luma may speak" in creative["input"][1]["content"]
 assert 110 not in modules
 registration = json.loads(modules[111]["mapper"]["body"])
 action_plan = registration["p_plan_payload"]
@@ -75,16 +79,19 @@ assert modules[35]["mapper"]["url"] == "/functions/v1/apply-production-v4"
 assert "{{36.body.sound_effects}}" not in modules[35]["mapper"]["body"]
 assert '"story_id":"{{1.body[1].story_id}}"' in modules[35]["mapper"]["body"]
 assert "body" not in modules[33]["mapper"]
-assert modules[33]["mapper"]["jsonStringBodyContent"] == '{{toJSON(setProperty(35.body.movie; "fps"; 30))}}'
+assert modules[33]["mapper"]["jsonStringBodyContent"] == '{{35.body.movie}}'
 assert modules[44]["mapper"]["bucketID"] == "renders-private"
 assert modules[114]["mapper"]["url"] == "/functions/v1/verify-render-output-v1"
-assert '"expected_fps":[30,60]' in modules[114]["mapper"]["body"]
+assert '"expected_fps":[60]' in modules[114]["mapper"]["body"]
 assert [module["id"] for module in find_flow_containing(blueprint["flow"], 44)][-3:] == [44, 114, 45]
 assert '"p_storage_bucket":"renders-private"' in modules[45]["mapper"]["body"]
 assert '"p_public_url":null' in modules[45]["mapper"]["body"]
+assert '"p_verification_ok":{{114.body.ok}}' in modules[45]["mapper"]["body"]
+assert '"p_verification_error_code":"{{114.body.error_code}}"' in modules[45]["mapper"]["body"]
 assert '"container_fps_verified":true' in modules[45]["mapper"]["body"]
 assert '"actual_fps":{{114.body.actual_fps}}' in modules[45]["mapper"]["body"]
+assert '"requested_fps":60' in modules[45]["mapper"]["body"]
 assert "renders-public" not in modules[45]["mapper"]["body"]
-assert blueprint["name"] == "Moki & Luma — Pipeline Worker v8"
+assert blueprint["name"] == "Moki & Luma — Pipeline Worker v10"
 
 print("prepare-make-worker-v4: PASS")
