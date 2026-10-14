@@ -1,0 +1,24 @@
+{
+  "contract_version": "8.0",
+  "production_contract": "normalized_geometry_30fps_private_assets_v8",
+  "asset_access": "private_signed_urls_1h",
+  "release_name": "waiting_by_the_door_private_review",
+  "release_ready": false,
+  "duration_seconds": 12,
+  "fps": 30,
+  "width_px": 1080,
+  "height_px": 1920,
+  "visibility": { "tiktok": "SELF_ONLY", "youtube_shorts": "private" },
+  "blocking_reason": "PRIVATE_PROVIDER_E2E_AND_REVIEW_GATE_PENDING",
+  "motion_assets": [
+    { "asset_key": "motion:v6:moki-walk", "file": "moki-walk.mp4", "storage_bucket": "assets-private", "storage_path": "motion/v6/moki-walk.mp4", "sha256": "81e825acf479672c3d20a309c6975a82555b5c36d15037f38f9c9c1c871ac1b9", "byte_size": 266498, "duration_seconds": 4, "fps": 30, "frame_count": 120, "width_px": 628, "height_px": 628, "mime_type": "video/mp4", "remote_verified": true, "qa_passes": 3, "required_for_launch": true },
+    { "asset_key": "motion:v6:luma-wait-wave", "file": "luma-wait-wave.mp4", "storage_bucket": "assets-private", "storage_path": "motion/v6/luma-wait-wave.mp4", "sha256": "c9835ec3a49431a48dc035669e9cdce8dcad7a61524234056c4afa1851fe9e18", "byte_size": 280953, "duration_seconds": 4, "fps": 30, "frame_count": 120, "width_px": 628, "height_px": 628, "mime_type": "video/mp4", "remote_verified": true, "qa_passes": 3, "required_for_launch": true },
+    { "asset_key": "motion:v6:couple-hug", "file": "couple-hug.mp4", "storage_bucket": "assets-private", "storage_path": "motion/v6/couple-hug.mp4", "sha256": "ea089e3be0eaa53889b90c264fb485ea96045b10b045ed41e0778d9173a7d65c", "byte_size": 274355, "duration_seconds": 4, "fps": 30, "frame_count": 120, "width_px": 628, "height_px": 628, "mime_type": "video/mp4", "remote_verified": true, "qa_passes": 3, "required_for_launch": true }
+  ],
+  "audio_assets": [
+    { "asset_key": "foley:v4:walking-in-socks", "file": "walking-in-socks.mp3", "sha256": "ad782d7d8739d76c4ca9e0590b7f3c0d676e7d0b6fa9e1b53df3fe663633872f", "byte_size": 208187, "duration_seconds": 8.646531, "source_url": "https://freesound.org/people/IENBA/sounds/864782/", "license": "CC0", "remote_verified": true, "qa_passes": 3, "required_for_launch": true },
+    { "asset_key": "foley:v4:clothing-rustle", "file": "clothing-rustle.mp3", "sha256": "4d049e7a3621a701d513fe454932cb6ff4023bd51791d89aec9577d33ee1cb1b", "byte_size": 190672, "duration_seconds": 8.568163, "source_url": "https://freesound.org/s/128233/", "license": "CC0", "remote_verified": true, "qa_passes": 3, "required_for_launch": true },
+    { "asset_key": "music:v5:soft-lofi-piano-mastered-cc0", "file": "soft-lofi-piano-mastered-cc0.mp3", "storage_bucket": "audio-private", "storage_path": "music/v5/soft-lofi-piano-mastered-cc0.mp3", "sha256": "1e11ccfbb6ef08c8a29515ce4e8dc77e057fcf3d8fd339625e9bd22ad27f11a1", "byte_size": 971757, "duration_seconds": 40.464, "integrated_lufs": -14.7, "true_peak_dbtp": -1.3, "source_url": "https://freesound.org/people/holizna/sounds/629176/", "license": "CC0", "remote_verified": true, "qa_passes": 3, "required_for_launch": true }
+  ],
+  "expected_final_mix": { "integrated_lufs": -15.7, "true_peak_dbtp": -2.1, "target_lufs": -16, "tolerance_lu": 1, "maximum_true_peak_dbtp": -1 }
+}
