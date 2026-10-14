@@ -45,5 +45,7 @@ const verifierSource = fs.readFileSync(
 assert.match(verifierSource, /const REQUIRED_OUTPUT_FPS = 60;/);
 assert.match(verifierSource, /value\.length !== 1/);
 assert.doesNotMatch(verifierSource, /entry !== 30/);
+assert.match(verifierSource, /return response\(200, \{ ok: false, error_code: \"RENDER_FPS_INVALID\"/);
+assert.doesNotMatch(verifierSource, /response\(422, \{ ok: false, error_code: error\.code \}\)/);
 
 console.log("verify-render-output-v1 mp4 timing: PASS");
