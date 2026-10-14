@@ -55,7 +55,9 @@ assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] 
 assert next(item["value"] for item in modules[1]["mapper"]["qs"] if item["key"] == "order") == "status.desc,updated_at.asc"
 
 creative = json.loads(modules[14]["mapper"]["jsonStringBodyContent"])
-assert len(creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"]) == 5
+assert creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"] == [
+    "{{1.body[1].story_payload.requested_content.archetype_id}}"
+]
 assert "Five production profiles rotate" in creative["input"][0]["content"]
 assert "Return archetype_id exactly as requested" in creative["input"][1]["content"]
 assert "exactly 12 seconds" in creative["input"][1]["content"]
