@@ -1,7 +1,45 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v1";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v30_end_to_end_60fps";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
+export const OUTPUT_FPS = 60;
+
+const PRIVATE_ASSET_SCHEME = "supabase-private://";
+const ANIMATION_ASSET_ROOT = `${PRIVATE_ASSET_SCHEME}assets-private`;
+const BACKGROUND_ASSET_ROOT =
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/public/assets-public/motion/v2/backgrounds";
+const SPRITE_SEQUENCES = new Set([
+  "moki_walk",
+  "luma_wait_wave",
+  "couple_hug",
+]);
+const SPRITE_FILES: Record<string, string> = {
+  moki_walk: "motion/v8/moki-walk.mp4",
+  luma_wait_wave: "motion/v8/luma-wait-wave.mp4",
+  couple_hug: "motion/v8/couple-hug.mp4",
+};
+const SPRITE_MOTION_ACTIONS: Record<string, { action: string; repeat_count: number }> = {
+  moki_walk: { action: "walk_cycle", repeat_count: 4 },
+  luma_wait_wave: { action: "foot_tap", repeat_count: 2 },
+  couple_hug: { action: "hug_squeeze", repeat_count: 1 },
+};
+const RELEASED_SEQUENCE_BY_SCENE: Record<string, string> = {
+  scene_1: "moki_walk",
+  scene_2: "luma_wait_wave",
+  scene_3: "couple_hug",
+};
+export const PRODUCTION_PROFILES: Record<string, Record<string, string>> = {
+  waiting_by_the_door: { scene_1: "apartment_entrance", scene_2: "apartment_entrance", scene_3: "living_room" },
+  kitchen_homecoming: { scene_1: "kitchen", scene_2: "kitchen", scene_3: "kitchen" },
+  living_room_reunion: { scene_1: "living_room", scene_2: "living_room", scene_3: "living_room" },
+  kitchen_to_living_reunion: { scene_1: "kitchen", scene_2: "kitchen", scene_3: "living_room" },
+  doorway_to_kitchen_reunion: { scene_1: "apartment_entrance", scene_2: "apartment_entrance", scene_3: "kitchen" },
+};
+const BACKGROUND_PLATES = new Set([
+  "apartment_entrance",
+  "living_room",
+  "kitchen",
+]);
 
 const CANONICAL_REFERENCE_IDS = [
   "ref_moki_standard_v2",
@@ -12,20 +50,90 @@ const CHARACTER_IDS = ["cat_moki_01", "fox_luma_01"];
 const ALLOWED_VISIBILITIES = new Set([
   "manual_review_without_publishing",
   "private",
-  "unlisted",
 ]);
+
+type NormalizedPoint = { x: number; y: number };
+type CharacterGeometry = {
+  x: number;
+  y: number;
+  scale: number;
+  anchor_x: number;
+  anchor_y: number;
+  width: number;
+  height: number;
+  head_anchor: NormalizedPoint;
+  body_anchor: NormalizedPoint;
+};
+type SequenceGeometry = {
+  layer: { x: number; y: number; width: number; height: number; end_x?: number };
+  characters: Record<string, CharacterGeometry>;
+};
+
+export const CHARACTER_SAFE_FRAME = Object.freeze({
+  left: 0.05,
+  right: 0.95,
+  top: 0.04,
+  bottom: 0.94,
+});
+
+// One normalized coordinate system for every released motion layer. Character
+// anchors describe the stable dialogue pose; motion_steps below are derived
+// from the same profile and validated before any provider request is built.
+export const SEQUENCE_GEOMETRY: Record<string, SequenceGeometry> = {
+  moki_walk: {
+    // The approved source animation faces left, so the layer must travel from
+    // right to left. The previous left-to-right path made Moki moonwalk.
+    layer: { x: 0.320, y: 0.450, width: 0.630, height: 0.350, end_x: 0.056 },
+    characters: {
+      cat_moki_01: {
+        x: 0.415, y: 0.482, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.440, height: 0.298,
+        head_anchor: { x: 0.635, y: 0.535 },
+        body_anchor: { x: 0.635, y: 0.670 },
+      },
+    },
+  },
+  luma_wait_wave: {
+    layer: { x: 0.185, y: 0.450, width: 0.630, height: 0.350 },
+    characters: {
+      fox_luma_01: {
+        x: 0.279, y: 0.482, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.440, height: 0.298,
+        head_anchor: { x: 0.499, y: 0.535 },
+        body_anchor: { x: 0.499, y: 0.670 },
+      },
+    },
+  },
+  couple_hug: {
+    layer: { x: 0.083, y: 0.427, width: 0.833, height: 0.469 },
+    characters: {
+      cat_moki_01: {
+        x: 0.190, y: 0.455, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.310, height: 0.390,
+        head_anchor: { x: 0.345, y: 0.535 },
+        body_anchor: { x: 0.345, y: 0.710 },
+      },
+      fox_luma_01: {
+        x: 0.490, y: 0.455, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.310, height: 0.390,
+        head_anchor: { x: 0.645, y: 0.535 },
+        body_anchor: { x: 0.645, y: 0.710 },
+      },
+    },
+  },
+};
 
 const ANCHORS: Record<string, { x: number; y: number; width: number }> = {
   upper_left: { x: 64, y: 140, width: 430 },
   upper_center: { x: 180, y: 130, width: 720 },
   upper_right: { x: 466, y: 140, width: 430 },
-  middle_left: { x: 64, y: 610, width: 430 },
-  middle_right: { x: 466, y: 610, width: 430 },
+  middle_left: { x: 64, y: 350, width: 430 },
+  middle_right: { x: 586, y: 350, width: 430 },
 };
 
-const ACCENT_COLORS: Record<string, string> = {
-  cat_moki_01: "#4C86C6",
-  fox_luma_01: "#E982A1",
+const SPEAKER_LABELS: Record<string, { name: string; background: string; border: string }> = {
+  cat_moki_01: { name: "MOKI", background: "#F29A3D", border: "4px solid #2A1A12" },
+  fox_luma_01: { name: "LUMA", background: "#FFFFFF", border: "4px solid #2A1A12" },
 };
 
 const ALTERNATE_IMAGE_MOTIONS = new Set([
@@ -43,6 +151,85 @@ const SUPPORTED_MOTIONS = new Set([
   "minimal_environmental_overlay",
 ]);
 
+const MUSIC_MODES = new Set([
+  "ORIGINAL_SAFE",
+  "TREND_STYLE_SAFE",
+]);
+
+// v1 and the later local review-v2 were oscillator/noise synthesis. They are
+// intentionally not addressable from the render contract. A new effect only
+// becomes usable after a human has reviewed an actual Foley/generated-Foley
+// asset and supplied it explicitly for the render request.
+export const SOUND_LIBRARY_VERSION = "moki_luma_sfx_v4_real_foley_review";
+export const LEGACY_SOUND_LIBRARY_STATUS = "quarantined";
+
+const SOUND_VARIANT_EVENT = {
+  kiss_single_soft: "kiss",
+  kiss_double_soft: "kiss",
+  kiss_triple_playful: "kiss",
+  kiss_flurry_four: "kiss",
+  kiss_flurry_five: "kiss",
+  kiss_long_romantic: "kiss",
+  hug_fabric_soft: "hug",
+  paw_steps_two_soft: "walking",
+  paw_steps_four_soft: "walking",
+  stomp_pair_soft: "stomp",
+  door_open_soft: "door",
+  door_close_soft: "door",
+  phone_message_soft: "message",
+  surprise_breath_soft: "surprise",
+  pout_hmph_soft: "pout",
+  waiting_foot_tap_soft: "waiting",
+  hoodie_fabric_shift_soft: "fabric",
+  binocular_adjust_soft: "binoculars",
+  boop_touch_soft: "boop",
+} as const;
+type SoundVariant = keyof typeof SOUND_VARIANT_EVENT;
+const SOUND_VARIANT_SET = new Set<string>(Object.keys(SOUND_VARIANT_EVENT));
+const SOUND_SOURCE_TYPES = new Set(["recorded_foley", "generated_foley"]);
+
+const RELEASED_SOUND_ASSETS = new Set<string>([
+  // Intentionally empty until the candidate package passes the human
+  // listening-and-sync gate. Add only immutable, reviewed asset IDs here.
+]);
+
+const MOTION_ACTIONS = new Set([
+  "idle_breath",
+  "blink",
+  "eye_roll",
+  "head_turn",
+  "walk_cycle",
+  "foot_tap",
+  "stomp",
+  "kiss_contact",
+  "hug_squeeze",
+  "door_open",
+  "door_close",
+  "binocular_scan",
+  "boop_touch",
+  "phone_reaction",
+]);
+
+const SILENT_MOTION_ACTIONS = new Set([
+  "idle_breath",
+  "blink",
+  "eye_roll",
+  "head_turn",
+  "binocular_scan",
+]);
+
+const SOUND_EVENT_FOR_MOTION: Record<string, string> = {
+  walk_cycle: "walking",
+  foot_tap: "waiting",
+  stomp: "stomp",
+  kiss_contact: "kiss",
+  hug_squeeze: "hug",
+  door_open: "door",
+  door_close: "door",
+  boop_touch: "boop",
+  phone_reaction: "message",
+};
+
 export type JsonObject = Record<string, unknown>;
 
 export class RenderContractError extends Error {
@@ -57,6 +244,70 @@ export class RenderContractError extends Error {
 
 function requireContract(condition: unknown, code: string): asserts condition {
   if (!condition) throw new RenderContractError(code);
+}
+
+function finiteUnit(value: number): boolean {
+  return Number.isFinite(value) && value >= 0 && value <= 1;
+}
+
+function validateNormalizedPoint(point: NormalizedPoint, code: string): void {
+  requireContract(finiteUnit(point.x) && finiteUnit(point.y), code);
+}
+
+function validateCharacterGeometry(characterId: string, geometry: CharacterGeometry): void {
+  requireContract(
+    finiteUnit(geometry.x) && finiteUnit(geometry.y) && geometry.width > 0 && geometry.height > 0,
+    `${characterId}: CHARACTER_GEOMETRY_INVALID`,
+  );
+  requireContract(geometry.scale === 1, `${characterId}: UNEXPECTED_SCALE_CHANGE`);
+  requireContract(finiteUnit(geometry.anchor_x) && finiteUnit(geometry.anchor_y), `${characterId}: INVALID_ANCHOR`);
+  requireContract(
+    geometry.x >= CHARACTER_SAFE_FRAME.left &&
+      geometry.y >= CHARACTER_SAFE_FRAME.top &&
+      geometry.x + geometry.width <= CHARACTER_SAFE_FRAME.right &&
+      geometry.y + geometry.height <= CHARACTER_SAFE_FRAME.bottom,
+    `${characterId}: CHARACTER_OUT_OF_SAFE_FRAME`,
+  );
+  validateNormalizedPoint(geometry.head_anchor, `${characterId}: HEAD_ANCHOR_INVALID`);
+  validateNormalizedPoint(geometry.body_anchor, `${characterId}: BODY_ANCHOR_INVALID`);
+  requireContract(
+    geometry.head_anchor.x >= geometry.x && geometry.head_anchor.x <= geometry.x + geometry.width &&
+      geometry.head_anchor.y >= geometry.y && geometry.head_anchor.y <= geometry.y + geometry.height,
+    `${characterId}: HEAD_ANCHOR_OUTSIDE_CHARACTER`,
+  );
+  requireContract(
+    geometry.body_anchor.x >= geometry.x && geometry.body_anchor.x <= geometry.x + geometry.width &&
+      geometry.body_anchor.y >= geometry.y && geometry.body_anchor.y <= geometry.y + geometry.height,
+    `${characterId}: BODY_ANCHOR_OUTSIDE_CHARACTER`,
+  );
+}
+
+export function validateSequenceGeometry(sequence: string): SequenceGeometry {
+  const profile = SEQUENCE_GEOMETRY[sequence];
+  requireContract(profile !== undefined, `${sequence}: CHARACTER_GEOMETRY_MISSING`);
+  const steps = [profile.layer.x, profile.layer.end_x ?? profile.layer.x];
+  for (const x of steps) {
+    requireContract(
+      x >= CHARACTER_SAFE_FRAME.left &&
+        profile.layer.y >= CHARACTER_SAFE_FRAME.top &&
+        x + profile.layer.width <= CHARACTER_SAFE_FRAME.right &&
+        profile.layer.y + profile.layer.height <= CHARACTER_SAFE_FRAME.bottom,
+      `${sequence}: MOTION_LAYER_OUT_OF_SAFE_FRAME`,
+    );
+  }
+  for (const [characterId, geometry] of Object.entries(profile.characters)) {
+    validateCharacterGeometry(characterId, geometry);
+  }
+  return profile;
+}
+
+function pixelBox(box: { x: number; y: number; width: number; height: number }): { x: number; y: number; width: number; height: number } {
+  return {
+    x: Math.round(box.x * CANVAS_WIDTH),
+    y: Math.round(box.y * CANVAS_HEIGHT),
+    width: Math.round(box.width * CANVAS_WIDTH),
+    height: Math.round(box.height * CANVAS_HEIGHT),
+  };
 }
 
 function objectValue(value: unknown, code: string): JsonObject {
@@ -92,6 +343,14 @@ function isHttpsUrl(value: unknown): value is string {
   }
 }
 
+function cacheBustedAssetUrl(value: unknown): string {
+  const source = stringValue(value, "ASSET_URL_MISSING");
+  requireContract(isHttpsUrl(source), "ASSET_URL_INVALID");
+  const url = new URL(source);
+  url.searchParams.set("v", TEMPLATE_VERSION);
+  return url.toString();
+}
+
 function wordCount(value: string): number {
   return value.trim().split(/\s+/u).filter(Boolean).length;
 }
@@ -100,22 +359,13 @@ function round3(value: number): number {
   return Math.round((value + Number.EPSILON) * 1000) / 1000;
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#x27;");
-}
-
 function validateStory(story: JsonObject): void {
   requireContract(story.schema_version === "1.0", "STORY_SCHEMA_VERSION_INVALID");
   requireContract(story.status === "generated", "STORY_PAYLOAD_STATUS_INVALID");
   requireContract(story.language === "en", "STORY_LANGUAGE_INVALID");
   requireContract(story.positive_ending === true, "POSITIVE_ENDING_MISSING");
-  requireContract([3, 4, 5].includes(story.scene_count as number), "SCENE_COUNT_INVALID");
-  requireContract(typeof story.duration_seconds === "number" && story.duration_seconds >= 22 && story.duration_seconds <= 32, "STORY_DURATION_INVALID");
+  requireContract([3, 4, 5, 6].includes(story.scene_count as number), "SCENE_COUNT_INVALID");
+  requireContract(typeof story.duration_seconds === "number" && story.duration_seconds >= 5 && story.duration_seconds <= 20, "STORY_DURATION_INVALID");
 
   const canonical = objectValue(story.canonical_system, "CANONICAL_SYSTEM_MISSING");
   requireContract(canonical.style_id === "plain_chubby_comic_v2", "STYLE_ID_INVALID");
@@ -142,9 +392,15 @@ function validateStory(story: JsonObject): void {
     requireContract(arraysEqual(scene.canonical_reference_ids, CANONICAL_REFERENCE_IDS), `${sceneId}: CANONICAL_REFERENCE_ORDER_INVALID`);
     const motion = objectValue(scene.motion, `${sceneId}: MOTION_MISSING`);
     requireContract(SUPPORTED_MOTIONS.has(String(motion.type)), `${sceneId}: UNSUPPORTED_MOTION`);
+    validateMotionBeats(scene, sceneId);
     const dialogue = arrayValue(scene.dialogue ?? [], "DIALOGUE_COUNT_INVALID").map((value) => objectValue(value, "DIALOGUE_OBJECT_INVALID"));
     requireContract(dialogue.length <= 2, "DIALOGUE_COUNT_INVALID");
     requireContract(dialogue.every((bubble, index) => bubble.bubble_order === index + 1), `${sceneId}: DIALOGUE_ORDER_INVALID`);
+    // Free-text sound events used by older stories are unsafe: the renderer
+    // cannot know whether "kisses" means one kiss or a timed sequence. Audio
+    // is now accepted only as explicit reviewed sound_cues on the render
+    // request, never inferred from prose.
+    requireContract(scene.sound_events === undefined, `${sceneId}: LEGACY_SOUND_EVENTS_QUARANTINED`);
     const presentCharacters = new Set(
       arrayValue(scene.characters ?? [], "CHARACTERS_ARRAY_MISSING")
         .map((value) => objectValue(value, "CHARACTER_OBJECT_INVALID"))
@@ -154,10 +410,46 @@ function validateStory(story: JsonObject): void {
     for (const bubble of dialogue) {
       const text = stringValue(bubble.text, "DIALOGUE_TEXT_MISSING").trim();
       requireContract(wordCount(text) <= 12, "DIALOGUE_WORD_LIMIT_EXCEEDED");
+      const explicitMode = bubble.mode ?? bubble.dialogue_mode ?? bubble.bubble_type;
+      requireContract(explicitMode === undefined || explicitMode === "speech" || explicitMode === "thought", "DIALOGUE_MODE_INVALID");
       requireContract(typeof bubble.bubble_anchor === "string" && bubble.bubble_anchor in ANCHORS, "DIALOGUE_ANCHOR_INVALID");
       requireContract(presentCharacters.has(String(bubble.speaker_character_id)), "DIALOGUE_SPEAKER_NOT_ON_SCREEN");
     }
   }
+}
+
+function validateMotionBeats(scene: JsonObject, sceneId: string): void {
+  const sceneDuration = numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID");
+  const beats = arrayValue(scene.motion_beats, `${sceneId}: MOTION_BEATS_MISSING`)
+    .map((entry) => objectValue(entry, `${sceneId}: MOTION_BEAT_INVALID`))
+    .sort((left, right) => Number(left.start_seconds) - Number(right.start_seconds));
+  requireContract(beats.length >= 1 && beats.length <= 8, `${sceneId}: MOTION_BEAT_COUNT_INVALID`);
+
+  const ids = new Set<string>();
+  const ranges: Array<[number, number]> = [];
+  for (const beat of beats) {
+    const beatId = stringValue(beat.motion_beat_id, `${sceneId}: MOTION_BEAT_ID_MISSING`);
+    requireContract(!ids.has(beatId), `${sceneId}: DUPLICATE_MOTION_BEAT_ID`);
+    ids.add(beatId);
+    const action = stringValue(beat.action, `${beatId}: MOTION_ACTION_MISSING`);
+    requireContract(MOTION_ACTIONS.has(action), `${beatId}: MOTION_ACTION_INVALID`);
+    const start = numberValue(beat.start_seconds, `${beatId}: MOTION_START_INVALID`);
+    const duration = numberValue(beat.duration_seconds, `${beatId}: MOTION_DURATION_INVALID`);
+    const repeatCount = beat.repeat_count === undefined ? 1 : numberValue(beat.repeat_count, `${beatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(Number.isInteger(repeatCount) && repeatCount >= 1 && repeatCount <= 8, `${beatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(beat.continuous === true, `${beatId}: MOTION_MUST_BE_CONTINUOUS`);
+    requireContract(start >= 0 && duration >= 0.12 && start + duration <= sceneDuration + 0.001, `${beatId}: MOTION_OUTSIDE_SCENE`);
+    ranges.push([start, Math.min(sceneDuration, start + duration)]);
+  }
+
+  let covered = 0;
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    if (end <= cursor) continue;
+    covered += end - Math.max(start, cursor);
+    cursor = Math.max(cursor, end);
+  }
+  requireContract(covered / sceneDuration >= 0.7, `${sceneId}: CONTINUOUS_MOTION_COVERAGE_TOO_LOW`);
 }
 
 function normalizeSceneAssetRows(rows: unknown): JsonObject[] {
@@ -213,89 +505,122 @@ function validateRenderInput(renderInput: JsonObject): Map<string, JsonObject> {
   requireContract(["persisted", "asset_resolution_pending", "assets_ready", "render_pending"].includes(String(renderInput.story_record_status)), "STORY_RECORD_STATUS_INVALID");
   const story = objectValue(renderInput.story, "STORY_OBJECT_MISSING");
   validateStory(story);
+  const archetypeId = stringValue(story.archetype_id, "ARCHETYPE_ID_MISSING");
+  const productionProfile = PRODUCTION_PROFILES[archetypeId];
+  requireContract(productionProfile !== undefined, "PRODUCTION_PROFILE_NOT_RELEASED");
   const options = objectValue(renderInput.render_options, "RENDER_OPTIONS_MISSING");
   requireContract(options.quality === "high", "RENDER_QUALITY_INVALID");
   requireContract(typeof options.cache === "boolean", "RENDER_CACHE_FLAG_INVALID");
-  requireContract(options.dialogue_mode === "speech_bubbles_only", "DIALOGUE_MODE_INVALID");
+  requireContract(options.dialogue_mode === "kinetic_text_v1", "DIALOGUE_MODE_INVALID");
   const audio = objectValue(renderInput.background_audio, "BACKGROUND_AUDIO_MISSING");
-  requireContract(typeof audio.enabled === "boolean", "BACKGROUND_AUDIO_ENABLED_FLAG_INVALID");
+  requireContract(audio.enabled === true, "BACKGROUND_AUDIO_REQUIRED");
+  const musicMode = String(audio.music_mode ?? "ORIGINAL_SAFE");
+  requireContract(MUSIC_MODES.has(musicMode), "BACKGROUND_AUDIO_MODE_INVALID");
   if (audio.enabled) {
+    requireContract(musicMode !== "PLATFORM_TREND", "PLATFORM_TREND_AUDIO_MUST_BE_ADDED_IN_APP");
     requireContract(audio.asset_status === "approved", "BACKGROUND_AUDIO_NOT_APPROVED");
-    requireContract(audio.storage_bucket === "audio-public", "BACKGROUND_AUDIO_BUCKET_INVALID");
-    requireContract(isHttpsUrl(audio.url), "BACKGROUND_AUDIO_URL_INVALID");
+    requireContract(audio.storage_bucket === "audio-private", "BACKGROUND_AUDIO_BUCKET_INVALID");
+    requireContract(typeof audio.storage_path === "string" && audio.storage_path.startsWith("music/v5/"), "BACKGROUND_AUDIO_PATH_INVALID");
     requireContract(typeof audio.volume === "number" && audio.volume >= 0 && audio.volume <= 0.25, "BACKGROUND_AUDIO_VOLUME_INVALID");
+    requireContract(audio.rights_confirmed === true, "BACKGROUND_AUDIO_RIGHTS_UNCONFIRMED");
+  }
+  validateSoundCues(renderInput.sound_cues ?? [], story);
+  const spriteMotion = objectValue(renderInput.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID");
+  requireContract(spriteMotion.enabled === true, "PLANAR_CHARACTER_MOTION_REQUIRED");
+  let spriteAssetIndex: Map<string, JsonObject> | null = null;
+  if (spriteMotion.enabled) {
+    requireContract(spriteMotion.mode === "planar_layered_v4", "SPRITE_MOTION_MODE_INVALID");
+    requireContract(spriteMotion.background_mode === "scene_plate_v2", "SPRITE_BACKGROUND_MODE_INVALID");
+    const sequenceByScene = objectValue(spriteMotion.sequence_by_scene, "SPRITE_SEQUENCE_MAP_MISSING");
+    const backgroundByScene = objectValue(spriteMotion.background_by_scene, "SPRITE_BACKGROUND_MAP_MISSING");
+    spriteAssetIndex = new Map<string, JsonObject>();
+    for (const sceneValue of arrayValue(story.scenes, "SCENES_ARRAY_MISSING")) {
+      const scene = objectValue(sceneValue, "SCENE_OBJECT_INVALID");
+      const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+      const sequence = String(sequenceByScene[sceneId]);
+      requireContract(SPRITE_SEQUENCES.has(sequence), `${sceneId}: SPRITE_SEQUENCE_INVALID`);
+      requireContract(RELEASED_SEQUENCE_BY_SCENE[sceneId] === sequence, `${sceneId}: MOTION_ACTION_MISMATCH`);
+      const geometry = validateSequenceGeometry(sequence);
+      const visibleCharacters = arrayValue(scene.characters ?? [], "CHARACTERS_ARRAY_MISSING")
+        .map((value) => objectValue(value, "CHARACTER_OBJECT_INVALID"))
+        .filter((character) => character.visual_presence === "on_screen")
+        .map((character) => String(character.character_id));
+      requireContract(
+        visibleCharacters.every((characterId) => geometry.characters[characterId] !== undefined),
+        `${sceneId}: CHARACTER_MOTION_BINDING_INVALID`,
+      );
+      const background = String(backgroundByScene[sceneId]);
+      requireContract(BACKGROUND_PLATES.has(background), `${sceneId}: SPRITE_BACKGROUND_INVALID`);
+      requireContract(productionProfile[sceneId] === background, `${sceneId}: BACKGROUND_PROFILE_MISMATCH`);
+      spriteAssetIndex.set(sceneId, {
+        scene_id: sceneId,
+        asset_id: `background_plate:${background}`,
+        asset_status: "approved",
+        storage_bucket: "assets-public",
+        primary_image_url: `${BACKGROUND_ASSET_ROOT}/${background}.png?v=${TEMPLATE_VERSION}`,
+      });
+    }
   }
   const webhook = objectValue(renderInput.webhook, "WEBHOOK_MISSING");
   requireContract(["none", "connection_id"].includes(String(webhook.strategy)), "WEBHOOK_STRATEGY_INVALID");
   if (webhook.strategy === "connection_id") stringValue(webhook.connection_id, "WEBHOOK_CONNECTION_ID_MISSING");
+  if (spriteAssetIndex) return spriteAssetIndex;
   const assets = normalizeSceneAssetRows(renderInput.scene_assets);
   return validateSceneAssets(story, assets);
 }
 
-function speakerPosition(scene: JsonObject, speakerId: string): string {
-  for (const value of arrayValue(scene.characters ?? [], "CHARACTERS_ARRAY_MISSING")) {
-    const character = objectValue(value, "CHARACTER_OBJECT_INVALID");
-    if (character.character_id === speakerId) return String(character.screen_position ?? "center");
+function validateSoundCues(value: unknown, story: JsonObject): void {
+  const cues = arrayValue(value, "SOUND_CUES_INVALID").map((entry) => objectValue(entry, "SOUND_CUE_INVALID"));
+  requireContract(cues.length <= 12, "TOO_MANY_SOUND_CUES");
+  const scenes = new Map(
+    arrayValue(story.scenes, "SCENES_ARRAY_MISSING")
+      .map((entry) => objectValue(entry, "SCENE_OBJECT_INVALID"))
+      .map((scene) => [String(scene.scene_id), scene]),
+  );
+  const cueIds = new Set<string>();
+  for (const cue of cues) {
+    const cueId = stringValue(cue.cue_id, "SOUND_CUE_ID_MISSING");
+    requireContract(!cueIds.has(cueId), "DUPLICATE_SOUND_CUE_ID");
+    cueIds.add(cueId);
+    const sceneId = stringValue(cue.scene_id, `${cueId}: SOUND_CUE_SCENE_ID_MISSING`);
+    const scene = scenes.get(sceneId);
+    requireContract(scene !== undefined, `${cueId}: SOUND_CUE_SCENE_NOT_FOUND`);
+    const motionBeatId = stringValue(cue.motion_beat_id, `${cueId}: MOTION_BEAT_REFERENCE_MISSING`);
+    const motionBeat = arrayValue(scene.motion_beats, `${sceneId}: MOTION_BEATS_MISSING`)
+      .map((entry) => objectValue(entry, `${sceneId}: MOTION_BEAT_INVALID`))
+      .find((beat) => beat.motion_beat_id === motionBeatId);
+    requireContract(motionBeat !== undefined, `${cueId}: MOTION_BEAT_REFERENCE_INVALID`);
+    const variant = stringValue(cue.variant, `${cueId}: SOUND_VARIANT_MISSING`);
+    requireContract(SOUND_VARIANT_SET.has(variant), `${cueId}: SOUND_VARIANT_NOT_ALLOWED`);
+    const motionAction = stringValue(motionBeat.action, `${motionBeatId}: MOTION_ACTION_MISSING`);
+    requireContract(!SILENT_MOTION_ACTIONS.has(motionAction), `${cueId}: SILENT_MOTION_MUST_NOT_HAVE_SFX`);
+    requireContract(SOUND_EVENT_FOR_MOTION[motionAction] === SOUND_VARIANT_EVENT[variant as SoundVariant], `${cueId}: SOUND_DOES_NOT_MATCH_VISIBLE_ACTION`);
+    requireContract(cue.review_status === "approved", `${cueId}: SOUND_ASSET_NOT_APPROVED`);
+    requireContract(SOUND_SOURCE_TYPES.has(String(cue.source_type)), `${cueId}: SYNTHETIC_SOUND_SOURCE_FORBIDDEN`);
+    requireContract(cue.rights_confirmed === true, `${cueId}: SOUND_RIGHTS_UNCONFIRMED`);
+    requireContract(isHttpsUrl(cue.url), `${cueId}: SOUND_URL_INVALID`);
+    requireContract(typeof cue.asset_id === "string" && cue.asset_id.length > 0, `${cueId}: SOUND_ASSET_ID_MISSING`);
+    const start = numberValue(cue.start_seconds, `${cueId}: SOUND_START_INVALID`);
+    requireContract(start >= 0 && start <= numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID") - 0.05, `${cueId}: SOUND_START_OUTSIDE_SCENE`);
+    requireContract(Math.abs(start - numberValue(motionBeat.start_seconds, `${motionBeatId}: MOTION_START_INVALID`)) <= 0.15, `${cueId}: SOUND_NOT_SYNCHRONIZED_TO_MOTION`);
+    requireContract(typeof cue.volume === "number" && cue.volume >= 0.05 && cue.volume <= 0.6, `${cueId}: SOUND_VOLUME_INVALID`);
+    const declaredCount = cue.action_count;
+    const expectedCount = variant === "kiss_single_soft" || variant === "kiss_long_romantic"
+      ? 1
+      : variant === "kiss_double_soft" || variant === "paw_steps_two_soft" || variant === "stomp_pair_soft"
+      ? 2
+      : variant === "kiss_triple_playful"
+      ? 3
+      : variant === "kiss_flurry_four" || variant === "paw_steps_four_soft"
+      ? 4
+      : variant === "kiss_flurry_five"
+      ? 5
+      : null;
+    requireContract(expectedCount === null || declaredCount === expectedCount, `${cueId}: SOUND_ACTION_COUNT_MISMATCH`);
+    const motionCount = motionBeat.repeat_count === undefined ? 1 : numberValue(motionBeat.repeat_count, `${motionBeatId}: MOTION_REPEAT_COUNT_INVALID`);
+    requireContract(declaredCount === undefined || declaredCount === motionCount, `${cueId}: SOUND_MOTION_REPEAT_COUNT_MISMATCH`);
+    requireContract(RELEASED_SOUND_ASSETS.has(String(cue.asset_id)), `${cueId}: SOUND_ASSET_NOT_IN_RELEASE_CATALOG`);
   }
-  return "center";
-}
-
-function tailSide(scene: JsonObject, speakerId: string, anchor: string): string {
-  const position = speakerPosition(scene, speakerId);
-  if (["left", "split_left", "foreground"].includes(position)) return "left";
-  if (["right", "split_right", "background"].includes(position)) return "right";
-  if (anchor.endsWith("left")) return "left";
-  if (anchor.endsWith("right")) return "right";
-  return "center";
-}
-
-function bubbleHeight(text: string, width: number): number {
-  const count = text.trim().length;
-  if (width >= 700) return count <= 42 ? 170 : 210;
-  if (count <= 22) return 170;
-  if (count <= 45) return 210;
-  return 245;
-}
-
-function bubbleFontSize(text: string, width: number): number {
-  const count = text.trim().length;
-  if (width >= 700) return count <= 58 ? 50 : 46;
-  if (count <= 34) return 50;
-  if (count <= 56) return 46;
-  return 42;
-}
-
-function bubbleHtml(text: string, accent: string, side: string, fontSize: number): string {
-  let tailPosition = "left:calc(50% - 22px);";
-  let innerTailPosition = "left:calc(50% - 16px);";
-  if (side === "left") {
-    tailPosition = "left:58px;";
-    innerTailPosition = "left:64px;";
-  } else if (side === "right") {
-    tailPosition = "right:58px;";
-    innerTailPosition = "right:64px;";
-  }
-  return "<!doctype html><html><head>" +
-    "<meta charset='utf-8'>" +
-    "<style>" +
-    "@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap');" +
-    "html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden;}" +
-    "body{display:flex;align-items:flex-start;justify-content:center;padding:0;box-sizing:border-box;}" +
-    ".bubble{position:relative;width:100%;height:calc(100% - 34px);box-sizing:border-box;" +
-    "display:flex;align-items:center;justify-content:center;text-align:center;padding:22px 28px;" +
-    `background:#FFFDF9;border:6px solid ${accent};border-radius:32px;` +
-    "box-shadow:0 8px 22px rgba(43,38,36,0.18);" +
-    `font-family:'Nunito','Arial Rounded MT Bold',Arial,sans-serif;font-size:${fontSize}px;` +
-    "font-weight:800;line-height:1.12;color:#2B2624;overflow-wrap:anywhere;}" +
-    ".bubble:before{content:'';position:absolute;bottom:-30px;" +
-    `${tailPosition}border-left:23px solid transparent;border-right:23px solid transparent;` +
-    `border-top:30px solid ${accent};}` +
-    ".bubble:after{content:'';position:absolute;bottom:-19px;" +
-    `${innerTailPosition}border-left:17px solid transparent;border-right:17px solid transparent;` +
-    "border-top:22px solid #FFFDF9;}" +
-    "</style></head><body>" +
-    `<div class='bubble'>${escapeHtml(text)}</div>` +
-    "</body></html>";
 }
 
 function dialogueTiming(count: number, sceneDuration: number): Array<[number, number]> {
@@ -309,48 +634,139 @@ function dialogueTiming(count: number, sceneDuration: number): Array<[number, nu
   ];
 }
 
+function splitDialogueLines(text: string): string[] {
+  const words = text.trim().split(/\s+/u).filter(Boolean);
+  const lineCount = words.length <= 4 ? 2 : 3;
+  const lines: string[] = [];
+  let cursor = 0;
+  for (let line = 0; line < lineCount; line += 1) {
+    const remainingWords = words.length - cursor;
+    const remainingLines = lineCount - line;
+    const take = Math.ceil(remainingWords / remainingLines);
+    lines.push(words.slice(cursor, cursor + take).join(" "));
+    cursor += take;
+  }
+  return lines.filter(Boolean);
+}
+
+function dialogueAlignment(anchorName: string): "left" | "center" | "right" {
+  if (anchorName.endsWith("_right")) return "right";
+  if (anchorName.endsWith("_center")) return "center";
+  return "left";
+}
+
 function buildDialogueElements(scene: JsonObject): JsonObject[] {
   const dialogue = arrayValue(scene.dialogue ?? [], "DIALOGUE_COUNT_INVALID")
     .map((value) => objectValue(value, "DIALOGUE_OBJECT_INVALID"))
     .sort((a, b) => Number(a.bubble_order) - Number(b.bubble_order));
   const timing = dialogueTiming(dialogue.length, numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID"));
-  return dialogue.map((bubble, index) => {
-    const anchorName = stringValue(bubble.bubble_anchor, "DIALOGUE_ANCHOR_INVALID");
-    const anchor = ANCHORS[anchorName];
-    requireContract(anchor !== undefined, "DIALOGUE_ANCHOR_INVALID");
-    const text = stringValue(bubble.text, "DIALOGUE_TEXT_MISSING").trim();
-    const speakerId = stringValue(bubble.speaker_character_id, "DIALOGUE_SPEAKER_MISSING");
-    const accent = ACCENT_COLORS[speakerId];
-    requireContract(typeof accent === "string", "DIALOGUE_SPEAKER_INVALID");
-    const bubbleTiming = timing[index];
-    requireContract(bubbleTiming !== undefined, "DIALOGUE_TIMING_INVALID");
-    const [start, duration] = bubbleTiming;
-    return {
-      id: `${scene.scene_id}_bubble_${bubble.bubble_order}`,
-      type: "html",
-      html: bubbleHtml(text, accent, tailSide(scene, speakerId, anchorName), bubbleFontSize(text, anchor.width)),
+  const elements: JsonObject[] = [];
+
+  for (const [index, entry] of dialogue.entries()) {
+    const anchorName = stringValue(entry.bubble_anchor, "DIALOGUE_ANCHOR_INVALID");
+    requireContract(ANCHORS[anchorName] !== undefined, "DIALOGUE_ANCHOR_INVALID");
+    const text = stringValue(entry.text, "DIALOGUE_TEXT_MISSING").trim();
+    const speakerId = stringValue(entry.speaker_character_id, "DIALOGUE_SPEAKER_MISSING");
+    const speaker = SPEAKER_LABELS[speakerId];
+    requireContract(speaker !== undefined, "DIALOGUE_SPEAKER_INVALID");
+    const entryTiming = timing[index];
+    requireContract(entryTiming !== undefined, "DIALOGUE_TIMING_INVALID");
+    const [start, duration] = entryTiming;
+    const alignment = dialogueAlignment(anchorName);
+    const groupId = `${String(scene.scene_id)}_dialogue_${String(entry.bubble_order)}`;
+    const lines = splitDialogueLines(text);
+    const left = 90;
+    const width = 900;
+    const labelWidth = 220;
+    const labelX = alignment === "right"
+      ? left + width - labelWidth
+      : alignment === "center"
+      ? left + (width - labelWidth) / 2
+      : left;
+
+    elements.push({
+      id: `${groupId}_name`,
+      type: "text",
+      style: "001",
+      text: speaker.name,
+      settings: {
+        "font-family": "Nunito",
+        "font-size": "38px",
+        "font-weight": "900",
+        color: "#2A1A12",
+        "background-color": speaker.background,
+        "text-align": "center",
+        "vertical-position": "center",
+        "horizontal-position": "center",
+        "line-height": "1",
+        margin: "8px 18px",
+        border: speaker.border,
+        "border-radius": "36px",
+        "box-shadow": "0 6px 0 rgba(42,26,18,0.20)",
+      },
       position: "custom",
-      x: anchor.x,
-      y: anchor.y,
-      width: anchor.width,
-      height: bubbleHeight(text, anchor.width),
+      x: Math.round(labelX),
+      y: 150,
+      width: labelWidth,
+      height: 72,
       start,
       duration,
-      "fade-in": 0.15,
-      "fade-out": 0.15,
-      wait: 0.4,
+      "fade-in": 0.18,
+      "fade-out": 0.2,
       cache: true,
-      "z-index": 20,
-      comment: `Renderer-added dialogue for ${speakerId}; no text exists in source image.`,
-    };
-  });
+      "z-index": 22,
+      comment: `kinetic-dialogue-v1 speaker=${speakerId} role=name`,
+    });
+
+    const dialogueEnd = start + duration;
+    for (const [lineIndex, line] of lines.entries()) {
+      const lineStart = round3(start + 0.12 + lineIndex * 0.10);
+      const emphasized = lineIndex === Math.floor(lines.length / 2);
+      elements.push({
+        id: `${groupId}_line_${lineIndex + 1}`,
+        type: "text",
+        style: "001",
+        text: line,
+        settings: {
+          "font-family": "Nunito",
+          "font-size": emphasized ? "92px" : "74px",
+          "font-weight": "900",
+          color: emphasized ? "#FF6B61" : "#0B1F59",
+          "background-color": "rgba(255,255,255,0)",
+          "text-align": alignment,
+          "vertical-position": "center",
+          "horizontal-position": alignment,
+          "line-height": "1.02",
+          margin: "0px",
+          border: "0px solid transparent",
+          "border-radius": "0px",
+          "box-shadow": "none",
+          "text-shadow": "0 4px 0 #FFF8EE, 0 0 12px rgba(255,248,238,0.85)",
+        },
+        position: "custom",
+        x: left,
+        y: 248 + lineIndex * 108,
+        width,
+        height: 104,
+        start: lineStart,
+        duration: round3(Math.max(0.5, dialogueEnd - lineStart)),
+        "fade-in": 0.18,
+        "fade-out": 0.2,
+        cache: true,
+        "z-index": 22,
+        comment: `kinetic-dialogue-v1 speaker=${speakerId} role=line emphasis=${emphasized}`,
+      });
+    }
+  }
+
+  return elements;
 }
 
 function primaryImageElement(scene: JsonObject, asset: JsonObject): JsonObject {
   const element: JsonObject = {
     id: `${scene.scene_id}_primary_image`,
     type: "image",
-    src: asset.primary_image_url,
+    src: cacheBustedAssetUrl(asset.primary_image_url),
     duration: -2,
     resize: "cover",
     cache: true,
@@ -391,6 +807,62 @@ function primaryImageElement(scene: JsonObject, asset: JsonObject): JsonObject {
   return element;
 }
 
+function spriteBackgroundElement(renderInput: JsonObject, scene: JsonObject): JsonObject {
+  const spriteMotion = objectValue(renderInput.sprite_motion, "SPRITE_MOTION_INVALID");
+  const backgroundByScene = objectValue(spriteMotion.background_by_scene, "SPRITE_BACKGROUND_MAP_MISSING");
+  const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+  const background = String(backgroundByScene[sceneId]);
+  requireContract(BACKGROUND_PLATES.has(background), `${sceneId}: SPRITE_BACKGROUND_INVALID`);
+  return {
+    id: `${sceneId}_background_plate`,
+    type: "image",
+    src: `${BACKGROUND_ASSET_ROOT}/${background}.png?v=${TEMPLATE_VERSION}`,
+    duration: -2,
+    resize: "cover",
+    cache: true,
+    "z-index": 0,
+    comment: `Character-free motion/v2 background plate ${background}.`,
+  };
+}
+
+function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): JsonObject[] {
+  const spriteMotion = objectValue(renderInput.sprite_motion, "SPRITE_MOTION_INVALID");
+  const sequenceByScene = objectValue(spriteMotion.sequence_by_scene, "SPRITE_SEQUENCE_MAP_MISSING");
+  const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+  const sequence = String(sequenceByScene[sceneId]);
+  const spriteFile = SPRITE_FILES[sequence];
+  requireContract(typeof spriteFile === "string", `${sceneId}: SPRITE_FILE_INVALID`);
+  const sceneDuration = numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID");
+  const geometry = validateSequenceGeometry(sequence);
+  const layer = pixelBox(geometry.layer);
+  const element: JsonObject = {
+    id: `${sceneId}_${sequence}`,
+    type: "video",
+    src: `${ANIMATION_ASSET_ROOT}/${spriteFile}`,
+    position: "custom",
+    ...layer,
+    duration: round3(sceneDuration),
+    volume: 0,
+    muted: true,
+    "chroma-key": {
+      color: "#00B140",
+      similarity: 0.18,
+      blend: 0.06,
+    },
+    cache: false,
+    "z-index": 5,
+    comment: `Approved 4-second, ${OUTPUT_FPS}-fps planar character-motion layer; normalized geometry; no intra-scene restart.`,
+  };
+  if (geometry.layer.end_x !== undefined) {
+    const endX = Math.round(geometry.layer.end_x * CANVAS_WIDTH);
+    element.keyframes = [
+      { time: 0, x: layer.x, y: layer.y, easing: "linear" },
+      { time: round3(sceneDuration), x: endX, y: layer.y, easing: "linear" },
+    ];
+  }
+  return [element];
+}
+
 function buildVisualElements(scene: JsonObject, asset: JsonObject, isFinalScene: boolean): JsonObject[] {
   const motion = objectValue(scene.motion, "MOTION_MISSING");
   const motionType = String(motion.type);
@@ -404,7 +876,7 @@ function buildVisualElements(scene: JsonObject, asset: JsonObject, isFinalScene:
     const alternate: JsonObject = {
       id: `${scene.scene_id}_alternate_image`,
       type: "image",
-      src: asset.alternate_image_url,
+      src: cacheBustedAssetUrl(asset.alternate_image_url),
       start: switchTime,
       duration: round3(sceneDuration - switchTime),
       resize: "cover",
@@ -425,7 +897,7 @@ function buildVisualElements(scene: JsonObject, asset: JsonObject, isFinalScene:
     elements.push({
       id: `${scene.scene_id}_environment_overlay`,
       type: "image",
-      src: asset.environment_overlay_url,
+      src: cacheBustedAssetUrl(asset.environment_overlay_url),
       duration: -2,
       resize: "cover",
       "fade-in": 0.2,
@@ -450,15 +922,36 @@ function buildAudioElement(audio: JsonObject): JsonObject | null {
   return {
     id: "background_audio",
     type: "audio",
-    src: audio.url,
+    src: `${PRIVATE_ASSET_SCHEME}${audio.storage_bucket}/${audio.storage_path}`,
     duration: -2,
     loop: -1,
-    volume: audio.volume,
+    // The user-approved quiet mix maps the stored 0.12 control value to 0.8x.
+    volume: round3(numberValue(audio.volume, "BACKGROUND_AUDIO_VOLUME_INVALID") * (20 / 3)),
     "fade-in": 0.5,
     "fade-out": 0.7,
     cache: true,
     comment: `Approved background-audio asset ${audio.asset_id}`,
   };
+}
+
+function soundCuesForScene(renderInput: JsonObject, sceneId: string): JsonObject[] {
+  return arrayValue(renderInput.sound_cues ?? [], "SOUND_CUES_INVALID")
+    .map((entry) => objectValue(entry, "SOUND_CUE_INVALID"))
+    .filter((cue) => cue.scene_id === sceneId)
+    .sort((left, right) => Number(left.start_seconds) - Number(right.start_seconds));
+}
+
+function buildSceneSoundElements(renderInput: JsonObject, scene: JsonObject): JsonObject[] {
+  const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+  return soundCuesForScene(renderInput, sceneId).map((cue) => ({
+    id: `${sceneId}_sfx_${cue.cue_id}`,
+    type: "audio",
+    src: cue.url,
+    start: round3(numberValue(cue.start_seconds, "SOUND_START_INVALID")),
+    volume: cue.volume,
+    cache: true,
+    comment: `Human-approved ${cue.source_type} ${cue.variant}; asset ${cue.asset_id}; actions ${cue.action_count ?? 1}`,
+  }));
 }
 
 function buildExports(webhook: JsonObject): JsonObject[] | null {
@@ -482,8 +975,11 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
       "background-color": BACKGROUND_COLOR,
       cache: objectValue(renderInput.render_options, "RENDER_OPTIONS_MISSING").cache,
       elements: [
-        ...buildVisualElements(scene, asset, index === storyScenes.length - 1),
+        ...(objectValue(renderInput.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID").enabled
+          ? [spriteBackgroundElement(renderInput, scene), ...buildSpriteMotionElements(renderInput, scene)]
+          : buildVisualElements(scene, asset, index === storyScenes.length - 1)),
         ...buildDialogueElements(scene),
+        ...buildSceneSoundElements(renderInput, scene),
       ],
     };
     const transition = buildTransition(scene, index === storyScenes.length - 1);
@@ -496,6 +992,7 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
     resolution: "custom",
     width: CANVAS_WIDTH,
     height: CANVAS_HEIGHT,
+    fps: OUTPUT_FPS,
     quality: "high",
     cache: objectValue(renderInput.render_options, "RENDER_OPTIONS_MISSING").cache,
     "client-data": {
@@ -506,9 +1003,36 @@ export function buildMoviePayload(renderInput: JsonObject): JsonObject {
       template_version: TEMPLATE_VERSION,
       story_schema_version: story.schema_version,
       expected_duration_seconds: story.duration_seconds,
+      requested_fps: OUTPUT_FPS,
+      accepted_output_fps: [60],
       scene_count: story.scene_count,
+      production_profile_id: story.archetype_id,
       expected_storage_bucket: "renders-public",
       expected_storage_path: `${storyId}/${renderInput.render_job_id}.mp4`,
+      content_mode: story.content_mode ?? "evergreen",
+      trend_id: story.trend_id ?? null,
+      trend_score: story.trend_score ?? null,
+      music_mode: objectValue(renderInput.background_audio, "BACKGROUND_AUDIO_MISSING").music_mode ?? "ORIGINAL_SAFE",
+      sound_library_version: SOUND_LIBRARY_VERSION,
+      legacy_sound_library_status: LEGACY_SOUND_LIBRARY_STATUS,
+      sound_cues: arrayValue(renderInput.sound_cues ?? [], "SOUND_CUES_INVALID").map((entry) => {
+        const cue = objectValue(entry, "SOUND_CUE_INVALID");
+        return {
+          cue_id: cue.cue_id,
+          scene_id: cue.scene_id,
+          motion_beat_id: cue.motion_beat_id,
+          variant: cue.variant,
+          action_count: cue.action_count ?? 1,
+          source_type: cue.source_type,
+          review_status: cue.review_status,
+        };
+      }),
+      sprite_motion: renderInput.sprite_motion ?? { enabled: false },
+      motion_contract: {
+        mode: objectValue(renderInput.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID").enabled ? "planar_layered_chroma_motion_v4" : "continuous_simple_motion",
+        minimum_scene_coverage: 0.7,
+        sfx_sync_tolerance_seconds: 0.15,
+      },
     },
     scenes,
   };
@@ -541,8 +1065,61 @@ export async function stableUuid(seed: string): Promise<string> {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-export async function prepareRenderPayload(request: JsonObject): Promise<JsonObject> {
-  const story = objectValue(request.story, "STORY_OBJECT_MISSING");
+export type PrivateAssetSigner = (bucket: string, path: string, expiresInSeconds: number) => Promise<string>;
+
+async function signPrivateAssetReferences(value: unknown, signer: PrivateAssetSigner): Promise<void> {
+  if (Array.isArray(value)) {
+    for (const item of value) await signPrivateAssetReferences(item, signer);
+    return;
+  }
+  if (value === null || typeof value !== "object") return;
+  const record = value as JsonObject;
+  for (const [key, entry] of Object.entries(record)) {
+    if (key === "src" && typeof entry === "string" && entry.startsWith(PRIVATE_ASSET_SCHEME)) {
+      const identity = entry.slice(PRIVATE_ASSET_SCHEME.length);
+      const separator = identity.indexOf("/");
+      requireContract(separator > 0, "PRIVATE_ASSET_IDENTITY_INVALID");
+      const bucket = identity.slice(0, separator);
+      const path = identity.slice(separator + 1);
+      requireContract(["assets-private", "audio-private"].includes(bucket), "PRIVATE_ASSET_BUCKET_INVALID");
+      requireContract(path.length > 0 && !path.includes(".."), "PRIVATE_ASSET_PATH_INVALID");
+      const signedUrl = await signer(bucket, path, 3600);
+      requireContract(isHttpsUrl(signedUrl), "PRIVATE_ASSET_SIGNING_FAILED");
+      record[key] = signedUrl;
+    } else {
+      await signPrivateAssetReferences(entry, signer);
+    }
+  }
+}
+
+export async function prepareRenderPayload(request: JsonObject, privateAssetSigner?: PrivateAssetSigner): Promise<JsonObject> {
+  const sourceStory = objectValue(request.story, "STORY_OBJECT_MISSING");
+  const spriteMotion = objectValue(request.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID");
+  const story = spriteMotion.enabled ? structuredClone(sourceStory) : sourceStory;
+  if (spriteMotion.enabled) {
+    const archetypeId = stringValue(story.archetype_id, "ARCHETYPE_ID_MISSING");
+    const productionProfile = PRODUCTION_PROFILES[archetypeId];
+    requireContract(productionProfile !== undefined, "PRODUCTION_PROFILE_NOT_RELEASED");
+    spriteMotion.background_by_scene = structuredClone(productionProfile);
+    const sequenceByScene = objectValue(spriteMotion.sequence_by_scene, "SPRITE_SEQUENCE_MAP_MISSING");
+    for (const sceneValue of arrayValue(story.scenes, "SCENES_ARRAY_MISSING")) {
+      const scene = objectValue(sceneValue, "SCENE_OBJECT_INVALID");
+      const sceneId = stringValue(scene.scene_id, "SCENE_ID_MISSING");
+      if (scene.motion_beats === undefined) {
+        const sequence = String(sequenceByScene[sceneId]);
+        const mapped = SPRITE_MOTION_ACTIONS[sequence];
+        requireContract(mapped, `${sceneId}: SPRITE_MOTION_BEAT_MAPPING_MISSING`);
+        scene.motion_beats = [{
+          motion_beat_id: `${sceneId}_${mapped.action}_v4`,
+          action: mapped.action,
+          start_seconds: 0,
+          duration_seconds: numberValue(scene.duration_seconds, "SCENE_DURATION_INVALID"),
+          repeat_count: mapped.repeat_count,
+          continuous: true,
+        }];
+      }
+    }
+  }
   const storyId = stringValue(story.story_id, "STORY_ID_MISSING");
   const visibility = String(request.development_visibility ?? "manual_review_without_publishing");
   requireContract(ALLOWED_VISIBILITIES.has(visibility), "PUBLIC_VISIBILITY_FORBIDDEN");
@@ -560,12 +1137,19 @@ export async function prepareRenderPayload(request: JsonObject): Promise<JsonObj
     template_version: TEMPLATE_VERSION,
     story_record_status: request.story_record_status ?? "assets_ready",
     story,
-    scene_assets: normalizeSceneAssetRows(request.scene_assets ?? request.scene_asset_rows),
-    background_audio: request.background_audio ?? { enabled: false },
+    scene_assets: objectValue(request.sprite_motion ?? { enabled: false }, "SPRITE_MOTION_INVALID").enabled
+      ? []
+      : normalizeSceneAssetRows(request.scene_assets ?? request.scene_asset_rows),
+    background_audio: request.background_audio ?? { enabled: false, music_mode: "ORIGINAL_SAFE" },
+    sound_cues: request.sound_cues ?? [],
     webhook: request.webhook ?? { strategy: "none" },
-    render_options: request.render_options ?? { quality: "high", cache: true, dialogue_mode: "speech_bubbles_only" },
+    render_options: request.render_options ?? { quality: "high", cache: false, dialogue_mode: "kinetic_text_v1" },
+    sprite_motion: spriteMotion,
   };
   const movie = buildMoviePayload(renderInput);
+  const renderRequestHash = await sha256Hex(stableStringify(movie));
+  requireContract(typeof privateAssetSigner === "function", "PRIVATE_ASSET_SIGNER_REQUIRED");
+  await signPrivateAssetReferences(movie, privateAssetSigner);
   return {
     ok: true,
     development_visibility: visibility,
@@ -574,7 +1158,7 @@ export async function prepareRenderPayload(request: JsonObject): Promise<JsonObj
     render_idempotency_key: renderIdempotencyKey,
     render_revision: revision,
     template_version: TEMPLATE_VERSION,
-    render_request_hash: await sha256Hex(stableStringify(movie)),
+    render_request_hash: renderRequestHash,
     render_input: renderInput,
     movie,
   };
