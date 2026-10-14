@@ -119,11 +119,18 @@ Deno.test("v30 builder emits the fixed 12-second end-to-end-60-fps private-asset
     assert(rendered.duration === 4, "each scene lasts four seconds");
     const elements = rendered.elements as Array<Record<string, unknown>>;
     const motion = elements.filter((entry) => entry.type === "video" && entry["z-index"] === 5);
-    const bubbles = elements.filter((entry) => /^scene_\d+_bubble_\d+$/.test(String(entry.id ?? "")));
+    const legacyBubbles = elements.filter((entry) =>
+      entry.type === "html" || String(entry.id ?? "").includes("_bubble_") || String(entry.id ?? "").endsWith("_shape")
+    );
+    const names = elements.filter((entry) => /^scene_\d+_dialogue_\d+_name$/.test(String(entry.id ?? "")));
+    const lines = elements.filter((entry) => /^scene_\d+_dialogue_\d+_line_[123]$/.test(String(entry.id ?? "")));
     const expectedMotionPath = "/motion/v8/";
     assert(motion.length === 1 && String(motion[0].src).includes(expectedMotionPath), "one versioned motion layer");
     assert(motion[0].volume === 0 && motion[0].loop === undefined, "motion is muted and single-play");
-    assert(bubbles.length === 1 && String(bubbles[0].html).includes("speech-v4"), "one anchored speech bubble");
+    assert(legacyBubbles.length === 0, "legacy speech bubbles are absent");
+    assert(names.length === 1, "one speaker name label");
+    assert(lines.length >= 2 && lines.length <= 3, "dialogue is split into two or three kinetic text lines");
+    assert(lines.every((line, index) => index === 0 || Number(lines[index - 1].start) < Number(line.start)), "kinetic text lines are staggered");
   }
 });
 
