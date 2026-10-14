@@ -83,22 +83,26 @@ Deno.serve(async (request: Request) => {
     } catch {
       throw new VerificationError("RENDER_MP4_TIMING_INVALID");
     }
-    const matchedFps = expectedFps.find((candidate) => Math.abs(timing.fps - candidate) <= FPS_TOLERANCE);
-    if (!matchedFps) throw new VerificationError("RENDER_FPS_INVALID");
-    if (Math.abs(timing.durationSeconds - expectedDuration) > DURATION_TOLERANCE_SECONDS) {
-      throw new VerificationError("RENDER_DURATION_INVALID");
-    }
-    return response(200, {
-      ok: true,
+    const timingResult = {
       actual_fps: Number(timing.fps.toFixed(6)),
-      accepted_fps: matchedFps,
       duration_seconds: Number(timing.durationSeconds.toFixed(6)),
       sample_count: timing.sampleCount,
       timescale: timing.timescale,
       byte_size: data.size,
+    };
+    console.log("render-output-timing", JSON.stringify(timingResult));
+    const matchedFps = expectedFps.find((candidate) => Math.abs(timing.fps - candidate) <= FPS_TOLERANCE);
+    if (!matchedFps) return response(200, { ok: false, error_code: "RENDER_FPS_INVALID", ...timingResult });
+    if (Math.abs(timing.durationSeconds - expectedDuration) > DURATION_TOLERANCE_SECONDS) {
+      return response(200, { ok: false, error_code: "RENDER_DURATION_INVALID", ...timingResult });
+    }
+    return response(200, {
+      ok: true,
+      accepted_fps: matchedFps,
+      ...timingResult,
     });
   } catch (error) {
-    if (error instanceof VerificationError) return response(422, { ok: false, error_code: error.code });
+    if (error instanceof VerificationError) return response(200, { ok: false, error_code: error.code });
     if (error instanceof SyntaxError) return response(400, { ok: false, error_code: "INVALID_JSON" });
     console.error("verify-render-output-v1 failed", error instanceof Error ? error.name : "UnknownError");
     return response(500, { ok: false, error_code: "INTERNAL_ERROR" });
