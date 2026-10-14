@@ -144,7 +144,12 @@ def main() -> None:
     for prompt in creative["input"]:
         if "visible cast and dialogue roster must match" not in prompt["content"]:
             prompt["content"] += roster_rule
-    creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"] = ARCHETYPES
+    # Constrain the model output to the profile selected by seed_daily_story_v5.
+    # Prompt wording alone allowed the model to return a different, otherwise
+    # valid profile and caused ARCHETYPE_INVALID before any render work began.
+    creative["text"]["format"]["schema"]["properties"]["archetype_id"]["enum"] = [
+        "{{1.body[1].story_payload.requested_content.archetype_id}}"
+    ]
     modules[14]["mapper"]["jsonStringBodyContent"] = json.dumps(creative, separators=(",", ":"), ensure_ascii=False)
 
     deterministic_action_plan = {
