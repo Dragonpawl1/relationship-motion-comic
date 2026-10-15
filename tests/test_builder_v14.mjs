@@ -92,9 +92,9 @@ for (const [index, rendered] of result.movie.scenes.entries()) {
   assert.equal(background.length, 1, `scene ${index + 1} background`);
   assert.match(rendered.comment, /background_plate:/);
   assert.equal(motion.length, 1, `scene ${index + 1} motion`);
-  assert.deepEqual(motion[0]["chroma-key"], { color: "#00B140", similarity: 0.18, blend: 0.06 });
+  assert.deepEqual(motion[0]["chroma-key"], { color: "#00B140", similarity: 0.16, blend: 0 });
   assert.equal(motion[0].loop, undefined);
-  assert.match(motion[0].src, /\/motion\/v10\//);
+  assert.match(motion[0].src, /\/motion\/v11\//);
   assert.equal(motion[0].volume, 0);
   assert.equal(result.render_input.story.scenes[index].motion_beats.length, 1);
   assert.equal(rendered.elements.filter((entry) => entry.type === "html" || entry.id?.includes("_bubble_") || entry.id?.endsWith("_shape")).length, 0);
@@ -103,7 +103,9 @@ for (const [index, rendered] of result.movie.scenes.entries()) {
   assert.equal(names.length, 1);
   assert.ok(lines.length >= 2 && lines.length <= 3);
   assert.equal(names[0].text, index === 1 ? "LUMA" : "MOKI");
-  assert.equal(names[0].settings["background-color"], index === 1 ? "#FFFFFF" : "#F29A3D");
+  assert.equal(names[0].settings["background-color"], index === 1 ? "#FDA3A2" : "#F8A833");
+  assert.equal(names[0].y, 190);
+  assert.ok(lines.every((line, lineIndex) => line.y === 280 + lineIndex * 88));
   assert.equal(names[0].settings.border, "4px solid #2A1A12");
   assert.equal(lines[1].settings.color, "#FF6B61");
   assert.equal(lines[0].settings.color, "#0B1F59");
@@ -164,4 +166,4 @@ const fixedScaleLayers = result.movie.scenes.map((scene) => scene.elements.find(
 assert.ok(fixedScaleLayers.every((layer) => layer.width === 778 && layer.height === 778));
 assert.equal(fixedScaleLayers[2].keyframes, undefined);
 
-console.log("builder-v34 natural60/fixed-scale/collision-free-text: PASS");
+console.log("builder-v35 crisp-opaque/lower-text/fixed-scale: PASS");

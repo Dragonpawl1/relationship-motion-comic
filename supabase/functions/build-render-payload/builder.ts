@@ -1,4 +1,4 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v34_natural60_fixed_scale";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v35_crisp_opaque_lower_text";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
@@ -14,9 +14,9 @@ const SPRITE_SEQUENCES = new Set([
   "couple_hug",
 ]);
 const SPRITE_FILES: Record<string, string> = {
-  moki_walk: "motion/v10/moki-walk.mp4",
-  luma_wait_wave: "motion/v10/luma-wait-wave.mp4",
-  couple_hug: "motion/v10/couple-hug.mp4",
+  moki_walk: "motion/v11/moki-walk.mp4",
+  luma_wait_wave: "motion/v11/luma-wait-wave.mp4",
+  couple_hug: "motion/v11/couple-hug.mp4",
 };
 const SPRITE_MOTION_ACTIONS: Record<string, { action: string; repeat_count: number }> = {
   moki_walk: { action: "walk_cycle", repeat_count: 4 },
@@ -132,8 +132,8 @@ const ANCHORS: Record<string, { x: number; y: number; width: number }> = {
 };
 
 const SPEAKER_LABELS: Record<string, { name: string; background: string; border: string }> = {
-  cat_moki_01: { name: "MOKI", background: "#F29A3D", border: "4px solid #2A1A12" },
-  fox_luma_01: { name: "LUMA", background: "#FFFFFF", border: "4px solid #2A1A12" },
+  cat_moki_01: { name: "MOKI", background: "#F8A833", border: "4px solid #2A1A12" },
+  fox_luma_01: { name: "LUMA", background: "#FDA3A2", border: "4px solid #2A1A12" },
 };
 
 const ALTERNATE_IMAGE_MOTIONS = new Set([
@@ -706,7 +706,7 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
       },
       position: "custom",
       x: Math.round(labelX),
-      y: 130,
+      y: 190,
       width: labelWidth,
       height: 64,
       start,
@@ -745,7 +745,7 @@ function buildDialogueElements(scene: JsonObject): JsonObject[] {
         },
         position: "custom",
         x: left,
-        y: 220 + lineIndex * 88,
+        y: 280 + lineIndex * 88,
         width,
         height: 80,
         start: lineStart,
@@ -846,12 +846,12 @@ function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): 
     muted: true,
     "chroma-key": {
       color: "#00B140",
-      similarity: 0.18,
-      blend: 0.06,
+      similarity: 0.16,
+      blend: 0,
     },
     cache: false,
     "z-index": 5,
-    comment: `Approved 4-second, ${OUTPUT_FPS}-fps natural planar pose sequence; constant character scale; no optical flow; no intra-scene restart.`,
+    comment: `Approved 4-second, ${OUTPUT_FPS}-fps native-size crisp opaque planar sequence; constant character scale; hard chroma matte; no optical flow.`,
   };
   if (geometry.layer.end_x !== undefined) {
     const endX = Math.round(geometry.layer.end_x * CANVAS_WIDTH);

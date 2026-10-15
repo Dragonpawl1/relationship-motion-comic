@@ -106,7 +106,7 @@ assert.equal(noBackground.body.error_code, "scene_1: BACKGROUND_LAYER_REQUIRED")
 
 const wrongMotionMovie = structuredClone(base.movie);
 wrongMotionMovie.scenes[0].elements.find((entry) => entry.type === "video").src =
-  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v10/luma-wait-wave.mp4?token=test";
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v11/luma-wait-wave.mp4?token=test";
 const wrongMotion = await invoke({ ...contract, base_movie: wrongMotionMovie, sound_effects: effects });
 assert.equal(wrongMotion.status, 422);
 assert.equal(wrongMotion.body.error_code, "scene_1: MOTION_ACTION_MISMATCH");
@@ -138,14 +138,14 @@ assert.equal(invalidStagger.body.error_code, "scene_1: KINETIC_DIALOGUE_STAGGER_
 
 const spatialOverlapMovie = structuredClone(base.movie);
 const spatialLines = spatialOverlapMovie.scenes[0].elements.filter((entry) => entry.id?.startsWith("scene_1_dialogue_1_line_"));
-spatialLines[1].y = Number(spatialLines[0].y) + Number(spatialLines[0].height) - 1;
+spatialLines[0].height = Number(spatialLines[1].y) - Number(spatialLines[0].y) + 1;
 const spatialOverlap = await invoke({ ...contract, base_movie: spatialOverlapMovie, sound_effects: effects });
 assert.equal(spatialOverlap.status, 422);
 assert.equal(spatialOverlap.body.error_code, "scene_1: KINETIC_DIALOGUE_SPATIAL_OVERLAP");
 
 const unsafeBandMovie = structuredClone(base.movie);
 const unsafeBandLine = unsafeBandMovie.scenes[0].elements.find((entry) => entry.id === "scene_1_dialogue_1_line_2");
-unsafeBandLine.y = 401;
+unsafeBandLine.height = 173;
 const unsafeBand = await invoke({ ...contract, base_movie: unsafeBandMovie, sound_effects: effects });
 assert.equal(unsafeBand.status, 422);
 assert.equal(unsafeBand.body.error_code, "scene_1: KINETIC_DIALOGUE_SAFE_BAND_EXCEEDED");
@@ -160,4 +160,4 @@ const growingScene = await invoke({ ...contract, base_movie: growingSceneMovie, 
 assert.equal(growingScene.status, 422);
 assert.equal(growingScene.body.error_code, "scene_3: CHARACTER_SCALE_ANIMATION_FORBIDDEN");
 
-console.log("apply-production-v13 natural60/fixed-scale/collision-free-text: PASS");
+console.log("apply-production-v14 crisp-opaque/lower-text/fixed-scale: PASS");

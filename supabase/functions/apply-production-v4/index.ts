@@ -8,9 +8,9 @@ const CONTRACT_VERSION = "13.0";
 const CONTRACT = "five_profile_rotation_end_to_end_60fps_private_assets_v13";
 const ASSET_HOST = "tkpwkhxtgyksuqbdpufx.supabase.co";
 const MOTION_PREFIX_BY_SCENE: Record<string, string> = {
-  scene_1: "/storage/v1/object/sign/assets-private/motion/v10/",
-  scene_2: "/storage/v1/object/sign/assets-private/motion/v10/",
-  scene_3: "/storage/v1/object/sign/assets-private/motion/v10/",
+  scene_1: "/storage/v1/object/sign/assets-private/motion/v11/",
+  scene_2: "/storage/v1/object/sign/assets-private/motion/v11/",
+  scene_3: "/storage/v1/object/sign/assets-private/motion/v11/",
 };
 const BACKGROUND_PREFIX = "/storage/v1/object/public/assets-public/motion/v2/backgrounds/";
 const MUSIC_PREFIX = "/storage/v1/object/sign/audio-private/music/v5/";
@@ -221,7 +221,7 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
     }
     requireContract(sceneId !== "scene_3" || motion.keyframes === undefined, `${sceneId}: CHARACTER_SCALE_ANIMATION_FORBIDDEN`);
     const chroma = objectValue(motion["chroma-key"], `${sceneId}: CHROMA_KEY_REQUIRED`);
-    requireContract(chroma.color === "#00B140" && chroma.similarity === 0.18 && chroma.blend === 0.06, `${sceneId}: CHROMA_KEY_INVALID`);
+    requireContract(chroma.color === "#00B140" && chroma.similarity === 0.16 && chroma.blend === 0, `${sceneId}: CHROMA_KEY_INVALID`);
 
     const names = elements.filter((element) => typeof element.id === "string" && /^scene_\d+_dialogue_\d+_name$/.test(element.id));
     const lines = elements.filter((element) => typeof element.id === "string" && /^scene_\d+_dialogue_\d+_line_[123]$/.test(element.id));
@@ -240,13 +240,13 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
           && name["fade-in"] === 0.18 && name["fade-out"] === 0.2
           && settings["font-family"] === "Nunito" && settings["font-weight"] === "900"
           && settings.color === "#2A1A12" && settings.border === "4px solid #2A1A12"
-          && settings["border-radius"] === "36px",
+          && settings["border-radius"] === "36px" && Number(name.y) === 190,
         `${sceneId}: DIALOGUE_NAME_STYLE_INVALID`,
       );
       if (name.text === "MOKI") {
-        requireContract(settings["background-color"] === "#F29A3D", `${sceneId}: MOKI_LABEL_COLOR_INVALID`);
+        requireContract(settings["background-color"] === "#F8A833", `${sceneId}: MOKI_LABEL_COLOR_INVALID`);
       } else if (name.text === "LUMA") {
-        requireContract(settings["background-color"] === "#FFFFFF", `${sceneId}: LUMA_LABEL_COLOR_INVALID`);
+        requireContract(settings["background-color"] === "#FDA3A2", `${sceneId}: LUMA_LABEL_COLOR_INVALID`);
       } else {
         throw new ContractError(`${sceneId}: DIALOGUE_SPEAKER_LABEL_INVALID`);
       }
@@ -257,7 +257,7 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
         return line.type === "text" && line["z-index"] === 22
           && line["fade-in"] === 0.18 && line["fade-out"] === 0.2
           && Number(line.start) > Number(name.start)
-          && Number(line.x) >= 54 && Number(line.y) >= 77
+          && Number(line.x) >= 54 && Number(line.y) === 280 + lineIndex * 88
           && Number(line.x) + Number(line.width) <= 1026
           && Number(line.y) + Number(line.height) <= 1805
           && lineSettings["font-family"] === "Nunito" && lineSettings["font-weight"] === "900"
@@ -275,7 +275,7 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
         `${sceneId}: KINETIC_DIALOGUE_SPATIAL_OVERLAP`,
       );
       requireContract(
-        spatiallySortedLines.every((line) => Number(line.y) + Number(line.height) <= 480),
+        spatiallySortedLines.every((line) => Number(line.y) + Number(line.height) <= 540),
         `${sceneId}: KINETIC_DIALOGUE_SAFE_BAND_EXCEEDED`,
       );
     }
