@@ -107,7 +107,7 @@ const request = {
 const testSigner = async (bucket: string, path: string): Promise<string> =>
   `https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/${bucket}/${path}?token=test`;
 
-Deno.test("v33 builder emits crisp 60-fps motion and collision-free kinetic text", async () => {
+Deno.test("v34 builder emits natural 60-fps fixed-scale motion and collision-free kinetic text", async () => {
   const result = await prepareRenderPayload(structuredClone(request), testSigner);
   const movie = result.movie as Record<string, unknown>;
   const scenes = movie.scenes as Array<Record<string, unknown>>;
@@ -124,7 +124,7 @@ Deno.test("v33 builder emits crisp 60-fps motion and collision-free kinetic text
     );
     const names = elements.filter((entry) => /^scene_\d+_dialogue_\d+_name$/.test(String(entry.id ?? "")));
     const lines = elements.filter((entry) => /^scene_\d+_dialogue_\d+_line_[123]$/.test(String(entry.id ?? "")));
-    const expectedMotionPath = "/motion/v9/";
+    const expectedMotionPath = "/motion/v10/";
     assert(motion.length === 1 && String(motion[0].src).includes(expectedMotionPath), "one versioned motion layer");
     assert(motion[0].volume === 0 && motion[0].loop === undefined, "motion is muted and single-play");
     assert(legacyBubbles.length === 0, "legacy speech bubbles are absent");
@@ -135,6 +135,11 @@ Deno.test("v33 builder emits crisp 60-fps motion and collision-free kinetic text
     assert(spatialLines.every((line, index) => index === 0 || Number(spatialLines[index - 1].y) + Number(spatialLines[index - 1].height) <= Number(line.y)), "kinetic text boxes never overlap");
     assert(spatialLines.every((line) => Number(line.y) + Number(line.height) <= 480), "kinetic text remains inside the clear top band");
   }
+  const motionLayers = scenes.map((rendered) =>
+    (rendered.elements as Array<Record<string, unknown>>).find((entry) => entry.type === "video" && entry["z-index"] === 5)!
+  );
+  assert(motionLayers.every((motion) => motion.width === 778 && motion.height === 778), "all character layers use one fixed larger scale");
+  assert(motionLayers[2].keyframes === undefined, "scene 3 contains no scale or geometry animation");
 });
 
 Deno.test("v23 builder rejects unsafe geometry, visibility, motion, and speakers", async () => {

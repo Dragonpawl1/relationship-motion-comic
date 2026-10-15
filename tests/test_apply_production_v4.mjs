@@ -106,7 +106,7 @@ assert.equal(noBackground.body.error_code, "scene_1: BACKGROUND_LAYER_REQUIRED")
 
 const wrongMotionMovie = structuredClone(base.movie);
 wrongMotionMovie.scenes[0].elements.find((entry) => entry.type === "video").src =
-  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v9/luma-wait-wave.mp4?token=test";
+  "https://tkpwkhxtgyksuqbdpufx.supabase.co/storage/v1/object/sign/assets-private/motion/v10/luma-wait-wave.mp4?token=test";
 const wrongMotion = await invoke({ ...contract, base_movie: wrongMotionMovie, sound_effects: effects });
 assert.equal(wrongMotion.status, 422);
 assert.equal(wrongMotion.body.error_code, "scene_1: MOTION_ACTION_MISMATCH");
@@ -150,4 +150,14 @@ const unsafeBand = await invoke({ ...contract, base_movie: unsafeBandMovie, soun
 assert.equal(unsafeBand.status, 422);
 assert.equal(unsafeBand.body.error_code, "scene_1: KINETIC_DIALOGUE_SAFE_BAND_EXCEEDED");
 
-console.log("apply-production-v13 crisp60/collision-free-text/end-to-end-60fps: PASS");
+const growingSceneMovie = structuredClone(base.movie);
+const sceneThreeMotion = growingSceneMovie.scenes[2].elements.find((entry) => entry.type === "video");
+sceneThreeMotion.keyframes = [
+  { time: 0, x: sceneThreeMotion.x, y: sceneThreeMotion.y, width: sceneThreeMotion.width, height: sceneThreeMotion.height, easing: "linear" },
+  { time: 4, x: sceneThreeMotion.x, y: sceneThreeMotion.y, width: sceneThreeMotion.width + 100, height: sceneThreeMotion.height + 100, easing: "linear" },
+];
+const growingScene = await invoke({ ...contract, base_movie: growingSceneMovie, sound_effects: effects });
+assert.equal(growingScene.status, 422);
+assert.equal(growingScene.body.error_code, "scene_3: CHARACTER_SCALE_ANIMATION_FORBIDDEN");
+
+console.log("apply-production-v13 natural60/fixed-scale/collision-free-text: PASS");

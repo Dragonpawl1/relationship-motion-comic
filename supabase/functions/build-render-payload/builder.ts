@@ -1,4 +1,4 @@
-export const TEMPLATE_VERSION = "json2video_moki_luma_v33_crisp60_collisionfree_text";
+export const TEMPLATE_VERSION = "json2video_moki_luma_v34_natural60_fixed_scale";
 export const CANVAS_WIDTH = 1080;
 export const CANVAS_HEIGHT = 1920;
 export const BACKGROUND_COLOR = "#F7F1E8";
@@ -14,9 +14,9 @@ const SPRITE_SEQUENCES = new Set([
   "couple_hug",
 ]);
 const SPRITE_FILES: Record<string, string> = {
-  moki_walk: "motion/v9/moki-walk.mp4",
-  luma_wait_wave: "motion/v9/luma-wait-wave.mp4",
-  couple_hug: "motion/v9/couple-hug.mp4",
+  moki_walk: "motion/v10/moki-walk.mp4",
+  luma_wait_wave: "motion/v10/luma-wait-wave.mp4",
+  couple_hug: "motion/v10/couple-hug.mp4",
 };
 const SPRITE_MOTION_ACTIONS: Record<string, { action: string; repeat_count: number }> = {
   moki_walk: { action: "walk_cycle", repeat_count: 4 },
@@ -83,41 +83,41 @@ export const SEQUENCE_GEOMETRY: Record<string, SequenceGeometry> = {
   moki_walk: {
     // The approved source animation faces left, so the layer must travel from
     // right to left. The previous left-to-right path made Moki moonwalk.
-    layer: { x: 0.320, y: 0.450, width: 0.630, height: 0.350, end_x: 0.056 },
+    layer: { x: 0.230, y: 0.478, width: 0.720, height: 0.405, end_x: 0.050 },
     characters: {
       cat_moki_01: {
-        x: 0.415, y: 0.482, scale: 1, anchor_x: 0.5, anchor_y: 1,
-        width: 0.440, height: 0.298,
-        head_anchor: { x: 0.635, y: 0.535 },
-        body_anchor: { x: 0.635, y: 0.670 },
+        x: 0.360, y: 0.523, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.460, height: 0.336,
+        head_anchor: { x: 0.590, y: 0.600 },
+        body_anchor: { x: 0.590, y: 0.740 },
       },
     },
   },
   luma_wait_wave: {
-    layer: { x: 0.185, y: 0.450, width: 0.630, height: 0.350 },
+    layer: { x: 0.140, y: 0.478, width: 0.720, height: 0.405 },
     characters: {
       fox_luma_01: {
-        x: 0.279, y: 0.482, scale: 1, anchor_x: 0.5, anchor_y: 1,
-        width: 0.440, height: 0.298,
-        head_anchor: { x: 0.499, y: 0.535 },
-        body_anchor: { x: 0.499, y: 0.670 },
+        x: 0.260, y: 0.523, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.480, height: 0.336,
+        head_anchor: { x: 0.500, y: 0.600 },
+        body_anchor: { x: 0.500, y: 0.740 },
       },
     },
   },
   couple_hug: {
-    layer: { x: 0.083, y: 0.427, width: 0.833, height: 0.469 },
+    layer: { x: 0.140, y: 0.478, width: 0.720, height: 0.405 },
     characters: {
       cat_moki_01: {
-        x: 0.190, y: 0.455, scale: 1, anchor_x: 0.5, anchor_y: 1,
-        width: 0.310, height: 0.390,
-        head_anchor: { x: 0.345, y: 0.535 },
-        body_anchor: { x: 0.345, y: 0.710 },
+        x: 0.150, y: 0.533, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.340, height: 0.326,
+        head_anchor: { x: 0.320, y: 0.610 },
+        body_anchor: { x: 0.320, y: 0.750 },
       },
       fox_luma_01: {
-        x: 0.490, y: 0.455, scale: 1, anchor_x: 0.5, anchor_y: 1,
-        width: 0.310, height: 0.390,
-        head_anchor: { x: 0.645, y: 0.535 },
-        body_anchor: { x: 0.645, y: 0.710 },
+        x: 0.480, y: 0.533, scale: 1, anchor_x: 0.5, anchor_y: 1,
+        width: 0.340, height: 0.326,
+        head_anchor: { x: 0.650, y: 0.610 },
+        body_anchor: { x: 0.650, y: 0.750 },
       },
     },
   },
@@ -851,7 +851,7 @@ function buildSpriteMotionElements(renderInput: JsonObject, scene: JsonObject): 
     },
     cache: false,
     "z-index": 5,
-    comment: `Approved 4-second, ${OUTPUT_FPS}-fps crisp planar character-motion layer; no optical flow; normalized geometry; no intra-scene restart.`,
+    comment: `Approved 4-second, ${OUTPUT_FPS}-fps natural planar pose sequence; constant character scale; no optical flow; no intra-scene restart.`,
   };
   if (geometry.layer.end_x !== undefined) {
     const endX = Math.round(geometry.layer.end_x * CANVAS_WIDTH);

@@ -8,9 +8,9 @@ const CONTRACT_VERSION = "13.0";
 const CONTRACT = "five_profile_rotation_end_to_end_60fps_private_assets_v13";
 const ASSET_HOST = "tkpwkhxtgyksuqbdpufx.supabase.co";
 const MOTION_PREFIX_BY_SCENE: Record<string, string> = {
-  scene_1: "/storage/v1/object/sign/assets-private/motion/v9/",
-  scene_2: "/storage/v1/object/sign/assets-private/motion/v9/",
-  scene_3: "/storage/v1/object/sign/assets-private/motion/v9/",
+  scene_1: "/storage/v1/object/sign/assets-private/motion/v10/",
+  scene_2: "/storage/v1/object/sign/assets-private/motion/v10/",
+  scene_3: "/storage/v1/object/sign/assets-private/motion/v10/",
 };
 const BACKGROUND_PREFIX = "/storage/v1/object/public/assets-public/motion/v2/backgrounds/";
 const MUSIC_PREFIX = "/storage/v1/object/sign/audio-private/music/v5/";
@@ -40,16 +40,16 @@ const FOLEY_RENDER_VOLUME: Record<string, number> = {
   hug_fabric_soft: 1.4,
 };
 const EXPECTED_GEOMETRY: Record<string, { x: number; y: number; width: number; height: number }> = {
-  scene_1: { x: 346, y: 864, width: 680, height: 672 },
-  scene_2: { x: 200, y: 864, width: 680, height: 672 },
-  scene_3: { x: 90, y: 820, width: 900, height: 900 },
+  scene_1: { x: 248, y: 918, width: 778, height: 778 },
+  scene_2: { x: 151, y: 918, width: 778, height: 778 },
+  scene_3: { x: 151, y: 918, width: 778, height: 778 },
 };
 const EXPECTED_HEAD_ANCHOR: Record<string, Record<string, { x: number; y: number }>> = {
-  scene_1: { cat_moki_01: { x: 686, y: 1027 } },
-  scene_2: { fox_luma_01: { x: 539, y: 1027 } },
+  scene_1: { cat_moki_01: { x: 637, y: 1152 } },
+  scene_2: { fox_luma_01: { x: 540, y: 1152 } },
   scene_3: {
-    cat_moki_01: { x: 373, y: 1027 },
-    fox_luma_01: { x: 697, y: 1027 },
+    cat_moki_01: { x: 346, y: 1171 },
+    fox_luma_01: { x: 702, y: 1171 },
   },
 };
 
@@ -212,11 +212,14 @@ function validateBaseMovie(movie: JsonObject): JsonObject[] {
       const keyframes = arrayValue(motion.keyframes, `${sceneId}: MOTION_KEYFRAMES_REQUIRED`).map((entry) => objectValue(entry, `${sceneId}: MOTION_KEYFRAME_INVALID`));
       requireContract(
         keyframes.length === 2
-          && keyframes[0].x === 346 && keyframes[1].x === 60
-          && keyframes.every((keyframe) => keyframe.easing === "linear"),
+          && keyframes[0].x === 248 && keyframes[1].x === 54
+          && keyframes.every((keyframe) => keyframe.easing === "linear")
+          && keyframes.every((keyframe) => ["time", "x", "y", "easing"].every((key) => key in keyframe))
+          && keyframes.every((keyframe) => !("width" in keyframe) && !("height" in keyframe) && !("scale" in keyframe) && !("zoom" in keyframe)),
         `${sceneId}: MOTION_SAFE_PATH_INVALID`,
       );
     }
+    requireContract(sceneId !== "scene_3" || motion.keyframes === undefined, `${sceneId}: CHARACTER_SCALE_ANIMATION_FORBIDDEN`);
     const chroma = objectValue(motion["chroma-key"], `${sceneId}: CHROMA_KEY_REQUIRED`);
     requireContract(chroma.color === "#00B140" && chroma.similarity === 0.18 && chroma.blend === 0.06, `${sceneId}: CHROMA_KEY_INVALID`);
 

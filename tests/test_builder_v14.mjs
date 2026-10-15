@@ -94,7 +94,7 @@ for (const [index, rendered] of result.movie.scenes.entries()) {
   assert.equal(motion.length, 1, `scene ${index + 1} motion`);
   assert.deepEqual(motion[0]["chroma-key"], { color: "#00B140", similarity: 0.18, blend: 0.06 });
   assert.equal(motion[0].loop, undefined);
-  assert.match(motion[0].src, /\/motion\/v9\//);
+  assert.match(motion[0].src, /\/motion\/v10\//);
   assert.equal(motion[0].volume, 0);
   assert.equal(result.render_input.story.scenes[index].motion_beats.length, 1);
   assert.equal(rendered.elements.filter((entry) => entry.type === "html" || entry.id?.includes("_bubble_") || entry.id?.endsWith("_shape")).length, 0);
@@ -110,8 +110,8 @@ for (const [index, rendered] of result.movie.scenes.entries()) {
   assert.ok(lines.every((line, lineIndex) => lineIndex === 0 || lines[lineIndex - 1].start < line.start));
   if (index === 0) {
     assert.deepEqual(motion[0].keyframes, [
-      { time: 0, x: 346, y: 864, easing: "linear" },
-      { time: 4, x: 60, y: 864, easing: "linear" },
+      { time: 0, x: 248, y: 918, easing: "linear" },
+      { time: 4, x: 54, y: 918, easing: "linear" },
     ]);
   }
 }
@@ -160,4 +160,8 @@ const wrongSpeaker = structuredClone(request);
 wrongSpeaker.story.scenes[0].dialogue[0].speaker_character_id = "fox_luma_01";
 await assert.rejects(prepareRenderPayload(wrongSpeaker, testSigner), /DIALOGUE_SPEAKER_NOT_ON_SCREEN/);
 
-console.log("builder-v33 crisp60/collision-free-text/end-to-end-60fps: PASS");
+const fixedScaleLayers = result.movie.scenes.map((scene) => scene.elements.find((entry) => entry.type === "video"));
+assert.ok(fixedScaleLayers.every((layer) => layer.width === 778 && layer.height === 778));
+assert.equal(fixedScaleLayers[2].keyframes, undefined);
+
+console.log("builder-v34 natural60/fixed-scale/collision-free-text: PASS");
