@@ -1,0 +1,61 @@
+name: Finalize render at constant 60 FPS
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: Public or short-lived signed JSON2Video output URL
+        required: true
+        type: string
+      render_job_id:
+        description: Render job UUID used for artifact correlation
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-60fps-${{ inputs.render_job_id }}
+  cancel-in-progress: false
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Download provider output
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          echo "::add-mask::$SOURCE_URL"
+          mkdir -p render-final
+          curl --fail --location --retry 3 --output render-final/provider.mp4 "$SOURCE_URL"
+
+      - name: Encode and verify constant 60 FPS
+        run: |
+          bash scripts/finalize_render_60fps.sh \
+            render-final/provider.mp4 \
+            render-final/final-60fps.mp4
+          ffprobe -v error -show_entries \
+            stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames,duration \
+            -of json render-final/final-60fps.mp4 > render-final/probe.json
+          cat render-final/probe.json
+
+      - name: Upload private handoff artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-60fps-${{ inputs.render_job_id }}
+          path: |
+            render-final/final-60fps.mp4
+            render-final/probe.json
+          retention-days: 1
+          if-no-files-found: error
