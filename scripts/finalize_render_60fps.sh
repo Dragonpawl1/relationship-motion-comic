@@ -17,12 +17,13 @@ mkdir -p "$(dirname "$output_mp4")"
 source_duration=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$source_mp4")
 
 # JSON2Video currently returns 25 fps even when the movie payload requests 60.
-# Generate a constant 60 fps review master with motion-compensated intermediate
-# frames. Scene cuts are detected so interpolation does not blend two scenes.
+# Generate a sharp constant-60-fps review master. Frames are repeated instead
+# of synthesized: optical-flow interpolation created visible ghosts around the
+# characters and scene cuts during the real 1080x1920 acceptance test.
 ffmpeg -hide_banner -loglevel error -y \
   -i "$source_mp4" \
   -map 0:v:0 -map '0:a?' \
-  -vf "tpad=stop_mode=clone:stop_duration=1,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=10" \
+  -vf "fps=fps=60:round=near" \
   -fps_mode cfr \
   -t "$source_duration" \
   -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
