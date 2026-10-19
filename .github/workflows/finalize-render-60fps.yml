@@ -1,4 +1,5 @@
 name: Finalize render at constant 60 FPS
+run-name: final-60fps-${{ inputs.render_job_id }}
 
 on:
   workflow_dispatch:
@@ -9,6 +10,10 @@ on:
         type: string
       render_job_id:
         description: Render job UUID used for artifact correlation
+        required: true
+        type: string
+      upload_url:
+        description: Short-lived signed Supabase upload URL for the verified master
         required: true
         type: string
 
@@ -49,6 +54,18 @@ jobs:
             stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames,duration \
             -of json render-final/final-60fps.mp4 > render-final/probe.json
           cat render-final/probe.json
+
+      - name: Upload verified 60 FPS master
+        env:
+          UPLOAD_URL: ${{ inputs.upload_url }}
+        run: |
+          echo "::add-mask::$UPLOAD_URL"
+          curl --fail --location --retry 3 \
+            --request PUT \
+            --header "Content-Type: video/mp4" \
+            --header "x-upsert: true" \
+            --data-binary @render-final/final-60fps.mp4 \
+            "$UPLOAD_URL"
 
       - name: Upload private handoff artifact
         uses: actions/upload-artifact@v4
