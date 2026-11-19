@@ -12,4 +12,6 @@ Läuft stündlich über GitHub Actions (`.github/workflows/shorts.yml`, Vorlage:
 Einziges GitHub-Secret: `SHORTS_PIPELINE_TOKEN`. Gemini- und Upload-Post-Schlüssel werden im Dashboard eingetragen.
 Jeder Lauf schreibt ein Protokoll in die Supabase-Tabelle `shorts_runs`.
 
+Ein Push in `shorts/` startet sofort einen Lauf.
+
 Lokal testen: `python shorts/render.py shorts/beispiel.json test.mp4 --assets ./assets`
