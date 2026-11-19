@@ -1,0 +1,67 @@
+name: Moki & Luma Shorts
+
+# Stuendlich: prueft Termine, schreibt Stories, rendert, stellt zur Freigabe ein, postet Freigegebenes.
+# Diese Datei als .github/workflows/shorts.yml anlegen (Claude darf Workflow-Dateien nicht selbst schreiben).
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "shorts/**"
+      - ".github/workflows/shorts.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shorts-pipeline
+  cancel-in-progress: false
+
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SHORTS_PIPELINE_TOKEN: ${{ secrets.SHORTS_PIPELINE_TOKEN }}
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Schluessel vorhanden?
+        id: schluessel
+        run: |
+          if [ -z "$SHORTS_PIPELINE_TOKEN" ]; then
+            echo "SHORTS_PIPELINE_TOKEN fehlt: GitHub -> Settings -> Secrets and variables -> Actions"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Plan (muss gerendert werden?)
+        id: plan
+        if: steps.schluessel.outputs.ok == 'true'
+        run: python3 shorts/pipeline.py plan
+
+      - name: Werkzeuge installieren
+        if: steps.plan.outputs.render == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-dejavu-core > /dev/null
+          pip install --quiet pillow numpy
+          mkdir -p shorts/fonts
+          curl -fsSL -o shorts/fonts/Montserrat.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" || true
+          curl -fsSL -o shorts/fonts/ComicRelief-Bold.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/comicrelief/ComicRelief-Bold.ttf" || true
+          ls -la shorts/fonts
+
+      - name: Figuren, Hintergruende und Ton aus dem Zwischenspeicher
+        if: steps.plan.outputs.render == 'true'
+        uses: actions/cache@v4
+        with:
+          path: shorts/assets
+          key: shorts-assets-v1
+
+      - name: Pipeline ausfuehren
+        if: steps.schluessel.outputs.ok == 'true'
+        run: python3 shorts/pipeline.py ausfuehren
