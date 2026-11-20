@@ -148,15 +148,19 @@ def aufgaben(start: dict):
 # ---------------------------------------------------------------- Story
 VOKABULAR = {
     "orte": ["flur", "kueche", "wohnzimmer"],
-    "aktionen_einzeln": {"steht": "stands, breathing", "kommt_rein": "walks/hops in from the side (field 'von': links|rechts)",
-                         "huepft": "happy hopping", "winkt": "waves (only Luma has a real wave animation)",
-                         "schmollt": "turns away pouting (angry symbol)", "erschrickt": "jumps in surprise (exclamation mark) at second 't'",
-                         "handy": "holds a phone, distracted", "isst": "eats fries", "schlaeft": "dozes (zzz)",
-                         "dreht_weg": "turns around", "kichert": "giggles", "wartet": "waits impatiently (hourglass)"},
-    "paar_aktionen": {"umarmen": "they hug (whole scene shows only the couple)", "wangenkuss": "Luma kisses Moki's cheek",
-                      "kuscheln": "they stand cuddled side by side"},
-    "effekte": "emoji pops: {emoji, wer, t, art: schweben|herzen|halten}",
+    "aktionen_einzeln": {"steht": "stands, breathing", "kommt_rein": "hops in from the side (field 'von': links|rechts)",
+                         "huepft": "happy hopping", "winkt": "happy bouncy greeting", "schmollt": "turns away pouting with a little 'hmpf' cloud",
+                         "erschrickt": "jumps in surprise at second 't'", "handy": "stares at a phone, distracted", "isst": "eats fries",
+                         "schlaeft": "dozes, floating z's", "dreht_weg": "turns around", "kichert": "giggles", "wartet": "waits impatiently"},
+    "gefuehle": {"normal": "neutral smile", "froh": "very happy, eyes closed", "verliebt": "in love, blushing", "schmollt": "pouting, angry brows",
+                 "wuetend": "annoyed", "geschockt": "shocked, wide eyes, o-mouth", "traurig": "sad, teary eyes", "muede": "tired",
+                 "schlaeft": "asleep", "kuss": "kissing face", "verlegen": "embarrassed, strong blush", "frech": "cheeky wink",
+                 "bettelt": "puppy eyes, begging", "genervt": "unimpressed side-eye"},
+    "paar_aktionen": {"umarmen": "they run into a hug", "wangenkuss": "Luma tiptoes and kisses Moki's cheek at 0.6 s (kiss sound + hearts automatic)",
+                      "kuscheln": "cheek-to-cheek cuddle"},
+    "effekte": "ONLY hearts {wer, t, art: 'herzen'}, max 1 per video on the sweetest moment. No other emojis.",
     "geraeusche": ["schritte", "tuer", "kuss", "rascheln", "decke", "tippen"],
+    "stimmung": "optional music mood per scene: verspielt|schmollen|romantisch (default: automatic)",
 }
 
 
@@ -174,20 +178,22 @@ def story_prompt(serie: dict, letzte: list, wunsch: str = "") -> str:
         "- First think of 5 different relatable ideas, score each 1-10 for 'would a couple send this to their partner', pick the best.\n"
         "- 2 to 4 scenes, total 8-12 seconds. Scene 1 must state the situation instantly (hook + first bubble before 0.6 s).\n"
         "- Each scene: either 'figuren' (1-2 single characters with actions) OR 'paar' (couple action), never both.\n"
-        "- x positions: Moki around 0.33, Luma around 0.67 (0.22-0.78). Speech bubbles max 8 words, max 2 per scene, "
+        "- x positions: Moki around 0.33, Luma around 0.67 (0.24-0.76). Speech bubbles max 8 words, max 2 per scene, "
         "simple spoken English, timed so they never overlap (t + dauer).\n"
         "- The final scene is the warm payoff (often 'paar'), and its ending should loop naturally into the start.\n"
-        "- Add fitting sounds (geraeusche) and 1-2 emoji effects. Use 'punch' (seconds) on the punchline moment and kamera 'zoom_rein' for emotional build-up.\n"
+        "- Emotions are shown by FACIAL EXPRESSIONS, not emojis: give every character in 'figuren' a 'gefuehl' and switch it at the right moment "
+        "with 'wechsel' [{t, gefuehl}] (e.g. normal -> geschockt -> verlegen). In 'paar' scenes you may set gefuehl_moki / gefuehl_luma.\n"
+        "- Add fitting sounds (geraeusche). Max one hearts effect per video. Use 'punch' (seconds) on the punchline moment and kamera 'zoom_rein' for emotional build-up.\n"
         "- Hook (on-screen, first second): max 8 words, lowercase casual, max 1 emoji.\n"
         "- Caption: 1-2 short lines + one share/comment trigger, max 150 chars, no hashtags inside. Title: max 60 chars + 1 emoji.\n"
         "- Hashtags: 4-6 lowercase without #, include mokiandluma.\n\n"
         "Return JSON only:\n"
         '{"ideen":[{"idee":str,"score":int}],"thema":str,"titel":str,"hook":str,"caption":str,"hashtags":[str],'
-        '"szenen":[{"ort":str,"dauer":number,"kamera":"ruhig|zoom_rein","punch":number|null,'
-        '"figuren":[{"wer":"moki|luma","aktion":str,"x":number,"von":"links|rechts","t":number}],'
-        '"paar":{"aktion":str,"x":0.5}|null,'
+        '"szenen":[{"ort":str,"dauer":number,"kamera":"ruhig|zoom_rein","punch":number|null,"stimmung":str|null,'
+        '"figuren":[{"wer":"moki|luma","aktion":str,"gefuehl":str,"wechsel":[{"t":number,"gefuehl":str}],"x":number,"von":"links|rechts","t":number}],'
+        '"paar":{"aktion":str,"x":0.5,"gefuehl_moki":str|null,"gefuehl_luma":str|null}|null,'
         '"sprechblasen":[{"wer":"moki|luma","text":str,"t":number,"dauer":number}],'
-        '"effekte":[{"emoji":str,"wer":"moki|luma","t":number,"art":"schweben|herzen|halten"}],'
+        '"effekte":[{"wer":"moki|luma","t":number,"art":"herzen"}],'
         '"geraeusche":[{"art":str,"t":number,"dauer":number}]}]}'
     )
 
@@ -244,11 +250,13 @@ def technisch_pruefen(datei: Path) -> dict:
 
 
 def bild_pruefen(schluessel: str, datei: Path, dauer: float) -> tuple[bool, str]:
-    teile = [{"text": "These are 4 frames of a short cartoon video for TikTok (1080x1920). Check for visible problems ONLY: text or speech bubble cut off "
-                      "at the image edge, speech bubble covering a face, characters cut off or floating, garbled text, empty frame. "
+    teile = [{"text": "These are 4 frames of a short cartoon video for TikTok (1080x1920) with two chubby cartoon characters "
+                      "(orange cat Moki, white fox Luma). Report ONLY clear, real problems: text or speech bubble actually cut off by the image "
+                      "edge (a small margin is fine), speech bubble covering a face, a character with extra or doubled legs or feet "
+                      "(each must have exactly two), characters cut off or floating, garbled text, empty frame. If unsure, it is ok. "
                       'Return JSON {"ok": boolean, "probleme": [short German strings]}'}]
     with tempfile.TemporaryDirectory() as tmp:
-        for i, t in enumerate([0.5, dauer * 0.35, dauer * 0.65, max(0.1, dauer - 0.4)]):
+        for i, t in enumerate([1.1, dauer * 0.4, dauer * 0.7, max(0.1, dauer - 0.4)]):
             ziel = Path(tmp) / f"{i}.jpg"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(datei), "-frames:v", "1", "-vf", "scale=540:-1",
                             "-q:v", "4", str(ziel)], check=True)
@@ -264,6 +272,7 @@ def bild_pruefen(schluessel: str, datei: Path, dauer: float) -> tuple[bool, str]
 def rendern_und_hochladen(spec: dict, serie_slug: str, version: int, schluessel: str):
     sys.path.insert(0, str(HIER))
     import render  # noqa: PLC0415
+    log("Eigene Musik:", "ja" if render.musik.bereit() else "nein, Ersatzmusik")
     with tempfile.TemporaryDirectory() as tmp:
         ziel = Path(tmp) / "video.mp4"
         t0 = time.time()
