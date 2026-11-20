@@ -418,7 +418,7 @@ class Renderer:
         szenen = spec["szenen"]
         gesamt = sum(float(s["dauer"]) for s in szenen)
         n_bilder = int(round(gesamt * FPS))
-        video = arbeits / "video.mp4"
+        video = arbeits / "_nur_bild.mp4"      # Zwischenstand ohne Ton (nie gleich dem Ziel)
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                 "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-tune", "animation", "-pix_fmt", "yuv420p",
                                 "-g", "120", "-r", str(FPS), "-fps_mode", "cfr", "-movflags", "+faststart", str(video)], stdin=subprocess.PIPE)
