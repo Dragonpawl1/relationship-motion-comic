@@ -113,7 +113,12 @@ def text_breite(s: Schrift, font, text: str, groesse: int) -> int:
 
 
 def umbrechen(s: Schrift, font, text: str, groesse: int, max_b: int, max_zeilen: int = 3):
-    woerter, zeilen, akt = text.split(), [], ""
+    woerter, zeilen, akt = [], [], ""
+    for w in text.split():   # Emoji-Woerter kleben am vorherigen Wort (kein Emoji allein in der Zeile)
+        if woerter and all(ist_emoji(z) or z in ZUSATZ for z in w):
+            woerter[-1] += " " + w
+        else:
+            woerter.append(w)
     for w in woerter:
         probe = (akt + " " + w).strip()
         if text_breite(s, font, probe, groesse) <= max_b or not akt:
@@ -219,7 +224,8 @@ class Figurenlager:
 # ---------------------------------------------------------------- Szenen
 SKALA_ZYKLUS = 0.96     # 820-px-Leinwand -> ca. 660 px sichtbare Figur
 SKALA_CLIP = 1.02       # 778-px-Clip
-SKALA_CLIP_V5 = 1.62    # 628-px-Clip
+SKALA_CLIP_V5 = 1.52    # 628-px-Clip (gleiche Figurengroesse wie Einzelszenen)
+SKALA_KUSCHELN = 1.13   # reunion_hug-Zyklus auf ca. 660 px Figurhoehe
 
 
 def figur_zustand(f: dict, t: float, dauer: float):
@@ -302,7 +308,7 @@ class Renderer:
         zyklus = self.bib.zyklen["kuscheln"]
         i = int(t * 8) % len(zyklus)
         atem = 1 + 0.01 * math.sin(t * 3.4)
-        return self.lager.hole(("kuscheln", i), zyklus[i], SKALA_ZYKLUS * 1.02, False, 1, atem), x
+        return self.lager.hole(("kuscheln", i), zyklus[i], SKALA_KUSCHELN, False, 1, atem), x
 
     # -------- Sprechblase
     def sprechblase(self, text: str):
@@ -461,7 +467,7 @@ class Renderer:
                     pout = 1 - ease((t - (bt + bd - 0.18)) / 0.18) if t > bt + bd - 0.18 else 1
                     sk = max(0.05, pin * pout)
                     kx, ky = koepfe.get(b.get("wer", "moki"), (W / 2, 900))
-                    cx = min(max(kx, bl.width / 2 + 40), W - bl.width / 2 - 120)
+                    cx = min(max(kx, bl.width / 2 + 70), W - bl.width / 2 - 120)
                     cy = max(ky - bl.height / 2 - 70, 470 + bl.height / 2)
                     d = ImageDraw.Draw(bild)
                     if sk > 0.6:   # Schwanz der Blase
