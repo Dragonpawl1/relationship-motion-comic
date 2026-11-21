@@ -32,9 +32,12 @@ Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bi
 
 ## 4. Ton & Musik
 - Soundeffekte im Cartoon-Stil (per KI erzeugt), passend zur Handlung; keine UI-/Technik-Sounds.
+- **Sounds dürfen und sollen übertrieben sein.** Die Szenen sind sehr gefühlsgeladen (sehr wütend, sehr liebevoll …), die Töne müssen genauso viel Gefühl erzeugen. Jede emotionale Szene bekommt einen passenden Effekt, jede Aktion (z. B. Kissenschlag) wird hörbar vertont.
+  - Zuordnung: Schmollen → `schmollen` (Hmph + traurige Posaune), Wut → `wut` (Orchesterschlag + Flammen + Kessel), Schlag → `kissen` (Whoosh + großes WUMMS), Heulen → `heulen` (dramatisches Wehklagen), Kuss → `kuss` (lautes MWAH), süßes Ende → `kuscheln` + `liebe` (Decke, Seufzer, Harfe, „aww“), Herzen → `herzen`.
+  - Mehrere Effekte pro Szene möglich: `"sfx": [["kuscheln", 0.1], ["liebe", 0.6]]`.
 - Musik pro Stimmung; die Stimmung muss zum Titel passen (Track-Namen nach Anhören prüfen!).
 - **Stimmungswechsel = Musikwechsel:** Wird eine Figur wütend, muss sich das hörbar ändern (Musik kippt in dramatisch-komische Wut-Musik + Effekt wie Feuer/Brodeln/Pfeifen). Nach der Auflösung wieder süße Musik.
-  - Umsetzung: in der Wut-Szene `"musik": "wut"` + `"sfx": "wut"` (Feuer-Fauchen + Stampfen), `wut` über den Streit halten, bei Versöhnung `"musik": "verliebt"`, im Bett `"musik": "nacht"`.
+  - Umsetzung: in der Wut-Szene `"musik": "wut"` + `"sfx": "wut"`, `wut` über den Streit halten, bei Versöhnung `"musik": "verliebt"`, im Bett `"musik": "nacht"`.
 - Musik leiser als die Effekte, weich ein- und ausblenden (Wechsel mit 0,35 s Überblendung).
 
 ## 5. Darstellung
@@ -46,3 +49,4 @@ Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bi
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
 - 2026-11-21: Testvideo 7 – Frech-Track ersetzt, Nacht/Vermissen getauscht, Wut-Musik + Feuer-Effekt eingebaut, Bett als Vollbild-Kuschelszene („mehr kuscheln“ freigegeben).
+- 2026-11-21: Testvideo 8 – neue, übertriebene KI-Sounds pro Szene (Schmollen, Wut, Kissenschlag, Heulen, Kuss, Liebe, Kuscheln, Herzen).
