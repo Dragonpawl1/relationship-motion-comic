@@ -27,18 +27,22 @@ Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bi
 - Figuren nutzen den Raum: Sitz-Szenen **auf dem Sofa** (Sofa-Hintergründe), nie frei auf dem Teppich.
 - Bett-Szenen: Figuren liegen **im** Bett – Köpfe auf den Kissen des Betts, Körper **unter der Bettdecke** (Beulen für Körper/Füße). Niemals eine zweite Decke oder zusätzliche Kissen auf das Bett legen, niemals Figuren auf der Decke liegend.
 - Größenverhältnis Figur ↔ Möbel muss stimmen (Bett nicht riesig im Vergleich zu den Figuren). Für Bett-Szenen deshalb komplette Szenenbilder (Figuren + Bett in einem Bild) statt freigestellter Figuren.
+- Bett-Szenen werden als **Vollbild** gerendert (`"figur": null`, Sprechblase `mitte`, `kopf_y` 0.38). Verfügbar: `H_bett_nacht_kuscheln` (Standard fürs Ende), `H_bett_nacht_paar`, `H_bett_morgen_paar`. Freigestellte Figuren nie auf ein Bett setzen.
+- Im Bett lieber **eng kuscheln** als nebeneinander liegen (Wange an Wange, Pfote über dem anderen).
 
 ## 4. Ton & Musik
 - Soundeffekte im Cartoon-Stil (per KI erzeugt), passend zur Handlung; keine UI-/Technik-Sounds.
 - Musik pro Stimmung; die Stimmung muss zum Titel passen (Track-Namen nach Anhören prüfen!).
 - **Stimmungswechsel = Musikwechsel:** Wird eine Figur wütend, muss sich das hörbar ändern (Musik kippt in dramatisch-komische Wut-Musik + Effekt wie Feuer/Brodeln/Pfeifen). Nach der Auflösung wieder süße Musik.
-- Musik leiser als die Effekte, weich ein- und ausblenden.
+  - Umsetzung: in der Wut-Szene `"musik": "wut"` + `"sfx": "wut"` (Feuer-Fauchen + Stampfen), `wut` über den Streit halten, bei Versöhnung `"musik": "verliebt"`, im Bett `"musik": "nacht"`.
+- Musik leiser als die Effekte, weich ein- und ausblenden (Wechsel mit 0,35 s Überblendung).
 
 ## 5. Darstellung
 - Figuren groß im Bild; Nahaufnahmen für Gefühle.
-- Text und Sprechblasen dürfen sich nie überdecken.
+- Text und Sprechblasen dürfen sich nie überdecken; Sprechblasen auch nicht über Gesichter oder Herzen legen.
 - Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
 
 ---
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
+- 2026-11-21: Testvideo 7 – Frech-Track ersetzt, Nacht/Vermissen getauscht, Wut-Musik + Feuer-Effekt eingebaut, Bett als Vollbild-Kuschelszene („mehr kuscheln“ freigegeben).
