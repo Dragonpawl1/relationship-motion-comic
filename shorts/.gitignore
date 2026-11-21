@@ -1,3 +1,6 @@
 assets/
 fonts/*.ttf
 __pycache__/
+# aus Supabase geladen (Code- und Asset-Paket)
+pipeline_v3.py
+sticker/
