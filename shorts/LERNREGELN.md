@@ -1,0 +1,44 @@
+# Moki & Luma – Lernregeln (aus Freigabe-Feedback)
+
+Diese Datei sammelt alles, was bei Testvideos korrigiert werden musste. **Story-KI, Renderer und Bilderstellung müssen diese Regeln einhalten**, damit dieselben Fehler nicht erneut auftreten. Neue Erkenntnisse werden hier ergänzt (Datum + Regel, keine wörtlichen Zitate).
+
+Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bibliothek.json`.
+
+---
+
+## 1. Figuren & Bilder
+- Original-Design von Moki (oranger Kater, 3 Stirnstreifen, Ringelschwanz, blauer Hoodie) und Luma (weiße Füchsin, hohe Spitzohren, großer Schweif, pinker Hoodie, etwas kleiner) bleibt exakt. Bubu & Dudu nur als Vorbild für Posen, Stimmung, Gefühlsstärke.
+- Nur **GPT Image 2.5 Flare** (OpenArt), nie Nano Banana. Nur freigegebene Bilder kommen in die Bibliothek.
+- Nie doppelte/verdrehte Gliedmaßen, keine gestreckten Gummi-Arme (Pfoten nah am Körper).
+- Alltagsbilder: Gefühle max. 2/5, kleine Röte, keine Glitzer-/Herzaugen, keine realistische Haut-/Fellverformung.
+- Pointen-Bilder (`P_`): Comic-Übertreibung erlaubt (Wutader, Comic-Tränen, Beule, Spiralaugen) – max. 1 pro Video.
+- Frech & flirty ja, sexuell nein.
+- Hintergründe immer komplett deckend (kein Transparentes, kein Nebel/Glühen).
+
+## 2. Geschichte (wichtigste Lektionen)
+- Jede Szene muss die **Folge der vorherigen** sein. Wenn man zwischen zwei Szenen „warum?“ fragen kann, ist die Story falsch.
+- Ablauf: Einstieg (nachvollziehbares Problem) → Reaktion (Nahaufnahme, Gefühl/Wunsch) → Eskalation → Pointe (`P_`) → Folge → süßes Ende, das den Wunsch vom Anfang erfüllt.
+- Pro Szene **genau ein Element**: Sprechblase ODER Gedankenblase. Gedankenblasen nur in Nahaufnahmen einer Einzelfigur, damit klar ist, wer denkt.
+- Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel).
+- Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
+- Haltung bleibt über Schnitte logisch (wer sitzt, sitzt weiter, außer eine Szene zeigt das Aufstehen).
+
+## 3. Raum & Interaktion
+- Figuren nutzen den Raum: Sitz-Szenen **auf dem Sofa** (Sofa-Hintergründe), nie frei auf dem Teppich.
+- Bett-Szenen: Figuren liegen **im** Bett – Köpfe auf den Kissen des Betts, Körper **unter der Bettdecke** (Beulen für Körper/Füße). Niemals eine zweite Decke oder zusätzliche Kissen auf das Bett legen, niemals Figuren auf der Decke liegend.
+- Größenverhältnis Figur ↔ Möbel muss stimmen (Bett nicht riesig im Vergleich zu den Figuren). Für Bett-Szenen deshalb komplette Szenenbilder (Figuren + Bett in einem Bild) statt freigestellter Figuren.
+
+## 4. Ton & Musik
+- Soundeffekte im Cartoon-Stil (per KI erzeugt), passend zur Handlung; keine UI-/Technik-Sounds.
+- Musik pro Stimmung; die Stimmung muss zum Titel passen (Track-Namen nach Anhören prüfen!).
+- **Stimmungswechsel = Musikwechsel:** Wird eine Figur wütend, muss sich das hörbar ändern (Musik kippt in dramatisch-komische Wut-Musik + Effekt wie Feuer/Brodeln/Pfeifen). Nach der Auflösung wieder süße Musik.
+- Musik leiser als die Effekte, weich ein- und ausblenden.
+
+## 5. Darstellung
+- Figuren groß im Bild; Nahaufnahmen für Gefühle.
+- Text und Sprechblasen dürfen sich nie überdecken.
+- Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
+
+---
+### Änderungsprotokoll
+- 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
