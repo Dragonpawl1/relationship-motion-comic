@@ -1,0 +1,12 @@
+{
+ "_info": "Freigegebenes Referenz-Video (Testvideo 8, 21.11.2026). Story-KI soll Aufbau, Länge, Ton- und Musikwechsel daran orientieren.",
+ "szenen": [
+  {"hintergrund": "H_sofa_abend", "boden": 0.7, "figur": "E_paar_handy", "dauer": 3.2, "bewegung": "ruhig", "titel": "when he's on his phone AGAIN", "sprechtext": "one sec babe, almost done", "sprecher_seite": "links", "sprech_start": 0.5},
+  {"hintergrund": "H_sofa_abend", "figur": "D_luma_schmollt", "nah": true, "dauer": 2.8, "bewegung": "ruhig", "gedanke": "E_paar_decke", "gedanke_seite": "rechts", "gedanke_start": 0.5, "sfx": [["schmollen", 0.3]]},
+  {"hintergrund": "H_sofa_abend", "figur": "P_luma_wuetend", "nah": true, "dauer": 2.0, "bewegung": "ruhig", "wackeln": true, "sfx": ["wut"], "sprechtext": "40 minutes?!", "sprecher_seite": "mitte", "sprech_start": 0.2, "musik": "wut"},
+  {"hintergrund": "H_sofa_abend", "boden": 0.71, "figur": "P_paar_kissen_bonk", "dauer": 2.3, "bewegung": "ruhig", "wackeln": true, "sfx": ["kissen"], "sprechtext": "HELLO?!", "sprecher_seite": "rechts", "sprech_start": 0.15, "musik": "wut"},
+  {"hintergrund": "H_sofa_abend", "boden": 0.71, "figur": "P_paar_betteln", "dauer": 2.8, "bewegung": "wippen", "sfx": ["heulen"], "sprechtext": "okay okay, phone's away!", "sprecher_seite": "rechts", "sprech_start": 0.3, "musik": "verliebt"},
+  {"hintergrund": "H_bett_nacht_kuscheln", "figur": null, "dauer": 3.6, "herzen": 3, "titel": "later that night", "sprechtext": "much better.", "sprecher_seite": "mitte", "sprech_start": 0.8, "musik": "nacht", "kopf_y": 0.38, "sfx": [["kuscheln", 0.1], ["liebe", 0.6]]}
+ ],
+ "musik": "frech"
+}
