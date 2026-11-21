@@ -2,7 +2,7 @@
 
 Diese Datei sammelt alles, was bei Testvideos korrigiert werden musste. **Story-KI, Renderer und Bilderstellung müssen diese Regeln einhalten**, damit dieselben Fehler nicht erneut auftreten. Neue Erkenntnisse werden hier ergänzt (Datum + Regel, keine wörtlichen Zitate).
 
-Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bibliothek.json`.
+Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-KI weiter. Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bibliothek.json` (Code-Paket in Supabase).
 
 **Referenzstandard:** `beispiele/referenz_01_handy.json` (Testvideo 8) wurde von Julius ohne Änderung zur Veröffentlichung freigegeben. Neue Storys orientieren sich an Aufbau, Länge (~16–17 s, 6 Szenen), Nahaufnahmen, Ton- und Musikwechseln dieses Beispiels.
 
@@ -13,7 +13,7 @@ Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bi
 - Nur **GPT Image 2.5 Flare** (OpenArt), nie Nano Banana. Nur freigegebene Bilder kommen in die Bibliothek.
 - Nie doppelte/verdrehte Gliedmaßen, keine gestreckten Gummi-Arme (Pfoten nah am Körper).
 - Alltagsbilder: Gefühle max. 2/5, kleine Röte, keine Glitzer-/Herzaugen, keine realistische Haut-/Fellverformung.
-- Pointen-Bilder (`P_`): Comic-Übertreibung erlaubt (Wutader, Comic-Tränen, Beule, Spiralaugen) – max. 1 pro Video.
+- Pointen-Bilder (`P_`): Comic-Übertreibung erlaubt (Wutader, Comic-Tränen, Beule, Spiralaugen). Nur in der Eskalations-Strecke, max. 3 hintereinander (z. B. Wut → Kissenschlag → Betteln wie im Referenzvideo).
 - Frech & flirty ja, sexuell nein.
 - Hintergründe immer komplett deckend (kein Transparentes, kein Nebel/Glühen).
 
@@ -47,9 +47,13 @@ Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bi
 - Text und Sprechblasen dürfen sich nie überdecken; Sprechblasen auch nicht über Gesichter oder Herzen legen.
 - Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
 
+## 6. Veröffentlichung
+- Komplett automatisch: Pipeline erstellt das Video ca. 3 Tage vorher → Freigabe im Time-Maxxing-Dashboard → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
+
 ---
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
 - 2026-11-21: Testvideo 7 – Frech-Track ersetzt, Nacht/Vermissen getauscht, Wut-Musik + Feuer-Effekt eingebaut, Bett als Vollbild-Kuschelszene („mehr kuscheln“ freigegeben).
 - 2026-11-21: Testvideo 8 – neue, übertriebene KI-Sounds pro Szene (Schmollen, Wut, Kissenschlag, Heulen, Kuss, Liebe, Kuscheln, Herzen); Heul-Sound durch echtes Kinder-Heulen ersetzt.
-- 2026-11-21: Testvideo 8 von Julius ohne Änderung zur Veröffentlichung freigegeben → Referenzstandard.
+- 2026-11-21: Testvideo 8 von Julius ohne Änderung zur Veröffentlichung freigegeben → Referenzstandard. Pointen-Regel an das Referenzvideo angepasst (max. 3 `P_` in der Eskalation).
+- 2026-11-21: Pipeline v3 (Sticker-Renderer + Story-KI mit diesen Regeln + Posten über Zernio) aktiv.
