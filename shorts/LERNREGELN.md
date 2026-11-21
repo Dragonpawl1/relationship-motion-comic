@@ -4,7 +4,7 @@ Diese Datei sammelt alles, was bei Testvideos korrigiert werden musste. **Story-
 
 Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-KI weiter. Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bibliothek.json` (Code-Paket in Supabase).
 
-**Referenzstandard:** `beispiele/referenz_01_handy.json` (Testvideo 8) wurde von Julius ohne Änderung zur Veröffentlichung freigegeben. Neue Storys orientieren sich an Aufbau, Länge (~16–17 s, 6 Szenen), Nahaufnahmen, Ton- und Musikwechseln dieses Beispiels.
+**Referenzstandard:** `beispiele/referenz_01_handy.json` (Testvideo 8) wurde von Julius ohne Änderung zur Veröffentlichung freigegeben. Neue Storys orientieren sich an Aufbau, Länge (~16–17 s, 6 Szenen), Nahaufnahmen, Ton- und Musikwechseln dieses Beispiels – aber NICHT an Ort, Bildern, Texten und Musik (siehe Abwechslung).
 
 ---
 
@@ -25,6 +25,16 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
 - Haltung bleibt über Schnitte logisch (wer sitzt, sitzt weiter, außer eine Szene zeigt das Aufstehen).
 - Abgelehnte Videos: Der Ablehnungsgrund wird gespeichert und bei neuen Storys mitgegeben – dieselbe Art Video nicht noch einmal vorschlagen.
+
+## 2a. Abwechslung zwischen den Videos (Julius, 21.11.)
+Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hört sich gleich an. Die Pipeline prüft das automatisch:
+- **Ort:** Hauptort anders als in den letzten 3 Videos (nicht immer Sofa abends).
+- **Bilder:** höchstens 2 Bilder aus den letzten 3 Videos wiederholen; selten genutzte Bilder bevorzugen.
+- **Musik:** Grundmusik anders als im letzten Video.
+- **Ende:** nicht dreimal hintereinander dasselbe Ende (z. B. Bett-Kuscheln).
+- **Texte:** keine Sprechblase und kein Titel doppelt.
+- **Sounds:** wo es passt, andere Effekte als in den letzten Videos.
+- Ergänzend wechseln die A/B-Varianten (Hook-Stil, Konflikt, Ende) automatisch.
 
 ## 3. Raum & Interaktion
 - Figuren nutzen den Raum: Sitz-Szenen **auf dem Sofa** (Sofa-Hintergründe), nie frei auf dem Teppich.
@@ -49,7 +59,8 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
 
 ## 6. Veröffentlichung & Ablauf
-- Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
+- **Täglich um 18:30 Uhr** (Berlin) ein Video.
+- Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
 - **Puffer:** Für die nächsten **3 Termine** liegt immer schon ein fertiges Video bereit (mind. 3 Tage vor dem Posten), damit genug Zeit für Freigabe und Korrekturen bleibt.
 - **Abgelehnte Videos** werden nach der Verarbeitung gelöscht (Video + Eintrag); nur der Ablehnungsgrund bleibt als Feedback. Für den frei gewordenen Termin entsteht automatisch ein neues Video.
 - **Statistik:** Alle 6 Stunden Views, Likes, Kommentare, Shares und Follower je Plattform speichern (`shorts_stats`), im Dashboard: Posting-Streak, Follower, Views je Video.
@@ -63,3 +74,4 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - 2026-11-21: Testvideo 8 von Julius ohne Änderung zur Veröffentlichung freigegeben → Referenzstandard. Pointen-Regel an das Referenzvideo angepasst (max. 3 `P_` in der Eskalation).
 - 2026-11-21: Pipeline v3 (Sticker-Renderer + Story-KI mit diesen Regeln + Posten über Zernio) aktiv.
 - 2026-11-21: Puffer von 3 fertigen Videos, Abgelehnte automatisch löschen (Grund als Feedback), Statistik alle 6 h, A/B-Varianten pro Story.
+- 2026-11-21: Täglich 18:30; Abwechslungs-Regeln (Ort, Bilder, Musik, Ende, Texte, Sounds) mit automatischer Prüfung.
