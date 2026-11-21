@@ -24,6 +24,7 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel).
 - Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
 - Haltung bleibt über Schnitte logisch (wer sitzt, sitzt weiter, außer eine Szene zeigt das Aufstehen).
+- Abgelehnte Videos: Der Ablehnungsgrund wird gespeichert und bei neuen Storys mitgegeben – dieselbe Art Video nicht noch einmal vorschlagen.
 
 ## 3. Raum & Interaktion
 - Figuren nutzen den Raum: Sitz-Szenen **auf dem Sofa** (Sofa-Hintergründe), nie frei auf dem Teppich.
@@ -47,8 +48,12 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - Text und Sprechblasen dürfen sich nie überdecken; Sprechblasen auch nicht über Gesichter oder Herzen legen.
 - Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
 
-## 6. Veröffentlichung
-- Komplett automatisch: Pipeline erstellt das Video ca. 3 Tage vorher → Freigabe im Time-Maxxing-Dashboard → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
+## 6. Veröffentlichung & Ablauf
+- Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
+- **Puffer:** Für die nächsten **3 Termine** liegt immer schon ein fertiges Video bereit (mind. 3 Tage vor dem Posten), damit genug Zeit für Freigabe und Korrekturen bleibt.
+- **Abgelehnte Videos** werden nach der Verarbeitung gelöscht (Video + Eintrag); nur der Ablehnungsgrund bleibt als Feedback. Für den frei gewordenen Termin entsteht automatisch ein neues Video.
+- **Statistik:** Alle 6 Stunden Views, Likes, Kommentare, Shares und Follower je Plattform speichern (`shorts_stats`), im Dashboard: Posting-Streak, Follower, Views je Video.
+- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) – gespeichert als `merkmale`. Nach einigen Videos vergleicht das Dashboard, welche Variante besser ankommt; Gewinner fließen als neue Regel hier ein.
 
 ---
 ### Änderungsprotokoll
@@ -57,3 +62,4 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - 2026-11-21: Testvideo 8 – neue, übertriebene KI-Sounds pro Szene (Schmollen, Wut, Kissenschlag, Heulen, Kuss, Liebe, Kuscheln, Herzen); Heul-Sound durch echtes Kinder-Heulen ersetzt.
 - 2026-11-21: Testvideo 8 von Julius ohne Änderung zur Veröffentlichung freigegeben → Referenzstandard. Pointen-Regel an das Referenzvideo angepasst (max. 3 `P_` in der Eskalation).
 - 2026-11-21: Pipeline v3 (Sticker-Renderer + Story-KI mit diesen Regeln + Posten über Zernio) aktiv.
+- 2026-11-21: Puffer von 3 fertigen Videos, Abgelehnte automatisch löschen (Grund als Feedback), Statistik alle 6 h, A/B-Varianten pro Story.
