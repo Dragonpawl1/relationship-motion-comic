@@ -58,6 +58,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Figuren groß im Bild; Nahaufnahmen für Gefühle.
 - Text und Sprechblasen dürfen sich nie überdecken; Sprechblasen auch nicht über Gesichter oder Herzen legen.
 - Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
+- **Wasserzeichen:** jedes Video bekommt links unten (x 44, y 1430) eine dezente Pille mit dem TikTok-Namen (`@handle` aus Zernio, sonst „Moki & Luma“). Dort liegt es über der TikTok-Beschreibung und unter den Figuren; nichts Wichtiges in diesen Bereich legen.
 
 ## 6. Veröffentlichung & Ablauf
 - **Täglich um 18:30 Uhr** (Berlin) ein Video.
@@ -67,6 +68,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Speicher:** veröffentlichte Videos 30 Tage nach dem Posten aus Supabase löschen (bleiben online, Daten und Statistik bleiben).
 - **Statistik:** Alle 6 Stunden Views, Likes, Kommentare, Shares und Follower je Plattform speichern (`shorts_stats`), im Dashboard: Posting-Streak, Follower, Likes/Kommentare/Shares, Views je Video.
 - **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) – gespeichert als `merkmale`. Nach einigen Videos vergleicht das Dashboard, welche Variante besser ankommt; Gewinner fließen als neue Regel hier ein.
+- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht).
 
 ## 7. Community (Kommentare) – Julius, 22.11.
 - Die Pipeline liest alle 2 Stunden neue Kommentare (TikTok, YouTube) der letzten 14 Tage.
@@ -80,6 +82,12 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Schalter im Dashboard („🎞️ Wochen-Zusammenstellung“), **Standard aus**. Einschalten ab ca. 8.000–10.000 Followern. Kommt wie jedes Video zur Freigabe; jede Folge wird nur in einer Zusammenstellung verwendet.
 - Eine abgelehnte Zusammenstellung gibt ihre Folgen wieder frei; Titel und Caption sind änderbar, ohne neu zu rendern.
 
+## 9. Schutz der Figuren & Kanalauftritt (Julius, 22.11.)
+- Rein KI-erstellte Bilder sind in Deutschland urheberrechtlich kaum geschützt (AG München, 13.02.2026). Entscheidend wird die **eingetragene Marke** „Moki & Luma“ (Wort + Bild).
+- **Offizielle Anmeldung erst bei Popularität:** Das Dashboard zeigt eine Leiste „🛡️ Markenschutz“ und meldet sich, sobald **100.000 Views in 30 Tagen oder 10.000 Follower** erreicht sind. Dann: DPMA-Wortmarke (Klassen 41, 25, 28), Bildmarke, innerhalb 6 Monaten EUIPO.
+- Bis dahin: Wasserzeichen in jedem Video, Schutz-Absatz in jeder Beschreibung, YouTube-Kanalwasserzeichen, eigener Gestaltungsanteil dokumentieren (Prompts, Versionen, diese Datei mit Datum).
+- Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, rosa-pfirsich Farbwelt, Profilbild Wange an Wange, Banner mit winkendem Moki und Luma, Slogan „a tiny love story every day“. Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
+
 ---
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
@@ -91,3 +99,4 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-21: Täglich 18:30; Abwechslungs-Regeln (Ort, Bilder, Musik, Ende, Texte, Sounds) mit automatischer Prüfung.
 - 2026-11-22: Vorrat im Dashboard einstellbar (Ziel 14 Tage), Speicher-Aufräumen nach 30 Tagen, Kommentar-Moderation (Ausblenden, Antworten) und Community-Vorschläge.
 - 2026-11-22: Politik zur Ausblende-Liste ergänzt. Wochen-Zusammenstellung über 1 Minute (Creator Rewards) eingebaut, standardmäßig aus.
+- 2026-11-22: Wasserzeichen in jedem Video, Schutz-Absatz unten in jeder Beschreibung, Markenschutz-Leiste im Dashboard (ab 100k Views/30 Tage oder 10k Follower), neues Profilbild/Banner/YouTube-Wasserzeichen.
