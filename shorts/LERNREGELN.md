@@ -19,23 +19,27 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 
 ## 2. Geschichte (wichtigste Lektionen)
 - Jede Szene muss die **Folge der vorherigen** sein. Wenn man zwischen zwei Szenen „warum?“ fragen kann, ist die Story falsch.
+- **Rollen bleiben gleich (Julius, 23.11.):** Wer etwas will, will es die ganze Story lang. Sauer ist, wer es nicht bekommt bzw. dem Unrecht getan wurde. Entschuldigen oder wiedergutmachen muss, wer das Problem verursacht hat – nie die verärgerte Person. Kein plötzlicher Rollentausch (z. B. Moki will etwas, Luma wird sauer, und dann entschuldigt sich Luma). Die Story-KI legt die Rollen vorab fest (`rollen`: will_etwas, ist_sauer, entschuldigt_sich), eine zweite KI-Prüfung kontrolliert vor dem Rendern Rollen, Sprecher und Ablauf und schickt fehlerhafte Storys zurück.
+- Sprechblasen-Seite passt zum Sprecher: links = Moki, rechts = Luma.
 - Ablauf: Einstieg (nachvollziehbares Problem) → Reaktion (Nahaufnahme, Gefühl/Wunsch) → Eskalation → Pointe (`P_`) → Folge → süßes Ende, das den Wunsch vom Anfang erfüllt.
 - Pro Szene **genau ein Element**: Sprechblase ODER Gedankenblase. Gedankenblasen nur in Nahaufnahmen einer Einzelfigur, damit klar ist, wer denkt.
-- Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel).
+- Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel). Keine Emojis im Text im Video (die Schrift kann keine – sie werden automatisch entfernt).
 - Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
 - Haltung bleibt über Schnitte logisch (wer sitzt, sitzt weiter, außer eine Szene zeigt das Aufstehen).
 - Abgelehnte Videos: Der Ablehnungsgrund wird gespeichert und bei neuen Storys mitgegeben – dieselbe Art Video nicht noch einmal vorschlagen.
+- **Notizen zur Freigabe** (Dashboard-Feld bei jedem Video) gehen ebenfalls an die Story-KI: behalten, was gefällt, Wünsche umsetzen.
 - Von Julius übernommene **Community-Vorschläge** werden bei jeder neuen Story mitgegeben und dort berücksichtigt, wo sie passen.
 
-## 2a. Abwechslung zwischen den Videos (Julius, 21.11.)
+## 2a. Abwechslung zwischen den Videos (Julius, 21.–23.11.)
 Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hört sich gleich an. Die Pipeline prüft das automatisch:
-- **Ort:** Hauptort anders als in den letzten 3 Videos. Seit 22.11. stehen **20 Orte** zur Wahl: Sofa (Tag/Abend), Bett (Nacht/Morgen), Wohnzimmer (Tag/Abend), Küche, Bad, Flur, Schlafzimmer (Morgen/Nacht), Café, Restaurant, Park, Strand, Kirschblüten, Balkon bei Nacht, Schnee, Regenstraße, Rosa (neutral). Den Ort wählen, der zur Story passt – nicht immer Sofa oder Bett.
+- **Thema/Motiv:** Jede Folge bekommt ein Pflicht-Thema aus einem Pool von 25 Alltagssituationen (Kochchaos, Café-Date, Horrorfilm, Regen mit einem Schirm, Schneeballschlacht, Jahrestag vergessen, Selfie-Chaos, Gaming-Duell, Aufmerksamkeit/Kuscheln …). Motive dürfen wiederkommen (so sehen wir, was funktioniert), aber **nicht direkt hintereinander**: die Themen der letzten 3 Folgen sind gesperrt.
+- **Ort:** Hauptort anders als in den letzten 3 Videos. **20 Orte** stehen zur Wahl: Sofa (Tag/Abend), Bett (Nacht/Morgen), Wohnzimmer (Tag/Abend), Küche, Bad, Flur, Schlafzimmer (Morgen/Nacht), Café, Restaurant, Park, Strand, Kirschblüten, Balkon bei Nacht, Schnee, Regenstraße, Rosa (neutral). Den Ort wählen, der zur Story passt.
 - **Bilder:** höchstens 2 Bilder aus den letzten 3 Videos wiederholen; selten genutzte Bilder bevorzugen.
 - **Musik:** Grundmusik anders als im letzten Video.
 - **Ende:** nicht dreimal hintereinander dasselbe Ende (z. B. Bett-Kuscheln).
 - **Texte:** keine Sprechblase und kein Titel doppelt.
 - **Sounds:** wo es passt, andere Effekte als in den letzten Videos.
-- Ergänzend wechseln die A/B-Varianten (Hook-Stil, Konflikt, Ende) automatisch.
+- Ergänzend wechseln die A/B-Varianten (Hook-Stil, Konflikt: anger arc / sweet surprise / playful teasing, Ende) automatisch.
 
 ## 3. Raum & Interaktion
 - Figuren nutzen den Raum: Sitz-Szenen **auf dem Sofa** (Sofa-Hintergründe), nie frei auf dem Teppich.
@@ -62,13 +66,14 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Wasserzeichen:** jedes Video bekommt links unten (x 44, y 1430) eine dezente Pille mit dem TikTok-Namen (`@handle` aus Zernio, sonst „Moki & Luma“). Dort liegt es über der TikTok-Beschreibung und unter den Figuren; nichts Wichtiges in diesen Bereich legen.
 
 ## 6. Veröffentlichung & Ablauf
-- **Zwei Folgen täglich: 18:30 und 02:00 Uhr** (Berlin; 02:00 = US-Primetime für das englischsprachige Publikum). Uhrzeiten im Dashboard änderbar („🕒 Uhrzeiten“, max. 4 pro Tag). Termine, die weniger als 6 Stunden entfernt sind, werden nicht mehr neu erstellt (keine Zeit zur Freigabe).
+- **Zwei Folgen täglich: 18:30 und 02:00 Uhr** (Berlin; 02:00 = US-Primetime für das englischsprachige Publikum). Uhrzeiten im Dashboard änderbar („🕒 Uhrzeiten“, max. 4 pro Tag). Neue Videos entstehen für Termine, die mindestens 2 Stunden entfernt sind (Freigabe ist bis 1 Stunde vorher möglich).
 - Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube, unbegrenzte Posts) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
 - **Puffer:** im Dashboard einstellbar in Tagen (1–21; Anzahl Videos = Tage × Folgen pro Tag). Start mit **3 Tagen** für schnelle A/B-Lernschleifen, Ziel **14 Tage**, damit Julius alles auf einmal freigeben und auch mal offline sein kann.
 - **Abgelehnte Videos** werden nach der Verarbeitung gelöscht (Video + Eintrag); nur der Ablehnungsgrund bleibt als Feedback. Für den frei gewordenen Termin entsteht automatisch ein neues Video.
 - **Speicher:** veröffentlichte Videos 30 Tage nach dem Posten aus Supabase löschen (bleiben online, Daten und Statistik bleiben).
-- **Statistik:** Alle 6 Stunden Views, Likes, Kommentare, Shares und Follower je Plattform speichern (`shorts_stats`), im Dashboard: Posting-Streak, Follower, Likes/Kommentare/Shares, Views je Video.
-- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** (18:30 gegen 02:00). Gewinner fließen als neue Regel hier ein.
+- **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`). Im Dashboard: Posting-Streak, Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“.
+- **Sehzeit – nur echte Werte (Julius, 23.11.):** YouTube = echte Kanal-Wiedergabezeit (`estimatedMinutesWatched` über Zernio channel-insights, seit Kanalstart in 89-Tage-Abschnitten, 2–3 Tage Verzögerung; braucht die YouTube-Analytics-Berechtigung). TikTok = echte Sehzeit je Video, nur wenn TikTok in Zernio über die **TikTok-for-Business-App** verbunden ist (24–48 h Verzögerung, nur für Posts der letzten 7 Tage, danach bleibt der letzte Wert). Keine Schätzungen anzeigen.
+- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) und ein Thema – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** (18:30 gegen 02:00) und **Themen**. Gewinner fließen als neue Regel hier ein.
 - **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht).
 
 ## 7. Community (Kommentare) – Julius, 22.11.
@@ -103,3 +108,5 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-22: Wasserzeichen in jedem Video, Schutz-Absatz unten in jeder Beschreibung, Markenschutz-Leiste im Dashboard (ab 100k Views/30 Tage oder 10k Follower), neues Profilbild/Banner/YouTube-Wasserzeichen.
 - 2026-11-22: Kanalauftritt umgesetzt (TikTok-Bio, YouTube-Beschreibung + Keywords, Slogan „Little everyday stories“).
 - 2026-11-22: Zwei Folgen täglich (18:30 + 02:00), Uhrzeiten im Dashboard, Uhrzeit-Vergleich in der Statistik. 16 vorhandene Hintergründe freigeschaltet (jetzt 20 Orte statt nur Sofa/Bett) + Sitzregel für Orte ohne Sitzplatz.
+- 2026-11-22: Themen-Pool gegen gleiche Konzepte (Motive dürfen wiederkommen, nicht direkt hintereinander); A/B-Konflikt „clingy“ durch „sweet surprise“ ersetzt; Emojis aus Video-Text entfernt; Mindestvorlauf 2 h; Zahlen je Video im Dashboard, Statistik alle 2 h.
+- 2026-11-23: Rollen bleiben über die Story gleich + zweite KI-Logikprüfung vor dem Rendern; Notizen zur Freigabe gehen an die Story-KI; Thema im A/B-Vergleich; Sehzeit nur noch mit echten Werten (YouTube Analytics, TikTok for Business).
