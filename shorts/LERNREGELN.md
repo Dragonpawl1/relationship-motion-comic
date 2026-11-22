@@ -70,9 +70,15 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 
 ## 7. Community (Kommentare) – Julius, 22.11.
 - Die Pipeline liest alle 2 Stunden neue Kommentare (TikTok, YouTube) der letzten 14 Tage.
-- **Immer öffentlich ausblenden:** Beleidigungen, Hass, Belästigung, Drohungen, Body-Shaming, Anzügliches, Spam, Links, Werbung/Eigenwerbung, Betrug. TikTok: „hide“ (nur noch für den Verfasser sichtbar), YouTube: Moderationsstatus „rejected“ (für alle unsichtbar).
+- **Immer öffentlich ausblenden:** Beleidigungen, Hass, Belästigung, Drohungen, Body-Shaming, Anzügliches, Spam, Links, Werbung/Eigenwerbung, Betrug, Politik. TikTok: „hide“ (nur noch für den Verfasser sichtbar), YouTube: Moderationsstatus „rejected“ (für alle unsichtbar).
 - **Antworten** (Schalter im Dashboard, Standard aus): kurz, warm, verspielt, in der Sprache des Kommentars, als Moki/Luma, keine Links, keine Versprechen, max. 15 pro Lauf, nie zweimal dieselbe Antwort.
 - **Community-Vorschläge:** Kommentare mit konstruktiver Kritik oder konkreten Ideen erscheinen im Dashboard (Neu / Übernommen / Verworfen). Übernommene gehen an die Story-KI.
+
+## 8. Wochen-Zusammenstellung & Monetarisierung (Julius, 22.11.)
+- **TikTok Creator Rewards** zahlt nur für Videos **über 1 Minute** (Konto: 10.000 Follower, 100.000 Views in 30 Tagen, 18+; je Video mind. 1.000 For-You-Views, keine Duets/Stitches). Kurze Videos verdienen dort nichts direkt.
+- Deshalb bleibt die tägliche Folge **kurz (11–21 s)** für Reichweite und Watch-Time. Zusätzlich entsteht **jeden Sonntag um 12:00 Uhr** eine **Wochen-Zusammenstellung** (mind. 66 s): 2 s Einleitung („Moki & Luma – the whole week“) + die neuesten 4–8 noch nicht verwendeten Folgen in zeitlicher Reihenfolge.
+- Schalter im Dashboard („🎞️ Wochen-Zusammenstellung“), **Standard aus**. Einschalten ab ca. 8.000–10.000 Followern. Kommt wie jedes Video zur Freigabe; jede Folge wird nur in einer Zusammenstellung verwendet.
+- Eine abgelehnte Zusammenstellung gibt ihre Folgen wieder frei; Titel und Caption sind änderbar, ohne neu zu rendern.
 
 ---
 ### Änderungsprotokoll
@@ -84,3 +90,4 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-21: Puffer von 3 fertigen Videos, Abgelehnte automatisch löschen (Grund als Feedback), Statistik alle 6 h, A/B-Varianten pro Story.
 - 2026-11-21: Täglich 18:30; Abwechslungs-Regeln (Ort, Bilder, Musik, Ende, Texte, Sounds) mit automatischer Prüfung.
 - 2026-11-22: Vorrat im Dashboard einstellbar (Ziel 14 Tage), Speicher-Aufräumen nach 30 Tagen, Kommentar-Moderation (Ausblenden, Antworten) und Community-Vorschläge.
+- 2026-11-22: Politik zur Ausblende-Liste ergänzt. Wochen-Zusammenstellung über 1 Minute (Creator Rewards) eingebaut, standardmäßig aus.
