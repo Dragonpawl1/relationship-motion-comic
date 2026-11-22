@@ -2,7 +2,7 @@
 
 Diese Datei sammelt alles, was bei Testvideos korrigiert werden musste. **Story-KI, Renderer und Bilderstellung müssen diese Regeln einhalten**, damit dieselben Fehler nicht erneut auftreten. Neue Erkenntnisse werden hier ergänzt (Datum + Regel, keine wörtlichen Zitate).
 
-Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-KI weiter. Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bibliothek.json` (Code-Paket in Supabase).
+Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-KI weiter. Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bibliothek.json` (Code-Paket in Supabase), ergänzt um freigegebene Bilder aus der Tabelle `shorts_bilder`.
 
 **Referenzstandard:** `beispiele/referenz_01_handy.json` (Testvideo 8) wurde von Julius ohne Änderung zur Veröffentlichung freigegeben. Neue Storys orientieren sich an Aufbau, Länge (~16–17 s, 6 Szenen), Nahaufnahmen, Ton- und Musikwechseln dieses Beispiels – aber NICHT an Ort, Bildern, Texten und Musik (siehe Abwechslung).
 
@@ -10,7 +10,9 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 
 ## 1. Figuren & Bilder
 - Original-Design von Moki (oranger Kater, 3 Stirnstreifen, Ringelschwanz, blauer Hoodie) und Luma (weiße Füchsin, hohe Spitzohren, großer Schweif, pinker Hoodie, etwas kleiner) bleibt exakt. Bubu & Dudu nur als Vorbild für Posen, Stimmung, Gefühlsstärke.
-- Nur **GPT Image 2.5 Flare** (OpenArt), nie Nano Banana. Nur freigegebene Bilder kommen in die Bibliothek.
+- Nur **GPT Image 2.5 Flare über OpenArt** (`gpt-image-2-5-flare`), nie Nano Banana, nie andere Anbieter (Julius, 23.11.: ausschließlich OpenArt). Nur freigegebene Bilder kommen in die Bibliothek.
+- **Neue Bilder automatisch (Julius, 23.11.):** Fehlt der Story-KI eine passende Pose, darf sie 1 neues Bild anfordern (`neue_bilder`: Name `E_paar_…`, `D_moki_…`, `D_luma_…` oder `P_…`, Beschreibung, Haltung, Stimmung, Orte). Die Pipeline erzeugt es mit der **OpenArt-CLI** (Julius' Konto, 12 Credits, max. **1 neues Bild pro Tag**), mit Moki, Luma und einem Paarbild als Referenz, auf hellgrünem Hintergrund (#D5F1CA), stellt es automatisch frei und lässt es von Gemini prüfen (Design wie die Referenz, genau 2 Arme/2 Beine, keine Schrift, sauber freigestellt). Fällt es durch, wird die Story mit vorhandenen Bildern neu geschrieben.
+- **Freigabe neuer Bilder = Freigabe des Videos:** Das Video zeigt im Dashboard „🆕 neues Bild“. Gibt Julius es frei, kommt das Bild dauerhaft in die Bibliothek; wird es abgelehnt oder läuft ab, wird das Bild gelöscht. Ziel: Die Bibliothek wächst mit jeder Story.
 - Nie doppelte/verdrehte Gliedmaßen, keine gestreckten Gummi-Arme (Pfoten nah am Körper).
 - Alltagsbilder: Gefühle max. 2/5, kleine Röte, keine Glitzer-/Herzaugen, keine realistische Haut-/Fellverformung.
 - Pointen-Bilder (`P_`): Comic-Übertreibung erlaubt (Wutader, Comic-Tränen, Beule, Spiralaugen). Nur in der Eskalations-Strecke, max. 3 hintereinander (z. B. Wut → Kissenschlag → Betteln wie im Referenzvideo).
@@ -19,11 +21,11 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 
 ## 2. Geschichte (wichtigste Lektionen)
 - Jede Szene muss die **Folge der vorherigen** sein. Wenn man zwischen zwei Szenen „warum?“ fragen kann, ist die Story falsch.
-- **Rollen bleiben gleich (Julius, 23.11.):** Wer etwas will, will es die ganze Story lang. Sauer ist, wer es nicht bekommt bzw. dem Unrecht getan wurde. Entschuldigen oder wiedergutmachen muss, wer das Problem verursacht hat – nie die verärgerte Person. Kein plötzlicher Rollentausch (z. B. Moki will etwas, Luma wird sauer, und dann entschuldigt sich Luma). Die Story-KI legt die Rollen vorab fest (`rollen`: will_etwas, ist_sauer, entschuldigt_sich), eine zweite KI-Prüfung kontrolliert vor dem Rendern Rollen, Sprecher und Ablauf und schickt fehlerhafte Storys zurück.
+- **Rollen bleiben gleich (Julius, 23.11.):** Wer etwas will, will es die ganze Story lang. Sauer ist, wer es nicht bekommt bzw. dem Unrecht getan wurde. Entschuldigen oder wiedergutmachen muss, wer das Problem verursacht hat – nie die verärgerte Person. Kein plötzlicher Rollentausch. Die Story-KI legt die Rollen vorab fest (`rollen`: will_etwas, ist_sauer, entschuldigt_sich), eine zweite KI-Prüfung kontrolliert vor dem Rendern Rollen, Sprecher und Ablauf und schickt fehlerhafte Storys zurück.
 - Sprechblasen-Seite passt zum Sprecher: links = Moki, rechts = Luma.
 - Ablauf: Einstieg (nachvollziehbares Problem) → Reaktion (Nahaufnahme, Gefühl/Wunsch) → Eskalation → Pointe (`P_`) → Folge → süßes Ende, das den Wunsch vom Anfang erfüllt.
 - Pro Szene **genau ein Element**: Sprechblase ODER Gedankenblase. Gedankenblasen nur in Nahaufnahmen einer Einzelfigur, damit klar ist, wer denkt.
-- Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel). Keine Emojis im Text im Video (die Schrift kann keine – sie werden automatisch entfernt).
+- Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel). Keine Emojis im Text im Video (werden automatisch entfernt).
 - Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
 - Haltung bleibt über Schnitte logisch (wer sitzt, sitzt weiter, außer eine Szene zeigt das Aufstehen).
 - Abgelehnte Videos: Der Ablehnungsgrund wird gespeichert und bei neuen Storys mitgegeben – dieselbe Art Video nicht noch einmal vorschlagen.
@@ -71,8 +73,8 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Puffer:** im Dashboard einstellbar in Tagen (1–21; Anzahl Videos = Tage × Folgen pro Tag). Start mit **3 Tagen** für schnelle A/B-Lernschleifen, Ziel **14 Tage**, damit Julius alles auf einmal freigeben und auch mal offline sein kann.
 - **Abgelehnte Videos** werden nach der Verarbeitung gelöscht (Video + Eintrag); nur der Ablehnungsgrund bleibt als Feedback. Für den frei gewordenen Termin entsteht automatisch ein neues Video.
 - **Speicher:** veröffentlichte Videos 30 Tage nach dem Posten aus Supabase löschen (bleiben online, Daten und Statistik bleiben).
-- **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`). Im Dashboard: Posting-Streak, Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“.
-- **Sehzeit – nur echte Werte (Julius, 23.11.):** YouTube = echte Kanal-Wiedergabezeit (`estimatedMinutesWatched` über Zernio channel-insights, seit Kanalstart in 89-Tage-Abschnitten, 2–3 Tage Verzögerung; braucht die YouTube-Analytics-Berechtigung). TikTok = echte Sehzeit je Video, nur wenn TikTok in Zernio über die **TikTok-for-Business-App** verbunden ist (24–48 h Verzögerung, nur für Posts der letzten 7 Tage, danach bleibt der letzte Wert). Keine Schätzungen anzeigen.
+- **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`). Im Dashboard: Posting-Streak, Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“ (inkl. Sehzeit).
+- **Sehzeit – nur echte Werte (Julius, 23.11.):** YouTube = echte Wiedergabezeit (`estimatedMinutesWatched` über Zernio; Kanal seit Kanalstart in 89-Tage-Abschnitten, je Video über daily-views; 2–3 Tage Verzögerung; wegen des knappen, bei Zernio geteilten Tageskontingents nur **einmal täglich um 09–10 UTC** abfragen, nach HTTP 429 im Lauf aufhören). TikTok = echte Sehzeit je Video über die Business-API von Zernio (TikTok seit 22.11. neu verbunden; 24–48 h Verzögerung, nur Posts der letzten 7 Tage). Keine Schätzungen anzeigen.
 - **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) und ein Thema – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** (18:30 gegen 02:00) und **Themen**. Gewinner fließen als neue Regel hier ein.
 - **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht).
 
@@ -93,6 +95,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Offizielle Anmeldung erst bei Popularität:** Das Dashboard zeigt eine Leiste „🛡️ Markenschutz“ und meldet sich, sobald **100.000 Views in 30 Tagen oder 10.000 Follower** erreicht sind. Dann: DPMA-Wortmarke (Klassen 41, 25, 28), Bildmarke, innerhalb 6 Monaten EUIPO.
 - Bis dahin: Wasserzeichen in jedem Video, Schutz-Absatz in jeder Beschreibung, YouTube-Kanalwasserzeichen, eigener Gestaltungsanteil dokumentieren (Prompts, Versionen, diese Datei mit Datum).
 - Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, Slogan **„Little everyday stories“**. TikTok-Bio: „Little everyday stories 🧡🤍 / © Moki & Luma™ · all rights reserved“ (Julius: schlicht + Copyright). YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords. Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
+- TikTok-Konto **nicht** in ein Business-Konto umwandeln (Creator Rewards setzen ein persönliches Creator-Konto voraus).
 
 ---
 ### Änderungsprotokoll
@@ -109,4 +112,5 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-22: Kanalauftritt umgesetzt (TikTok-Bio, YouTube-Beschreibung + Keywords, Slogan „Little everyday stories“).
 - 2026-11-22: Zwei Folgen täglich (18:30 + 02:00), Uhrzeiten im Dashboard, Uhrzeit-Vergleich in der Statistik. 16 vorhandene Hintergründe freigeschaltet (jetzt 20 Orte statt nur Sofa/Bett) + Sitzregel für Orte ohne Sitzplatz.
 - 2026-11-22: Themen-Pool gegen gleiche Konzepte (Motive dürfen wiederkommen, nicht direkt hintereinander); A/B-Konflikt „clingy“ durch „sweet surprise“ ersetzt; Emojis aus Video-Text entfernt; Mindestvorlauf 2 h; Zahlen je Video im Dashboard, Statistik alle 2 h.
-- 2026-11-23: Rollen bleiben über die Story gleich + zweite KI-Logikprüfung vor dem Rendern; Notizen zur Freigabe gehen an die Story-KI; Thema im A/B-Vergleich; Sehzeit nur noch mit echten Werten (YouTube Analytics, TikTok for Business).
+- 2026-11-23: Rollen bleiben über die Story gleich + zweite KI-Logikprüfung vor dem Rendern; Notizen zur Freigabe gehen an die Story-KI; Thema im A/B-Vergleich; Sehzeit nur noch mit echten Werten (YouTube Analytics einmal täglich, TikTok über Business-API), auch je Video.
+- 2026-11-23: Neue Bilder automatisch über die OpenArt-CLI (gpt-image-2-5-flare, max. 1/Tag, Gemini-Prüfung, Freigabe über die Video-Freigabe) – die Bildbibliothek wächst mit (`shorts_bilder`).
