@@ -29,7 +29,7 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 
 ## 2a. Abwechslung zwischen den Videos (Julius, 21.11.)
 Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hört sich gleich an. Die Pipeline prüft das automatisch:
-- **Ort:** Hauptort anders als in den letzten 3 Videos (nicht immer Sofa abends).
+- **Ort:** Hauptort anders als in den letzten 3 Videos. Seit 22.11. stehen **20 Orte** zur Wahl: Sofa (Tag/Abend), Bett (Nacht/Morgen), Wohnzimmer (Tag/Abend), Küche, Bad, Flur, Schlafzimmer (Morgen/Nacht), Café, Restaurant, Park, Strand, Kirschblüten, Balkon bei Nacht, Schnee, Regenstraße, Rosa (neutral). Den Ort wählen, der zur Story passt – nicht immer Sofa oder Bett.
 - **Bilder:** höchstens 2 Bilder aus den letzten 3 Videos wiederholen; selten genutzte Bilder bevorzugen.
 - **Musik:** Grundmusik anders als im letzten Video.
 - **Ende:** nicht dreimal hintereinander dasselbe Ende (z. B. Bett-Kuscheln).
@@ -39,6 +39,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 
 ## 3. Raum & Interaktion
 - Figuren nutzen den Raum: Sitz-Szenen **auf dem Sofa** (Sofa-Hintergründe), nie frei auf dem Teppich.
+- **Sitzende Figuren** nur auf `H_sofa_*`/`H_bett_*` oder draußen/neutral (Park, Strand, Kirschblüten, Balkon, Schnee, Rosa). In Küche, Café, Restaurant, Bad, Flur, Wohn- und Schlafzimmer nur **stehende** Figuren – die Pipeline lehnt sitzende Figuren dort automatisch ab.
 - Bett-Szenen: Figuren liegen **im** Bett – Köpfe auf den Kissen des Betts, Körper **unter der Bettdecke** (Beulen für Körper/Füße). Niemals eine zweite Decke oder zusätzliche Kissen auf das Bett legen, niemals Figuren auf der Decke liegend.
 - Größenverhältnis Figur ↔ Möbel muss stimmen (Bett nicht riesig im Vergleich zu den Figuren). Für Bett-Szenen deshalb komplette Szenenbilder (Figuren + Bett in einem Bild) statt freigestellter Figuren.
 - Bett-Szenen werden als **Vollbild** gerendert (`"figur": null`, Sprechblase `mitte`, `kopf_y` 0.38). Verfügbar: `H_bett_nacht_kuscheln` (Standard fürs Ende), `H_bett_nacht_paar`, `H_bett_morgen_paar`. Freigestellte Figuren nie auf ein Bett setzen.
@@ -61,13 +62,13 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Wasserzeichen:** jedes Video bekommt links unten (x 44, y 1430) eine dezente Pille mit dem TikTok-Namen (`@handle` aus Zernio, sonst „Moki & Luma“). Dort liegt es über der TikTok-Beschreibung und unter den Figuren; nichts Wichtiges in diesen Bereich legen.
 
 ## 6. Veröffentlichung & Ablauf
-- **Täglich um 18:30 Uhr** (Berlin) ein Video.
-- Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
-- **Puffer:** im Dashboard einstellbar (1–21 Tage). Start mit **3 Tagen** für schnelle A/B-Lernschleifen, Ziel **14 Tage**, damit Julius alles auf einmal freigeben und auch mal offline sein kann.
+- **Zwei Folgen täglich: 18:30 und 02:00 Uhr** (Berlin; 02:00 = US-Primetime für das englischsprachige Publikum). Uhrzeiten im Dashboard änderbar („🕒 Uhrzeiten“, max. 4 pro Tag). Termine, die weniger als 6 Stunden entfernt sind, werden nicht mehr neu erstellt (keine Zeit zur Freigabe).
+- Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube, unbegrenzte Posts) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
+- **Puffer:** im Dashboard einstellbar in Tagen (1–21; Anzahl Videos = Tage × Folgen pro Tag). Start mit **3 Tagen** für schnelle A/B-Lernschleifen, Ziel **14 Tage**, damit Julius alles auf einmal freigeben und auch mal offline sein kann.
 - **Abgelehnte Videos** werden nach der Verarbeitung gelöscht (Video + Eintrag); nur der Ablehnungsgrund bleibt als Feedback. Für den frei gewordenen Termin entsteht automatisch ein neues Video.
 - **Speicher:** veröffentlichte Videos 30 Tage nach dem Posten aus Supabase löschen (bleiben online, Daten und Statistik bleiben).
 - **Statistik:** Alle 6 Stunden Views, Likes, Kommentare, Shares und Follower je Plattform speichern (`shorts_stats`), im Dashboard: Posting-Streak, Follower, Likes/Kommentare/Shares, Views je Video.
-- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) – gespeichert als `merkmale`. Nach einigen Videos vergleicht das Dashboard, welche Variante besser ankommt; Gewinner fließen als neue Regel hier ein.
+- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** (18:30 gegen 02:00). Gewinner fließen als neue Regel hier ein.
 - **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht).
 
 ## 7. Community (Kommentare) – Julius, 22.11.
@@ -86,7 +87,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Rein KI-erstellte Bilder sind in Deutschland urheberrechtlich kaum geschützt (AG München, 13.02.2026). Entscheidend wird die **eingetragene Marke** „Moki & Luma“ (Wort + Bild).
 - **Offizielle Anmeldung erst bei Popularität:** Das Dashboard zeigt eine Leiste „🛡️ Markenschutz“ und meldet sich, sobald **100.000 Views in 30 Tagen oder 10.000 Follower** erreicht sind. Dann: DPMA-Wortmarke (Klassen 41, 25, 28), Bildmarke, innerhalb 6 Monaten EUIPO.
 - Bis dahin: Wasserzeichen in jedem Video, Schutz-Absatz in jeder Beschreibung, YouTube-Kanalwasserzeichen, eigener Gestaltungsanteil dokumentieren (Prompts, Versionen, diese Datei mit Datum).
-- Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, rosa-pfirsich Farbwelt, Profilbild Wange an Wange, Banner mit winkendem Moki und Luma, Slogan „a tiny love story every day“. Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
+- Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, Slogan **„Little everyday stories“**. TikTok-Bio: „Little everyday stories 🧡🤍 / © Moki & Luma™ · all rights reserved“ (Julius: schlicht + Copyright). YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords. Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
 
 ---
 ### Änderungsprotokoll
@@ -100,3 +101,5 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-22: Vorrat im Dashboard einstellbar (Ziel 14 Tage), Speicher-Aufräumen nach 30 Tagen, Kommentar-Moderation (Ausblenden, Antworten) und Community-Vorschläge.
 - 2026-11-22: Politik zur Ausblende-Liste ergänzt. Wochen-Zusammenstellung über 1 Minute (Creator Rewards) eingebaut, standardmäßig aus.
 - 2026-11-22: Wasserzeichen in jedem Video, Schutz-Absatz unten in jeder Beschreibung, Markenschutz-Leiste im Dashboard (ab 100k Views/30 Tage oder 10k Follower), neues Profilbild/Banner/YouTube-Wasserzeichen.
+- 2026-11-22: Kanalauftritt umgesetzt (TikTok-Bio, YouTube-Beschreibung + Keywords, Slogan „Little everyday stories“).
+- 2026-11-22: Zwei Folgen täglich (18:30 + 02:00), Uhrzeiten im Dashboard, Uhrzeit-Vergleich in der Statistik. 16 vorhandene Hintergründe freigeschaltet (jetzt 20 Orte statt nur Sofa/Bett) + Sitzregel für Orte ohne Sitzplatz.
