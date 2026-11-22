@@ -25,6 +25,7 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
 - Haltung bleibt über Schnitte logisch (wer sitzt, sitzt weiter, außer eine Szene zeigt das Aufstehen).
 - Abgelehnte Videos: Der Ablehnungsgrund wird gespeichert und bei neuen Storys mitgegeben – dieselbe Art Video nicht noch einmal vorschlagen.
+- Von Julius übernommene **Community-Vorschläge** werden bei jeder neuen Story mitgegeben und dort berücksichtigt, wo sie passen.
 
 ## 2a. Abwechslung zwischen den Videos (Julius, 21.11.)
 Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hört sich gleich an. Die Pipeline prüft das automatisch:
@@ -61,10 +62,17 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 ## 6. Veröffentlichung & Ablauf
 - **Täglich um 18:30 Uhr** (Berlin) ein Video.
 - Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
-- **Puffer:** Für die nächsten **3 Termine** liegt immer schon ein fertiges Video bereit (mind. 3 Tage vor dem Posten), damit genug Zeit für Freigabe und Korrekturen bleibt.
+- **Puffer:** im Dashboard einstellbar (1–21 Tage). Start mit **3 Tagen** für schnelle A/B-Lernschleifen, Ziel **14 Tage**, damit Julius alles auf einmal freigeben und auch mal offline sein kann.
 - **Abgelehnte Videos** werden nach der Verarbeitung gelöscht (Video + Eintrag); nur der Ablehnungsgrund bleibt als Feedback. Für den frei gewordenen Termin entsteht automatisch ein neues Video.
-- **Statistik:** Alle 6 Stunden Views, Likes, Kommentare, Shares und Follower je Plattform speichern (`shorts_stats`), im Dashboard: Posting-Streak, Follower, Views je Video.
+- **Speicher:** veröffentlichte Videos 30 Tage nach dem Posten aus Supabase löschen (bleiben online, Daten und Statistik bleiben).
+- **Statistik:** Alle 6 Stunden Views, Likes, Kommentare, Shares und Follower je Plattform speichern (`shorts_stats`), im Dashboard: Posting-Streak, Follower, Likes/Kommentare/Shares, Views je Video.
 - **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) – gespeichert als `merkmale`. Nach einigen Videos vergleicht das Dashboard, welche Variante besser ankommt; Gewinner fließen als neue Regel hier ein.
+
+## 7. Community (Kommentare) – Julius, 22.11.
+- Die Pipeline liest alle 2 Stunden neue Kommentare (TikTok, YouTube) der letzten 14 Tage.
+- **Immer öffentlich ausblenden:** Beleidigungen, Hass, Belästigung, Drohungen, Body-Shaming, Anzügliches, Spam, Links, Werbung/Eigenwerbung, Betrug. TikTok: „hide“ (nur noch für den Verfasser sichtbar), YouTube: Moderationsstatus „rejected“ (für alle unsichtbar).
+- **Antworten** (Schalter im Dashboard, Standard aus): kurz, warm, verspielt, in der Sprache des Kommentars, als Moki/Luma, keine Links, keine Versprechen, max. 15 pro Lauf, nie zweimal dieselbe Antwort.
+- **Community-Vorschläge:** Kommentare mit konstruktiver Kritik oder konkreten Ideen erscheinen im Dashboard (Neu / Übernommen / Verworfen). Übernommene gehen an die Story-KI.
 
 ---
 ### Änderungsprotokoll
@@ -75,3 +83,4 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-21: Pipeline v3 (Sticker-Renderer + Story-KI mit diesen Regeln + Posten über Zernio) aktiv.
 - 2026-11-21: Puffer von 3 fertigen Videos, Abgelehnte automatisch löschen (Grund als Feedback), Statistik alle 6 h, A/B-Varianten pro Story.
 - 2026-11-21: Täglich 18:30; Abwechslungs-Regeln (Ort, Bilder, Musik, Ende, Texte, Sounds) mit automatischer Prüfung.
+- 2026-11-22: Vorrat im Dashboard einstellbar (Ziel 14 Tage), Speicher-Aufräumen nach 30 Tagen, Kommentar-Moderation (Ausblenden, Antworten) und Community-Vorschläge.
