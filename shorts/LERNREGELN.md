@@ -22,25 +22,29 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 ## 2. Geschichte (wichtigste Lektionen)
 - Jede Szene muss die **Folge der vorherigen** sein. Wenn man zwischen zwei Szenen „warum?“ fragen kann, ist die Story falsch.
 - **Rollen bleiben gleich (Julius, 23.11.):** Wer etwas will, will es die ganze Story lang. Sauer ist, wer es nicht bekommt bzw. dem Unrecht getan wurde. Entschuldigen oder wiedergutmachen muss, wer das Problem verursacht hat – nie die verärgerte Person. Kein plötzlicher Rollentausch. Die Story-KI legt die Rollen vorab fest (`rollen`: will_etwas, ist_sauer, entschuldigt_sich), eine zweite KI-Prüfung kontrolliert vor dem Rendern Rollen, Sprecher und Ablauf und schickt fehlerhafte Storys zurück.
+- **Story-Bogen bei einem Wunsch (Julius, 24.11.):** Die erste Bitte ist **flirty und süß** (nicht schmollend, kein trauriger Ton). Nach dem Spannungs-/Wutmoment bekommt die Person **nie sofort**, was sie will: Erst wehrt sich der andere noch einmal, dann macht sie etwas Charmantes oder Cleveres, das überzeugt (Wangenkuss, Hundeblick, Deal), dann erst die Auflösung. Dialoge natürlich und witzig, keine platten Absagen wie „nope, walk yourself“.
+- **Moki darf auch sauer sein (Julius, 24.11.):** nicht immer Luma als die Verärgerte; die KI sieht, wer in den letzten Folgen sauer war, und wechselt ab.
 - Sprechblasen-Seite passt zum Sprecher: links = Moki, rechts = Luma.
-- Ablauf: Einstieg (nachvollziehbares Problem) → Reaktion (Nahaufnahme, Gefühl/Wunsch) → Eskalation → Pointe (`P_`) → Folge → süßes Ende, das den Wunsch vom Anfang erfüllt.
+- Ablauf: Einstieg (nachvollziehbares Problem) → Reaktion (Nahaufnahme, Gefühl/Wunsch) → Eskalation → Pointe (`P_`) → Widerstand → überzeugende Geste → süßes Ende, das den Wunsch vom Anfang erfüllt.
 - Pro Szene **genau ein Element**: Sprechblase ODER Gedankenblase. Gedankenblasen nur in Nahaufnahmen einer Einzelfigur, damit klar ist, wer denkt.
 - Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel). Keine Emojis im Text im Video (werden automatisch entfernt).
 - Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
 - Haltung bleibt über Schnitte logisch (wer sitzt, sitzt weiter, außer eine Szene zeigt das Aufstehen).
 - Abgelehnte Videos: Der Ablehnungsgrund wird gespeichert und bei neuen Storys mitgegeben – dieselbe Art Video nicht noch einmal vorschlagen.
-- **Notizen zur Freigabe** (Dashboard-Feld bei jedem Video) gehen ebenfalls an die Story-KI: behalten, was gefällt, Wünsche umsetzen.
+- **Notizen zur Freigabe** (Dashboard-Feld bei jedem Video, beliebig lang) gehen ebenfalls an die Story-KI: behalten, was gefällt, Wünsche umsetzen.
 - Von Julius übernommene **Community-Vorschläge** werden bei jeder neuen Story mitgegeben und dort berücksichtigt, wo sie passen.
 
-## 2a. Abwechslung zwischen den Videos (Julius, 21.–23.11.)
+## 2a. Abwechslung zwischen den Videos (Julius, 21.–24.11.)
 Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hört sich gleich an. Die Pipeline prüft das automatisch:
 - **Thema/Motiv:** Jede Folge bekommt ein Pflicht-Thema aus einem Pool von 25 Alltagssituationen (Kochchaos, Café-Date, Horrorfilm, Regen mit einem Schirm, Schneeballschlacht, Jahrestag vergessen, Selfie-Chaos, Gaming-Duell, Aufmerksamkeit/Kuscheln …). Motive dürfen wiederkommen (so sehen wir, was funktioniert), aber **nicht direkt hintereinander**: die Themen der letzten 3 Folgen sind gesperrt.
+- **Erzählformat (24.11.):** nicht immer „When he …“/„POV“. 10 Formate im Wechsel (POV, Frage an die Zuschauer, „tag your partner“, „types of …“, Erwartung vs. Realität, Rollentausch, „rate this 1–10“, Geheimnis-Auflösung, Paar-Challenge, klassisch „when he/she …“ nur selten); die Formate der letzten 4 Folgen sind gesperrt.
 - **Ort:** Hauptort anders als in den letzten 3 Videos. **20 Orte** stehen zur Wahl: Sofa (Tag/Abend), Bett (Nacht/Morgen), Wohnzimmer (Tag/Abend), Küche, Bad, Flur, Schlafzimmer (Morgen/Nacht), Café, Restaurant, Park, Strand, Kirschblüten, Balkon bei Nacht, Schnee, Regenstraße, Rosa (neutral). Den Ort wählen, der zur Story passt.
 - **Bilder:** höchstens 2 Bilder aus den letzten 3 Videos wiederholen; selten genutzte Bilder bevorzugen.
 - **Musik:** Grundmusik anders als im letzten Video.
 - **Ende:** nicht dreimal hintereinander dasselbe Ende (z. B. Bett-Kuscheln).
 - **Texte:** keine Sprechblase und kein Titel doppelt.
 - **Sounds:** wo es passt, andere Effekte als in den letzten Videos.
+- **Thumbnails:** dasselbe Bild oder derselbe Hintergrund höchstens alle 7 Folgen als Cover (siehe 5).
 - Ergänzend wechseln die A/B-Varianten (Hook-Stil, Konflikt: anger arc / sweet surprise / playful teasing, Ende) automatisch.
 
 ## 3. Raum & Interaktion
@@ -54,7 +58,8 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 ## 4. Ton & Musik
 - Soundeffekte im Cartoon-Stil (per KI erzeugt), passend zur Handlung; keine UI-/Technik-Sounds.
 - **Sounds dürfen und sollen übertrieben sein.** Die Szenen sind sehr gefühlsgeladen (sehr wütend, sehr liebevoll …), die Töne müssen genauso viel Gefühl erzeugen. Jede emotionale Szene bekommt einen passenden Effekt, jede Aktion (z. B. Kissenschlag) wird hörbar vertont.
-  - Zuordnung: Schmollen → `schmollen` (Hmph + traurige Posaune), Wut → `wut` (Orchesterschlag + Flammen + Kessel), Schlag → `kissen` (Whoosh + großes WUMMS), Heulen → `heulen` (echtes Kinder-Heulen „Waaah“ + Schluchzen), Kuss → `kuss` (lautes MWAH), süßes Ende → `kuscheln` + `liebe` (Decke, Seufzer, Harfe, „aww“), Herzen → `herzen`.
+  - Zuordnung: Wut → `wut` (Flammen + Brodeln, **ohne Orchesterschlag**), Schlag → `kissen` (Whoosh + großes WUMMS), Heulen → `heulen` (echtes Kinder-Heulen „Waaah“ + Schluchzen), Kuss → `kuss` (lautes MWAH), süßes Ende → `kuscheln` + `liebe` (Decke, Seufzer, Harfe, „aww“), Herzen/flirty → `herzen`.
+  - **Keine Trompete/Posaune (Julius, 24.11.):** Schmollen → `schmollen` ist jetzt ein weicher Doppelton statt der traurigen Posaune und wird **nur sehr selten** genutzt: nie in Szene 1, nicht wenn er in den letzten 3 Videos vorkam (automatische Prüfung). `schock` ebenfalls selten.
   - Mehrere Effekte pro Szene möglich: `"sfx": [["kuscheln", 0.1], ["liebe", 0.6]]`.
 - Musik pro Stimmung; die Stimmung muss zum Titel passen (Track-Namen nach Anhören prüfen!).
 - **Stimmungswechsel = Musikwechsel:** Wird eine Figur wütend, muss sich das hörbar ändern (Musik kippt in dramatisch-komische Wut-Musik + Effekt wie Feuer/Brodeln/Pfeifen). Nach der Auflösung wieder süße Musik.
@@ -66,17 +71,24 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Text und Sprechblasen dürfen sich nie überdecken; Sprechblasen auch nicht über Gesichter oder Herzen legen.
 - Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
 - **Wasserzeichen:** jedes Video bekommt links unten (x 44, y 1430) eine dezente Pille mit dem TikTok-Namen (`@handle` aus Zernio, sonst „Moki & Luma“). Dort liegt es über der TikTok-Beschreibung und unter den Figuren; nichts Wichtiges in diesen Bereich legen.
+- **Einheitliche Thumbnails (Julius, 24.11.):** Jedes Video bekommt ein Cover nach festem Muster: oben eine Farbfläche mit 2–4 Wörtern (`cover`, von der Story-KI), darunter die Cover-Szene (`cover_szene`), unten ein rundes Abzeichen mit Moki & Luma + Schriftzug. **Spalten-Farbkonzept:** drei Farben (Rosa, Honiggelb, Lavendel) im Wechsel nach Termin-Reihenfolge – im 3-spaltigen Profil-Raster (TikTok/Instagram) hat jede Spalte dieselbe Farbe. Alles Wichtige im 3:4-Ausschnitt (y 240–1680). Cover-Szene abwechslungsreich (mal Paar, mal Moki, mal süß/lustig, nicht immer ein wütendes Gesicht); dasselbe Bild/derselbe Hintergrund höchstens alle 7 Folgen. Cover geht an TikTok (Cover-Bild), Instagram (Reel-Cover) und YouTube (Thumbnail; Kanäle verifiziert).
 
 ## 6. Veröffentlichung & Ablauf
-- **Zwei Folgen täglich: 18:30 und 02:00 Uhr** (Berlin; 02:00 = US-Primetime für das englischsprachige Publikum). Uhrzeiten im Dashboard änderbar („🕒 Uhrzeiten“, max. 4 pro Tag). Neue Videos entstehen für Termine, die mindestens 2 Stunden entfernt sind (Freigabe ist bis 1 Stunde vorher möglich).
-- Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** (kostenlos, TikTok + YouTube, unbegrenzte Posts) zur geplanten Uhrzeit. Ohne Freigabe wird nichts gepostet.
+- **Termine (Julius, 24.11.):** täglich **4 Folgen** – 02:00, 14:00, 18:30, 22:30 Uhr (Berlin). Alle Termine mind. **3 Stunden** auseinander (TikTok-Empfehlung), höchstens 4 pro Tag.
+  - **TikTok:** alle 4 Folgen (@mokiluma).
+  - **YouTube Haupt (@Moki-Luma):** nur 02:00 und 18:30 („🕒 Uhrzeiten“ im Dashboard) – mehr als ~2–3 Shorts pro Tag teilen die Reichweite.
+  - **YouTube 2 (@MokiLumaStories):** nur 14:00 und 22:30 („🎵 Nur-TikTok-Zeiten“ im Dashboard).
+  - **Instagram Reels (@mokiluma, Creator-Konto):** alle 4 Folgen.
+  - **Nie dasselbe Video auf beiden YouTube-Kanälen** (doppelte Sicherung im Code).
+  - Neue Videos entstehen für Termine, die mindestens 2 Stunden entfernt sind (Freigabe ist bis 1 Stunde vorher möglich). Freigaben: ca. **28 pro Woche**.
+- Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** zur geplanten Uhrzeit: **Zernio 1** = TikTok + YouTube Haupt, **Zernio 2** (`zernio_key_2`) = Instagram + YouTube 2. Ohne Freigabe wird nichts gepostet.
 - **Puffer:** im Dashboard einstellbar in Tagen (1–21; Anzahl Videos = Tage × Folgen pro Tag). Start mit **3 Tagen** für schnelle A/B-Lernschleifen, Ziel **14 Tage**, damit Julius alles auf einmal freigeben und auch mal offline sein kann.
 - **Abgelehnte Videos** werden nach der Verarbeitung gelöscht (Video + Eintrag); nur der Ablehnungsgrund bleibt als Feedback. Für den frei gewordenen Termin entsteht automatisch ein neues Video.
 - **Speicher:** veröffentlichte Videos 30 Tage nach dem Posten aus Supabase löschen (bleiben online, Daten und Statistik bleiben).
-- **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`). Im Dashboard: Posting-Streak, Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“ (inkl. Sehzeit).
+- **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`, auch Instagram und YouTube 2; die 3 Instagram-Follower vom alten Konto zählen als Startwert). Im Dashboard: **Posting-Streak pro Tag** (Tage mit mind. einem Post), Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“ (inkl. Sehzeit).
 - **Sehzeit – nur echte Werte (Julius, 23.11.):** YouTube = echte Wiedergabezeit (`estimatedMinutesWatched` über Zernio; Kanal seit Kanalstart in 89-Tage-Abschnitten, je Video über daily-views; 2–3 Tage Verzögerung; wegen des knappen, bei Zernio geteilten Tageskontingents nur **einmal täglich um 09–10 UTC** abfragen, nach HTTP 429 im Lauf aufhören). TikTok = echte Sehzeit je Video über die Business-API von Zernio (TikTok seit 22.11. neu verbunden; 24–48 h Verzögerung, nur Posts der letzten 7 Tage). Keine Schätzungen anzeigen.
-- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende) und ein Thema – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** (18:30 gegen 02:00) und **Themen**. Gewinner fließen als neue Regel hier ein.
-- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht).
+- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende), ein Thema und ein Format – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** und **Themen**. Gewinner fließen als neue Regel hier ein.
+- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht). Instagram: max. 2.200 Zeichen, max. 30 Hashtags.
 
 ## 7. Community (Kommentare) – Julius, 22.11.
 - Die Pipeline liest alle 2 Stunden neue Kommentare (TikTok, YouTube) der letzten 14 Tage.
@@ -94,7 +106,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Rein KI-erstellte Bilder sind in Deutschland urheberrechtlich kaum geschützt (AG München, 13.02.2026). Entscheidend wird die **eingetragene Marke** „Moki & Luma“ (Wort + Bild).
 - **Offizielle Anmeldung erst bei Popularität:** Das Dashboard zeigt eine Leiste „🛡️ Markenschutz“ und meldet sich, sobald **100.000 Views in 30 Tagen oder 10.000 Follower** erreicht sind. Dann: DPMA-Wortmarke (Klassen 41, 25, 28), Bildmarke, innerhalb 6 Monaten EUIPO.
 - Bis dahin: Wasserzeichen in jedem Video, Schutz-Absatz in jeder Beschreibung, YouTube-Kanalwasserzeichen, eigener Gestaltungsanteil dokumentieren (Prompts, Versionen, diese Datei mit Datum).
-- Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, Slogan **„Little everyday stories“**. TikTok-Bio: „Little everyday stories 🧡🤍 / © Moki & Luma™ · all rights reserved“ (Julius: schlicht + Copyright). YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords. Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
+- Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, Slogan **„Little everyday stories“**. TikTok-Bio: „Little everyday stories 🧡🤍 / © Moki & Luma™ · all rights reserved“ (Julius: schlicht + Copyright). Instagram-Bio im selben Stil. YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords; @MokiLumaStories verweist auf @Moki-Luma (Bonus-Folgen, keine Duplikate). Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
 - TikTok-Konto **nicht** in ein Business-Konto umwandeln (Creator Rewards setzen ein persönliches Creator-Konto voraus).
 
 ---
@@ -114,3 +126,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-22: Themen-Pool gegen gleiche Konzepte (Motive dürfen wiederkommen, nicht direkt hintereinander); A/B-Konflikt „clingy“ durch „sweet surprise“ ersetzt; Emojis aus Video-Text entfernt; Mindestvorlauf 2 h; Zahlen je Video im Dashboard, Statistik alle 2 h.
 - 2026-11-23: Rollen bleiben über die Story gleich + zweite KI-Logikprüfung vor dem Rendern; Notizen zur Freigabe gehen an die Story-KI; Thema im A/B-Vergleich; Sehzeit nur noch mit echten Werten (YouTube Analytics einmal täglich, TikTok über Business-API), auch je Video.
 - 2026-11-23: Neue Bilder automatisch über die OpenArt-CLI (gpt-image-2-5-flare, Gemini-Prüfung, Freigabe über die Video-Freigabe) – die Bildbibliothek wächst mit (`shorts_bilder`). Zugang von Julius im Dashboard übergeben. Limit: bei Bedarf bis zu 3 neue Bilder pro Tag.
+- 2026-11-23/24: Nur-TikTok-Zeiten 14:00 + 22:30 (4 TikTok-Folgen täglich, mind. 3 h Abstand); Posting-Streak pro Tag statt pro Video.
+- 2026-11-24: Zweiter YouTube-Kanal @MokiLumaStories (nur 14:00/22:30) und Instagram @mokiluma (alle Folgen) über Zernio 2; nie dasselbe Video auf beiden YouTube-Kanälen.
+- 2026-11-24: Einheitliche Thumbnails mit Spalten-Farbkonzept, rundem Moki-&-Luma-Abzeichen und Cover-Abwechslung (gleiches Bild/Hintergrund max. alle 7 Folgen); YouTube-Thumbnail über Zernio.
+- 2026-11-24: Trompete/Posaune entfernt (Schmollen = weicher Doppelton, sehr selten, nie in Szene 1; Wut ohne Orchesterschlag); Story-Bogen „flirty bitten → Widerstand → überzeugen → Auflösung“; Moki darf auch sauer sein; 10 Erzählformate im Wechsel; Notizen/Ablehnungsgründe ohne Längenbegrenzung.
