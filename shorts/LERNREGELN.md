@@ -109,6 +109,13 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, Slogan **„Little everyday stories“**. TikTok-Bio: „Little everyday stories 🧡🤍 / © Moki & Luma™ · all rights reserved“ (Julius: schlicht + Copyright). Instagram-Bio im selben Stil. YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords; @MokiLumaStories verweist auf @Moki-Luma (Bonus-Folgen, keine Duplikate). Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
 - TikTok-Konto **nicht** in ein Business-Konto umwandeln (Creator Rewards setzen ein persönliches Creator-Konto voraus).
 
+## 10. Erste Sekunde (Optimierer, 29.11., Instagram-Daten Woche 1 – weiche Regel, Überprüfung am 06.12.)
+- **Kontrast (stark):** Szene 1 möglichst an einem hellen Ort (Tag/heller Innenraum), damit Titel und Figuren in der ersten Sekunde sofort lesbar sind. Nacht-/Abend-Hintergründe bevorzugt erst ab Szene 2, außer die Story spielt zwingend nachts. (Schlechtestes Video der Woche: dunkler Nachthimmel mit dunklem Titel, 89 % Wegwischer in den ersten 3 s.)
+- **Spannung im ersten Bild (Präferenz):** Szene 1 soll sichtbar machen, dass gleich etwas passiert: beide Figuren einander zugewandt, eine fragt/will etwas flirty und süß, die andere schaut neugierig, überrascht oder verlegen. Die andere Figur blockiert in Szene 1 noch nicht – der Widerstand kommt wie bisher erst danach (Story-Bogen unverändert). Kein Schmollen, keine traurige Mimik in Szene 1.
+- Das erste Bild soll nicht ausschließlich „alles ist gut“ zeigen (ruhiges Kuscheln, nebeneinander sitzen mit geschlossenen Augen, Händchenhalten ohne offenen Wunsch, eine einzelne müde Figur). Süße Kuschelmomente gehören bevorzugt ans Ende.
+- Gilt zusätzlich zur A/B-Variante `erste_sekunde` und ersetzt sie nicht. Jedes Bild muss weiterhin exakt zur Szene passen; vorhandene Bilder haben Vorrang.
+- Beleg: 13 Instagram-Reels (24.–29.11.): Einstiege mit sichtbarem offenen Wunsch hatten im Median 52 % Wegwischer (Skip-Rate) und 362 Views, ruhige/süße Einstiege 76 % und 135 Views. Kleine Stichprobe – wird nach ca. 30 weiteren Videos geprüft und ggf. zurückgenommen.
+
 ---
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
@@ -130,3 +137,4 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-24: Zweiter YouTube-Kanal @MokiLumaStories (nur 14:00/22:30) und Instagram @mokiluma (alle Folgen) über Zernio 2; nie dasselbe Video auf beiden YouTube-Kanälen.
 - 2026-11-24: Einheitliche Thumbnails mit Spalten-Farbkonzept, rundem Moki-&-Luma-Abzeichen und Cover-Abwechslung (gleiches Bild/Hintergrund max. alle 7 Folgen); YouTube-Thumbnail über Zernio.
 - 2026-11-24: Trompete/Posaune entfernt (Schmollen = weicher Doppelton, sehr selten, nie in Szene 1; Wut ohne Orchesterschlag); Story-Bogen „flirty bitten → Widerstand → überzeugen → Auflösung“; Moki darf auch sauer sein; 10 Erzählformate im Wechsel; Notizen/Ablehnungsgründe ohne Längenbegrenzung.
+- 2026-11-29: Abschnitt 10 „Erste Sekunde“ (Optimierer): heller erster Ort, sichtbarer offener Wunsch im ersten Bild, kein ruhiges Kuscheln als Einstieg – weiche Regel aus den Instagram-Skip-Raten der ersten Woche, Überprüfung 06.12.
