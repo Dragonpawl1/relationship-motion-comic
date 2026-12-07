@@ -109,12 +109,18 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, Slogan **„Little everyday stories“**. TikTok-Bio: „Little everyday stories 🧡🤍 / © Moki & Luma™ · all rights reserved“ (Julius: schlicht + Copyright). Instagram-Bio im selben Stil. YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords; @MokiLumaStories verweist auf @Moki-Luma (Bonus-Folgen, keine Duplikate). Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
 - TikTok-Konto **nicht** in ein Business-Konto umwandeln (Creator Rewards setzen ein persönliches Creator-Konto voraus).
 
-## 10. Erste Sekunde (Optimierer, 29.11., Instagram-Daten Woche 1 – weiche Regel, Überprüfung am 06.12.)
+## 10. Erste Sekunde (Optimierer, 29.11., Instagram-Daten Woche 1 – am 07.12. bestätigt, bleibt)
 - **Kontrast (stark):** Szene 1 möglichst an einem hellen Ort (Tag/heller Innenraum), damit Titel und Figuren in der ersten Sekunde sofort lesbar sind. Nacht-/Abend-Hintergründe bevorzugt erst ab Szene 2, außer die Story spielt zwingend nachts. (Schlechtestes Video der Woche: dunkler Nachthimmel mit dunklem Titel, 89 % Wegwischer in den ersten 3 s.)
 - **Spannung im ersten Bild (Präferenz):** Szene 1 soll sichtbar machen, dass gleich etwas passiert: beide Figuren einander zugewandt, eine fragt/will etwas flirty und süß, die andere schaut neugierig, überrascht oder verlegen. Die andere Figur blockiert in Szene 1 noch nicht – der Widerstand kommt wie bisher erst danach (Story-Bogen unverändert). Kein Schmollen, keine traurige Mimik in Szene 1.
 - Das erste Bild soll nicht ausschließlich „alles ist gut“ zeigen (ruhiges Kuscheln, nebeneinander sitzen mit geschlossenen Augen, Händchenhalten ohne offenen Wunsch, eine einzelne müde Figur). Süße Kuschelmomente gehören bevorzugt ans Ende.
 - Gilt zusätzlich zur A/B-Variante `erste_sekunde` und ersetzt sie nicht. Jedes Bild muss weiterhin exakt zur Szene passen; vorhandene Bilder haben Vorrang.
-- Beleg: 13 Instagram-Reels (24.–29.11.): Einstiege mit sichtbarem offenen Wunsch hatten im Median 52 % Wegwischer (Skip-Rate) und 362 Views, ruhige/süße Einstiege 76 % und 135 Views. Kleine Stichprobe – wird nach ca. 30 weiteren Videos geprüft und ggf. zurückgenommen.
+- Beleg: 13 Instagram-Reels (24.–29.11.): Einstiege mit sichtbarem offenen Wunsch hatten im Median 52 % Wegwischer (Skip-Rate) und 362 Views, ruhige/süße Einstiege 76 % und 135 Views. Bestätigung 07.12.: Instagram-Median-Skip sank von 63,7 % (Woche 48) auf 57,2 % (Woche 49, 20 Reels).
+
+## 10a. Paarbild in Szene 1 (Optimierer, 07.12. – weiche Regel, Überprüfung 14.12. und 21.12.)
+- Szene 1 zeigt **beide** Figuren in einem Paarbild (`E_paar_*` oder Vollbild), und ihre Reaktionen sind **sichtbar verschieden** und auf einen Blick lesbar: z. B. er spannt die Muskeln an – sie hebt die Augenbraue; er schwitzt verlegen – sie verschränkt die Arme (nur wenn die Story mit seinem Fehler beginnt, also „anger arc“). Bei einer Bitte gilt weiter Abschnitt 10: die andere Figur schaut neugierig/verlegen und blockiert noch nicht.
+- Kein Einzelfigur-Bild, kein ruhiges Kuscheln, keine neutralen Lächel-Gesichter in Szene 1. Vorhandene Paarbilder haben Vorrang; ein neues Bild nur, wenn keins genau passt.
+- Beleg: 35 Instagram-Reels (24.11.–05.12.): Einstiege mit nur einer Figur 0 von 5 über 200 Aufrufe (Median 142), Paar-Einstiege Median 163, alle 6 Videos über 300 Aufrufe starteten mit einem Paarbild mit gegensätzlichen Reaktionen (Muskeln 1.007 und 346, Jahrestag 909, Outfit 763, Huckepack 728, Schneeball 533). Einzelbild-Vergleich der ersten Sekunde: Top-Videos = zwei große Figuren mit klarem Gegensatz, Flops = eine Figur mit neutralem Gesicht bzw. kleine Figuren auf leerem rosa Hintergrund.
+- A/B `erste_sekunde`: Arm „cold open“ gestrichen (0 von 8 über 300 Aufrufe).
 
 ---
 ### Änderungsprotokoll
@@ -138,3 +144,4 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-24: Einheitliche Thumbnails mit Spalten-Farbkonzept, rundem Moki-&-Luma-Abzeichen und Cover-Abwechslung (gleiches Bild/Hintergrund max. alle 7 Folgen); YouTube-Thumbnail über Zernio.
 - 2026-11-24: Trompete/Posaune entfernt (Schmollen = weicher Doppelton, sehr selten, nie in Szene 1; Wut ohne Orchesterschlag); Story-Bogen „flirty bitten → Widerstand → überzeugen → Auflösung“; Moki darf auch sauer sein; 10 Erzählformate im Wechsel; Notizen/Ablehnungsgründe ohne Längenbegrenzung.
 - 2026-11-29: Abschnitt 10 „Erste Sekunde“ (Optimierer): heller erster Ort, sichtbarer offener Wunsch im ersten Bild, kein ruhiges Kuscheln als Einstieg – weiche Regel aus den Instagram-Skip-Raten der ersten Woche, Überprüfung 06.12.
+- 2026-12-07: Abschnitt 10 bestätigt (Skip 63,7 % → 57,2 %); neuer Abschnitt 10a „Paarbild in Szene 1“ (Optimierer); A/B-Arm „cold open“ gestrichen; Saison-Themen Dezember und Specials Silvester/Neujahr im Code.
