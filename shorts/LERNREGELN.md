@@ -4,7 +4,7 @@ Diese Datei sammelt alles, was bei Testvideos korrigiert werden musste. **Story-
 
 Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-KI weiter. Die maschinenlesbare Fassung (Bildvokabular, Plätze, Story-Regeln) steht in `bibliothek.json` (Code-Paket in Supabase), ergänzt um freigegebene Bilder aus der Tabelle `shorts_bilder`.
 
-**Referenzstandard:** `beispiele/referenz_01_handy.json` (Testvideo 8) wurde von Julius ohne Änderung zur Veröffentlichung freigegeben. Neue Storys orientieren sich an Aufbau, Länge (~16–17 s, 6 Szenen), Nahaufnahmen, Ton- und Musikwechseln dieses Beispiels – aber NICHT an Ort, Bildern, Texten und Musik (siehe Abwechslung).
+**Referenzstandard:** `beispiele/referenz_01_handy.json` (Testvideo 8) wurde von Julius ohne Änderung zur Veröffentlichung freigegeben. Neue Storys orientieren sich an Aufbau, Nahaufnahmen, Ton- und Musikwechseln dieses Beispiels – aber NICHT an Ort, Bildern, Texten und Musik (siehe Abwechslung). Länge und Einstieg gelten seit 07.12. nach Abschnitt 11 (9–14 s, Konflikt ab Frame 0).
 
 ---
 
@@ -23,9 +23,10 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 - Jede Szene muss die **Folge der vorherigen** sein. Wenn man zwischen zwei Szenen „warum?“ fragen kann, ist die Story falsch.
 - **Rollen bleiben gleich (Julius, 23.11.):** Wer etwas will, will es die ganze Story lang. Sauer ist, wer es nicht bekommt bzw. dem Unrecht getan wurde. Entschuldigen oder wiedergutmachen muss, wer das Problem verursacht hat – nie die verärgerte Person. Kein plötzlicher Rollentausch. Die Story-KI legt die Rollen vorab fest (`rollen`: will_etwas, ist_sauer, entschuldigt_sich), eine zweite KI-Prüfung kontrolliert vor dem Rendern Rollen, Sprecher und Ablauf und schickt fehlerhafte Storys zurück.
 - **Story-Bogen bei einem Wunsch (Julius, 24.11.):** Die erste Bitte ist **flirty und süß** (nicht schmollend, kein trauriger Ton). Nach dem Spannungs-/Wutmoment bekommt die Person **nie sofort**, was sie will: Erst wehrt sich der andere noch einmal, dann macht sie etwas Charmantes oder Cleveres, das überzeugt (Wangenkuss, Hundeblick, Deal), dann erst die Auflösung. Dialoge natürlich und witzig, keine platten Absagen wie „nope, walk yourself“.
+- **Wendung und Mini-Pointe (Julius, 07.12.):** Die überzeugende Geste ist überraschend, clever oder geht komisch schief – nie die naheliegende. Nach der süßen Auflösung folgt eine kleine freche Schlusspointe (siehe Abschnitt 11). Sie macht Entschuldigung und Auflösung nicht rückgängig.
 - **Moki darf auch sauer sein (Julius, 24.11.):** nicht immer Luma als die Verärgerte; die KI sieht, wer in den letzten Folgen sauer war, und wechselt ab.
 - Sprechblasen-Seite passt zum Sprecher: links = Moki, rechts = Luma.
-- Ablauf: Einstieg (nachvollziehbares Problem) → Reaktion (Nahaufnahme, Gefühl/Wunsch) → Eskalation → Pointe (`P_`) → Widerstand → überzeugende Geste → süßes Ende, das den Wunsch vom Anfang erfüllt.
+- Ablauf: Einstieg (Konflikt schon im Gange) → Reaktion (Nahaufnahme, Gefühl/Wunsch) → Eskalation → Pointe (`P_`) → Widerstand → überraschende überzeugende Geste → süßes Ende, das den Wunsch vom Anfang erfüllt → Mini-Pointe.
 - Pro Szene **genau ein Element**: Sprechblase ODER Gedankenblase. Gedankenblasen nur in Nahaufnahmen einer Einzelfigur, damit klar ist, wer denkt.
 - Figuren sprechen selbst (kurze englische Ich-Sätze), keine Erzähler-Untertitel. Titel nur in Szene 1 (+ ggf. Zwischentitel bei Ortswechsel). Keine Emojis im Text im Video (werden automatisch entfernt).
 - Ein Ort pro Video; ein Ortswechsel nur mit Grund (z. B. „later that night“).
@@ -36,8 +37,8 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 
 ## 2a. Abwechslung zwischen den Videos (Julius, 21.–24.11.)
 Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hört sich gleich an. Die Pipeline prüft das automatisch:
-- **Thema/Motiv:** Jede Folge bekommt ein Pflicht-Thema aus einem Pool von 25 Alltagssituationen (Kochchaos, Café-Date, Horrorfilm, Regen mit einem Schirm, Schneeballschlacht, Jahrestag vergessen, Selfie-Chaos, Gaming-Duell, Aufmerksamkeit/Kuscheln …). Motive dürfen wiederkommen (so sehen wir, was funktioniert), aber **nicht direkt hintereinander**: die Themen der letzten 3 Folgen sind gesperrt.
-- **Erzählformat (24.11.):** nicht immer „When he …“/„POV“. 10 Formate im Wechsel (POV, Frage an die Zuschauer, „tag your partner“, „types of …“, Erwartung vs. Realität, Rollentausch, „rate this 1–10“, Geheimnis-Auflösung, Paar-Challenge, klassisch „when he/she …“ nur selten); die Formate der letzten 4 Folgen sind gesperrt.
+- **Thema/Motiv:** Jede Folge bekommt ein Pflicht-Thema. Motive dürfen wiederkommen (so sehen wir, was funktioniert), aber **nicht direkt hintereinander**: die Themen der letzten 3 Folgen sind gesperrt. Seit 07.12. ist jede 2. normale Folge eine konkrete Paar-Macke (Abschnitt 11).
+- **Erzählformat (24.11.):** nicht immer „When he …“/„POV“. 12 Formate im Wechsel (POV, Frage an die Zuschauer, „tag your partner“, „types of …“, Erwartung vs. Realität, Rollentausch, „rate this 1–10“, Geheimnis-Auflösung, Paar-Challenge, klassisch „when he/she …“ nur selten, seit 07.12. zusätzlich die Serien „Moki loses again“ und „Luma's revenge“); die Formate der letzten 4 Folgen sind gesperrt.
 - **Ort:** Hauptort anders als in den letzten 3 Videos. **20 Orte** stehen zur Wahl: Sofa (Tag/Abend), Bett (Nacht/Morgen), Wohnzimmer (Tag/Abend), Küche, Bad, Flur, Schlafzimmer (Morgen/Nacht), Café, Restaurant, Park, Strand, Kirschblüten, Balkon bei Nacht, Schnee, Regenstraße, Rosa (neutral). Den Ort wählen, der zur Story passt.
 - **Bilder:** höchstens 2 Bilder aus den letzten 3 Videos wiederholen; selten genutzte Bilder bevorzugen.
 - **Musik:** Grundmusik anders als im letzten Video.
@@ -45,7 +46,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Texte:** keine Sprechblase und kein Titel doppelt.
 - **Sounds:** wo es passt, andere Effekte als in den letzten Videos.
 - **Thumbnails:** dasselbe Bild oder derselbe Hintergrund höchstens alle 7 Folgen als Cover (siehe 5).
-- Ergänzend wechseln die A/B-Varianten (Hook-Stil, Konflikt: anger arc / sweet surprise / playful teasing, Ende) automatisch.
+- Ergänzend wechseln die A/B-Varianten (Hook-Stil, Konflikt: anger arc / caught red-handed / playful teasing, Ende, Stimme) automatisch.
 
 ## 3. Raum & Interaktion
 - Figuren nutzen den Raum: Sitz-Szenen **auf dem Sofa** (Sofa-Hintergründe), nie frei auf dem Teppich.
@@ -58,26 +59,27 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 ## 4. Ton & Musik
 - Soundeffekte im Cartoon-Stil (per KI erzeugt), passend zur Handlung; keine UI-/Technik-Sounds.
 - **Sounds dürfen und sollen übertrieben sein.** Die Szenen sind sehr gefühlsgeladen (sehr wütend, sehr liebevoll …), die Töne müssen genauso viel Gefühl erzeugen. Jede emotionale Szene bekommt einen passenden Effekt, jede Aktion (z. B. Kissenschlag) wird hörbar vertont.
-  - Zuordnung: Wut → `wut` (Flammen + Brodeln, **ohne Orchesterschlag**), Schlag → `kissen` (Whoosh + großes WUMMS), Heulen → `heulen` (echtes Kinder-Heulen „Waaah“ + Schluchzen), Kuss → `kuss` (lautes MWAH), süßes Ende → `kuscheln` + `liebe` (Decke, Seufzer, Harfe, „aww“), Herzen/flirty → `herzen`.
+  - Zuordnung: Wut → `wut` (Flammen + Brodeln, **ohne Orchesterschlag**), Schlag → `kissen` (Whoosh + großes WUMMS), Heulen → `heulen` (echtes Kinder-Heulen „Waaah“ + Schluchzen), Kuss → `kuss` (lautes MWAH), süßes Ende → `kuscheln` + `liebe` (Decke, Seufzer, Harfe, „aww“), Herzen/flirty → `herzen`, Aufprall → `boom` (dumpfer Schlag, seit 07.12. automatisch auf jedem Pointen-Bild).
   - **Keine Trompete/Posaune (Julius, 24.11.):** Schmollen → `schmollen` ist jetzt ein weicher Doppelton statt der traurigen Posaune und wird **nur sehr selten** genutzt: nie in Szene 1, nicht wenn er in den letzten 3 Videos vorkam (automatische Prüfung). `schock` ebenfalls selten.
   - Mehrere Effekte pro Szene möglich: `"sfx": [["kuscheln", 0.1], ["liebe", 0.6]]`.
+- **Stimme (07.12., A/B-Test):** Zur Sprechblase kann eine Kauderwelsch-Stimme laufen – pro Buchstabe ein kurzer weicher Ton, Moki tiefer, Luma höher. Sie ersetzt keine Effekte.
 - Musik pro Stimmung; die Stimmung muss zum Titel passen (Track-Namen nach Anhören prüfen!).
 - **Stimmungswechsel = Musikwechsel:** Wird eine Figur wütend, muss sich das hörbar ändern (Musik kippt in dramatisch-komische Wut-Musik + Effekt wie Feuer/Brodeln/Pfeifen). Nach der Auflösung wieder süße Musik.
   - Umsetzung: in der Wut-Szene `"musik": "wut"` + `"sfx": "wut"`, `wut` über den Streit halten, bei Versöhnung `"musik": "verliebt"`, im Bett `"musik": "nacht"`.
-- Musik leiser als die Effekte, weich ein- und ausblenden (Wechsel mit 0,35 s Überblendung).
+- Musik leiser als die Effekte; seit 07.12. ab Frame 0 hörbar und am Ende nur kurz ausgeblendet (Loop), Wechsel mit 0,35 s Überblendung.
 
 ## 5. Darstellung
 - Figuren groß im Bild; Nahaufnahmen für Gefühle.
 - Text und Sprechblasen dürfen sich nie überdecken; Sprechblasen auch nicht über Gesichter oder Herzen legen.
-- Bewegung sanft (kein Zittern); Herzen nur animiert, nie ins Bild gemalt.
+- Bewegung ohne Zittern; Herzen nur animiert, nie ins Bild gemalt. Seit 07.12. bewusst mehr Cartoon-Bewegung (Abschnitt 11).
 - **Wasserzeichen:** jedes Video bekommt links unten (x 44, y 1430) eine dezente Pille mit dem TikTok-Namen (`@handle` aus Zernio, sonst „Moki & Luma“). Dort liegt es über der TikTok-Beschreibung und unter den Figuren; nichts Wichtiges in diesen Bereich legen.
 - **Einheitliche Thumbnails (Julius, 24.11.):** Jedes Video bekommt ein Cover nach festem Muster: oben eine Farbfläche mit 2–4 Wörtern (`cover`, von der Story-KI), darunter die Cover-Szene (`cover_szene`), unten ein rundes Abzeichen mit Moki & Luma + Schriftzug. **Spalten-Farbkonzept:** drei Farben (Rosa, Honiggelb, Lavendel) im Wechsel nach Termin-Reihenfolge – im 3-spaltigen Profil-Raster (TikTok/Instagram) hat jede Spalte dieselbe Farbe. Alles Wichtige im 3:4-Ausschnitt (y 240–1680). Cover-Szene abwechslungsreich (mal Paar, mal Moki, mal süß/lustig, nicht immer ein wütendes Gesicht); dasselbe Bild/derselbe Hintergrund höchstens alle 7 Folgen. Cover geht an TikTok (Cover-Bild), Instagram (Reel-Cover) und YouTube (Thumbnail; Kanäle verifiziert).
 
 ## 6. Veröffentlichung & Ablauf
 - **Termine (Julius, 24.11.):** täglich **4 Folgen** – 02:00, 14:00, 18:30, 22:30 Uhr (Berlin). Alle Termine mind. **3 Stunden** auseinander (TikTok-Empfehlung), höchstens 4 pro Tag.
   - **TikTok:** alle 4 Folgen (@mokiluma).
-  - **YouTube Haupt (@Moki-Luma):** nur 02:00 und 18:30 („🕒 Uhrzeiten“ im Dashboard) – mehr als ~2–3 Shorts pro Tag teilen die Reichweite.
-  - **YouTube 2 (@MokiLumaStories):** nur 14:00 und 22:30 („🎵 Nur-TikTok-Zeiten“ im Dashboard).
+  - **YouTube Haupt (@Moki-Luma, deutsch):** nur 02:00 und 18:30 („🕒 Uhrzeiten“ im Dashboard).
+  - **YouTube 2 (@MokiLumaStories, englisch):** nur 14:00 und 22:30 („🎵 Nur-TikTok-Zeiten“ im Dashboard).
   - **Instagram Reels (@mokiluma, Creator-Konto):** alle 4 Folgen.
   - **Nie dasselbe Video auf beiden YouTube-Kanälen** (doppelte Sicherung im Code).
   - Neue Videos entstehen für Termine, die mindestens 2 Stunden entfernt sind (Freigabe ist bis 1 Stunde vorher möglich). Freigaben: ca. **28 pro Woche**.
@@ -87,19 +89,19 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Speicher:** veröffentlichte Videos 30 Tage nach dem Posten aus Supabase löschen (bleiben online, Daten und Statistik bleiben).
 - **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`, auch Instagram und YouTube 2; die 3 Instagram-Follower vom alten Konto zählen als Startwert). Im Dashboard: **Posting-Streak pro Tag** (Tage mit mind. einem Post), Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“ (inkl. Sehzeit).
 - **Sehzeit – nur echte Werte (Julius, 23.11.):** YouTube = echte Wiedergabezeit (`estimatedMinutesWatched` über Zernio; Kanal seit Kanalstart in 89-Tage-Abschnitten, je Video über daily-views; 2–3 Tage Verzögerung; wegen des knappen, bei Zernio geteilten Tageskontingents nur **einmal täglich um 09–10 UTC** abfragen, nach HTTP 429 im Lauf aufhören). TikTok = echte Sehzeit je Video über die Business-API von Zernio (TikTok seit 22.11. neu verbunden; 24–48 h Verzögerung, nur Posts der letzten 7 Tage). Keine Schätzungen anzeigen.
-- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende), ein Thema und ein Format – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** und **Themen**. Gewinner fließen als neue Regel hier ein.
-- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht). Instagram: max. 2.200 Zeichen, max. 30 Hashtags.
+- **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende, erste Sekunde, Tempo, Szenenzahl, Kommentar-Anreiz, Sprechblasen-Anzeige, Stimme), ein Thema und ein Format – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** und **Themen**. Gewinner fließen als neue Regel hier ein.
+- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht). Instagram: max. 2.200 Zeichen, max. 30 Hashtags. Caption-Inhalt seit 07.12. nach Abschnitt 11.
 
 ## 7. Community (Kommentare) – Julius, 22.11.
 - Die Pipeline liest alle 2 Stunden neue Kommentare (TikTok, YouTube) der letzten 14 Tage.
 - **Immer öffentlich ausblenden:** Beleidigungen, Hass, Belästigung, Drohungen, Body-Shaming, Anzügliches, Spam, Links, Werbung/Eigenwerbung, Betrug, Politik. TikTok: „hide“ (nur noch für den Verfasser sichtbar), YouTube: Moderationsstatus „rejected“ (für alle unsichtbar).
-- **Antworten** (Schalter im Dashboard, Standard aus): kurz, warm, verspielt, in der Sprache des Kommentars, als Moki/Luma, keine Links, keine Versprechen, max. 15 pro Lauf, nie zweimal dieselbe Antwort.
+- **Antworten** (Schalter im Dashboard, derzeit an): kurz, warm, verspielt, in der Sprache des Kommentars, als Moki/Luma, keine Links, keine Versprechen, max. 15 pro Lauf, nie zweimal dieselbe Antwort.
 - **Community-Vorschläge:** Kommentare mit konstruktiver Kritik oder konkreten Ideen erscheinen im Dashboard (Neu / Übernommen / Verworfen). Übernommene gehen an die Story-KI.
 
 ## 8. Wochen-Zusammenstellung & Monetarisierung (Julius, 22.11.)
 - **TikTok Creator Rewards** zahlt nur für Videos **über 1 Minute** (Konto: 10.000 Follower, 100.000 Views in 30 Tagen, 18+; je Video mind. 1.000 For-You-Views, keine Duets/Stitches). Kurze Videos verdienen dort nichts direkt.
-- Deshalb bleibt die tägliche Folge **kurz (11–21 s)** für Reichweite und Watch-Time. Zusätzlich entsteht **jeden Sonntag um 12:00 Uhr** eine **Wochen-Zusammenstellung** (mind. 66 s): 2 s Einleitung („Moki & Luma – the whole week“) + die neuesten 4–8 noch nicht verwendeten Folgen in zeitlicher Reihenfolge.
-- Schalter im Dashboard („🎞️ Wochen-Zusammenstellung“), **Standard aus**. Einschalten ab ca. 8.000–10.000 Followern. Kommt wie jedes Video zur Freigabe; jede Folge wird nur in einer Zusammenstellung verwendet.
+- Deshalb bleibt die tägliche Folge **kurz** für Reichweite und Watch-Time. Zusätzlich entsteht **jeden Sonntag um 12:00 Uhr** eine **Wochen-Zusammenstellung** (mind. 66 s): 2 s Einleitung („Moki & Luma – the whole week“) + die neuesten 4–8 noch nicht verwendeten Folgen in zeitlicher Reihenfolge.
+- Schalter im Dashboard („🎞️ Wochen-Zusammenstellung“). Kommt wie jedes Video zur Freigabe; jede Folge wird nur in einer Zusammenstellung verwendet.
 - Eine abgelehnte Zusammenstellung gibt ihre Folgen wieder frei; Titel und Caption sind änderbar, ohne neu zu rendern.
 
 ## 9. Schutz der Figuren & Kanalauftritt (Julius, 22.11.)
@@ -111,16 +113,45 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 
 ## 10. Erste Sekunde (Optimierer, 29.11., Instagram-Daten Woche 1 – am 07.12. bestätigt, bleibt)
 - **Kontrast (stark):** Szene 1 möglichst an einem hellen Ort (Tag/heller Innenraum), damit Titel und Figuren in der ersten Sekunde sofort lesbar sind. Nacht-/Abend-Hintergründe bevorzugt erst ab Szene 2, außer die Story spielt zwingend nachts. (Schlechtestes Video der Woche: dunkler Nachthimmel mit dunklem Titel, 89 % Wegwischer in den ersten 3 s.)
-- **Spannung im ersten Bild (Präferenz):** Szene 1 soll sichtbar machen, dass gleich etwas passiert: beide Figuren einander zugewandt, eine fragt/will etwas flirty und süß, die andere schaut neugierig, überrascht oder verlegen. Die andere Figur blockiert in Szene 1 noch nicht – der Widerstand kommt wie bisher erst danach (Story-Bogen unverändert). Kein Schmollen, keine traurige Mimik in Szene 1.
-- Das erste Bild soll nicht ausschließlich „alles ist gut“ zeigen (ruhiges Kuscheln, nebeneinander sitzen mit geschlossenen Augen, Händchenhalten ohne offenen Wunsch, eine einzelne müde Figur). Süße Kuschelmomente gehören bevorzugt ans Ende.
+- **Spannung im ersten Bild:** Szene 1 zeigt, dass schon etwas passiert: die Macke/Tat ist im Gange (er hält schon ihr Stück Kuchen, sie trägt schon seinen Hoodie), beide Figuren einander zugewandt, die andere Figur reagiert sichtbar (Augenbraue hoch, staunt, ertappt). Schimpfen, Blockieren und Widerstand kommen wie bisher erst danach (Story-Bogen unverändert). Kein Schmollen, keine traurige Mimik in Szene 1.
+- Das erste Bild soll nicht ausschließlich „alles ist gut“ zeigen (ruhiges Kuscheln, nebeneinander sitzen mit geschlossenen Augen, Händchenhalten ohne offenen Wunsch, eine einzelne müde Figur). Süße Kuschelmomente gehören ans Ende.
 - Gilt zusätzlich zur A/B-Variante `erste_sekunde` und ersetzt sie nicht. Jedes Bild muss weiterhin exakt zur Szene passen; vorhandene Bilder haben Vorrang.
 - Beleg: 13 Instagram-Reels (24.–29.11.): Einstiege mit sichtbarem offenen Wunsch hatten im Median 52 % Wegwischer (Skip-Rate) und 362 Views, ruhige/süße Einstiege 76 % und 135 Views. Bestätigung 07.12.: Instagram-Median-Skip sank von 63,7 % (Woche 48) auf 57,2 % (Woche 49, 20 Reels).
 
-## 10a. Paarbild in Szene 1 (Optimierer, 07.12. – weiche Regel, Überprüfung 14.12. und 21.12.)
-- Szene 1 zeigt **beide** Figuren in einem Paarbild (`E_paar_*` oder Vollbild), und ihre Reaktionen sind **sichtbar verschieden** und auf einen Blick lesbar: z. B. er spannt die Muskeln an – sie hebt die Augenbraue; er schwitzt verlegen – sie verschränkt die Arme (nur wenn die Story mit seinem Fehler beginnt, also „anger arc“). Bei einer Bitte gilt weiter Abschnitt 10: die andere Figur schaut neugierig/verlegen und blockiert noch nicht.
+## 10a. Paarbild in Szene 1 (Optimierer, 07.12.)
+- Szene 1 zeigt **beide** Figuren in einem Paarbild (`E_paar_*` oder Vollbild), und ihre Reaktionen sind **sichtbar verschieden** und auf einen Blick lesbar: z. B. er spannt die Muskeln an – sie hebt die Augenbraue; er schwitzt verlegen – sie verschränkt die Arme (nur wenn die Story mit seinem Fehler beginnt, also „anger arc“).
 - Kein Einzelfigur-Bild, kein ruhiges Kuscheln, keine neutralen Lächel-Gesichter in Szene 1. Vorhandene Paarbilder haben Vorrang; ein neues Bild nur, wenn keins genau passt.
-- Beleg: 35 Instagram-Reels (24.11.–05.12.): Einstiege mit nur einer Figur 0 von 5 über 200 Aufrufe (Median 142), Paar-Einstiege Median 163, alle 6 Videos über 300 Aufrufe starteten mit einem Paarbild mit gegensätzlichen Reaktionen (Muskeln 1.007 und 346, Jahrestag 909, Outfit 763, Huckepack 728, Schneeball 533). Einzelbild-Vergleich der ersten Sekunde: Top-Videos = zwei große Figuren mit klarem Gegensatz, Flops = eine Figur mit neutralem Gesicht bzw. kleine Figuren auf leerem rosa Hintergrund.
+- Beleg: 35 Instagram-Reels (24.11.–05.12.): Einstiege mit nur einer Figur 0 von 5 über 200 Aufrufe (Median 142), Paar-Einstiege Median 163, alle 6 Videos über 300 Aufrufe starteten mit einem Paarbild mit gegensätzlichen Reaktionen (Muskeln 1.007 und 346, Jahrestag 909, Outfit 763, Huckepack 728, Schneeball 533).
 - A/B `erste_sekunde`: Arm „cold open“ gestrichen (0 von 8 über 300 Aufrufe).
+
+## 11. Engagement-Konzept (Julius, 07.12. – Soll-Stand aus Recherche und Vergleich mit erfolgreichen Paar-Cartoons)
+Ziel: Zuschauer in der ersten Sekunde halten (bisher springen auf TikTok 43 % in der 1. Sekunde ab), bis zum Ende fesseln und zum Weiterschicken bringen („das bist DU“). Grundlage: Doc „Moki & Luma – Engagement: Ist-Stand und Soll-Stand“.
+
+**Aufbau eines Videos (9–14 s, meist 10–12 s, 4–6 Szenen):**
+1. **Frame 0 = Konflikt im Gange:** beide Figuren, die Macke passiert schon, verschiedene Reaktionen (Abschnitte 10/10a). Kein ruhiger Aufbau.
+2. **Hook-Titel:** höchstens 7 Wörter, ohne Ton verständlich, benennt EINE konkrete Macke: „when he…“, „POV: …“ oder der „schuldige“ Satz als Zitat („just one bite“, „I'm not hungry“). Keine Frage an die Zuschauer.
+3. **Bogen wie bisher**, aber die überzeugende Geste ist überraschend, clever oder geht komisch schief.
+4. **Mini-Pointe:** Nach der süßen Auflösung eine kleine, harmlose, freche Schlusspointe (er klaut beim Umarmen doch noch einen Bissen und sie hebt die Augenbraue; sie trägt plötzlich seinen Hoodie; Rückgriff auf den Hook-Satz). Entschuldigung und Auflösung bleiben bestehen.
+5. **Loop-Ende:** keine Zuschauer-Fragekarte mehr, kein ruhiger Nachlauf. Die letzte Szene ist kurz (1,6–2,2 s) und endet direkt auf der Pointe, damit das Video nahtlos neu startet. Feiertagsgruß bleibt (Abschnitt 6/Specials).
+
+**Figuren-Bibel (feste, liebenswerte Macken – in jeder Folge):**
+- **Moki:** verfressen und großspurig. Klaut Essen und wird immer erwischt, gibt an und scheitert, knickt bei Lumas hochgezogener Augenbraue sofort ein. Weich, dramatisch, liebenswert.
+- **Luma:** die „Prinzessin“, die am Ende immer gewinnt. Hebt die Augenbraue, rächt sich clever und süß, klaut seinen Hoodie. Frech, selbstbewusst.
+- Moki darf weiterhin auch mal der Verärgerte sein; die Macken bleiben gleich.
+
+**Running Gags (jede 3. Folge einer, abwechselnd, leicht variiert):** Moki wird beim Essenklauen erwischt · Lumas Augenbraue, Moki gibt in „3…2…1“ nach · der Hoodie landet (wieder) bei Luma · Mokis Angeber-Pleite.
+
+**Themen:** Jede 2. normale Folge ist eine konkrete, wiedererkennbare Paar-Macke: nur ein Bissen = ganzes Stück weg, „ich hab keinen Hunger“ und dann sein Essen essen, Decke klauen, „nur noch 5 Minuten“, Handy im Bett, Hoodie klauen, eiskalte Füße, „nur ein Schluck“ = Glas leer, Angeber-Pleite (Glas öffnen, alle Tüten auf einmal), schlechteste Fotos, kein Navi fragen, eifersüchtig aufs Kuscheltier. Konkret schlägt allgemein.
+
+**Serien:** zwei wiederkehrende Formate – „Moki loses again“ (Moki will gewinnen/davonkommen/beeindrucken, Luma gewinnt) und „Luma's revenge“ (Moki macht etwas Freches, Luma rächt sich clever und süß). Der Plattform-Titel bekommt automatisch „<Serie> #N ·“ vorangestellt; der Titel im Video bleibt ein konkreter Hook.
+
+**Caption:** Zeile 1 spielerischer Vorwurf („Caught him… 💀“) oder Insider-Satz in Ich-Form („he really thought I wouldn't notice“), Zeile 2 eine offene Frage („who is the Moki in your relationship?“, „does yours do this too?“). **Nie** „send this to…“, „tag your…“ oder „kommentiere ein Wort/Emoji“ – Instagram empfiehlt solche Aufforderungen nicht weiter.
+
+**Darstellung (Renderer, automatisch):** Kamera-Zoom ab Frame 1 in Szene 1; kurzer Punch-in bei jeder neuen Szene (stärker bei Nahaufnahmen); Pointen-Bilder (`P_`) mit schnellem Zoom, Wackeln, kurzem weißen Blitz, Speed-Linien und dumpfem „Boom“; Figuren stauchen und strecken sich beim Erscheinen; knappe Überblendungen.
+
+**Konflikt-Varianten (A/B):** anger arc · caught red-handed (bei einer Macke erwischt) · playful teasing. „Sweet surprise“ entfällt (schwächster Arm, Instagram-Median 151; bei Vergleichskanälen holen Konflikt-Clips bis zu 4-mal so viele Likes wie Versöhnungs-Clips).
+
+**Messung:** TikTok nach 1 s ≥ 70 % / nach 3 s ≥ 50 %, Instagram-Skip ≤ 45 %, YouTube angesehen ≥ 60 %, Shares pro 1.000 Views ≥ 5 (TikTok) bzw. ≥ 10 (Instagram). Auswertung 14.12. und 21.12.; was nicht wirkt, wird hier wieder zurückgenommen.
 
 ---
 ### Änderungsprotokoll
@@ -145,3 +176,4 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - 2026-11-24: Trompete/Posaune entfernt (Schmollen = weicher Doppelton, sehr selten, nie in Szene 1; Wut ohne Orchesterschlag); Story-Bogen „flirty bitten → Widerstand → überzeugen → Auflösung“; Moki darf auch sauer sein; 10 Erzählformate im Wechsel; Notizen/Ablehnungsgründe ohne Längenbegrenzung.
 - 2026-11-29: Abschnitt 10 „Erste Sekunde“ (Optimierer): heller erster Ort, sichtbarer offener Wunsch im ersten Bild, kein ruhiges Kuscheln als Einstieg – weiche Regel aus den Instagram-Skip-Raten der ersten Woche, Überprüfung 06.12.
 - 2026-12-07: Abschnitt 10 bestätigt (Skip 63,7 % → 57,2 %); neuer Abschnitt 10a „Paarbild in Szene 1“ (Optimierer); A/B-Arm „cold open“ gestrichen; Saison-Themen Dezember und Specials Silvester/Neujahr im Code.
+- 2026-12-07 abends: Abschnitt 11 „Engagement-Konzept“ (Julius): Konflikt ab Frame 0, Hook-Titel mit konkreter Macke, Wendung + Mini-Pointe, Loop-Ende ohne Fragekarte, Figuren-Bibel, Running Gags, Paar-Macken-Themen, Serien „Moki loses again“/„Luma's revenge“, Caption ohne Share-/Tag-Bitten, Cartoon-Bewegung und Boom im Renderer, Kauderwelsch-Stimme als A/B-Test, Konflikt „caught red-handed“ statt „sweet surprise“. Abschnitte 2, 2a, 4, 5, 6, 7, 10 entsprechend angepasst.
