@@ -77,10 +77,10 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 
 ## 6. Veröffentlichung & Ablauf
 - **Termine (Julius, 24.11.):** täglich **4 Folgen** – 02:00, 14:00, 18:30, 22:30 Uhr (Berlin). Alle Termine mind. **3 Stunden** auseinander (TikTok-Empfehlung), höchstens 4 pro Tag.
-  - **TikTok:** alle 4 Folgen (@mokiluma).
+  - **TikTok:** alle 4 Folgen (@mokiluma), **seit 08.12. komplett deutsch** (Video, Titel, Beschreibung, Hashtags, Cover).
   - **YouTube Haupt (@Moki-Luma, deutsch):** nur 02:00 und 18:30 („🕒 Uhrzeiten“ im Dashboard).
   - **YouTube 2 (@MokiLumaStories, englisch):** nur 14:00 und 22:30 („🎵 Nur-TikTok-Zeiten“ im Dashboard).
-  - **Instagram Reels (@mokiluma, Creator-Konto):** alle 4 Folgen.
+  - **Instagram Reels (@mokiluma, Creator-Konto):** alle 4 Folgen, **seit 08.12. komplett deutsch** – eigener Post mit der deutschen Fassung über Zernio 2 (YouTube 2 bekommt weiter das englische Video).
   - **Nie dasselbe Video auf beiden YouTube-Kanälen** (doppelte Sicherung im Code).
   - Neue Videos entstehen für Termine, die mindestens 2 Stunden entfernt sind (Freigabe ist bis 1 Stunde vorher möglich). Freigaben: ca. **28 pro Woche**.
 - Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** zur geplanten Uhrzeit: **Zernio 1** = TikTok + YouTube Haupt, **Zernio 2** (`zernio_key_2`) = Instagram + YouTube 2. Ohne Freigabe wird nichts gepostet.
@@ -108,7 +108,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - Rein KI-erstellte Bilder sind in Deutschland urheberrechtlich kaum geschützt (AG München, 13.02.2026). Entscheidend wird die **eingetragene Marke** „Moki & Luma“ (Wort + Bild).
 - **Offizielle Anmeldung erst bei Popularität:** Das Dashboard zeigt eine Leiste „🛡️ Markenschutz“ und meldet sich, sobald **100.000 Views in 30 Tagen oder 10.000 Follower** erreicht sind. Dann: DPMA-Wortmarke (Klassen 41, 25, 28), Bildmarke, innerhalb 6 Monaten EUIPO.
 - Bis dahin: Wasserzeichen in jedem Video, Schutz-Absatz in jeder Beschreibung, YouTube-Kanalwasserzeichen, eigener Gestaltungsanteil dokumentieren (Prompts, Versionen, diese Datei mit Datum).
-- Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30, englischsprachig): Name „Moki & Luma“, Slogan **„Little everyday stories“**. TikTok-Bio: „Little everyday stories 🧡🤍 / © Moki & Luma™ · all rights reserved“ (Julius: schlicht + Copyright). Instagram-Bio im selben Stil. YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords; @MokiLumaStories verweist auf @Moki-Luma (Bonus-Folgen, keine Duplikate). Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
+- Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30): Name „Moki & Luma“, Slogan **„Little everyday stories“**. Seit 08.12. TikTok-Bio „Jeden Tag eine neue Folge 🧡🤍 / © Moki & Luma™ · all rights reserved“ und Instagram-Bio „Jeden Tag eine neue Folge Moki & Luma 🧡🤍 / © …“ (Serien-Versprechen, Abschnitt 12). YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords; @MokiLumaStories verweist auf @Moki-Luma (Bonus-Folgen, keine Duplikate). Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
 - TikTok-Konto **nicht** in ein Business-Konto umwandeln (Creator Rewards setzen ein persönliches Creator-Konto voraus).
 
 ## 10. Erste Sekunde (Optimierer, 29.11., Instagram-Daten Woche 1 – am 07.12. bestätigt, bleibt)
@@ -153,6 +153,11 @@ Ziel: Zuschauer in der ersten Sekunde halten (bisher springen auf TikTok 43 % in
 
 **Messung:** TikTok nach 1 s ≥ 70 % / nach 3 s ≥ 50 %, Instagram-Skip ≤ 45 %, YouTube angesehen ≥ 60 %, Shares pro 1.000 Views ≥ 5 (TikTok) bzw. ≥ 10 (Instagram). Auswertung 14.12. und 21.12.; was nicht wirkt, wird hier wieder zurückgenommen.
 
+## 12. Oberstes Ziel Follower & eine Sprache pro Plattform (Julius, 08.12.)
+- **Oberstes Ziel ist Follower-Aufbau.** Jede Folge soll Fremde dazu bringen, mehr von genau diesen beiden sehen zu wollen: feste Macken sichtbar, Teil einer fortlaufenden Serie statt Einzelwitz, Ende im Sinne von „Moki versucht es wieder“. Ideen werden zuerst danach bewertet, ob ein Fremder folgen würde, danach, ob man sie dem Partner schickt. Keine Follow-/Like-/Share-Aufforderungen.
+- **Sprachen:** TikTok und Instagram komplett **deutsch**; YouTube @Moki-Luma deutsch, @MokiLumaStories englisch (Abschnitt 6). Deutsche Titel/Caption nach denselben Regeln wie Abschnitt 11: freche Anklage oder Insider-Satz in Ich-Form + EINE offene Frage („Wer ist bei euch der Moki?“). Serienzeile auf Deutsch: „Moki verliert schon wieder #N 🧡 mehr Folgen auf unserer Seite“ bzw. „Lumas Rache #N …“.
+- **Profil:** Bio mit Serien-Versprechen „Jeden Tag eine neue Folge 🧡🤍“; die 3 Videos mit den meisten Follows/Views oben anpinnen (Julius, in der App); YouTube-Reihen als Playlists je Kanal.
+
 ---
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
@@ -177,3 +182,4 @@ Ziel: Zuschauer in der ersten Sekunde halten (bisher springen auf TikTok 43 % in
 - 2026-11-29: Abschnitt 10 „Erste Sekunde“ (Optimierer): heller erster Ort, sichtbarer offener Wunsch im ersten Bild, kein ruhiges Kuscheln als Einstieg – weiche Regel aus den Instagram-Skip-Raten der ersten Woche, Überprüfung 06.12.
 - 2026-12-07: Abschnitt 10 bestätigt (Skip 63,7 % → 57,2 %); neuer Abschnitt 10a „Paarbild in Szene 1“ (Optimierer); A/B-Arm „cold open“ gestrichen; Saison-Themen Dezember und Specials Silvester/Neujahr im Code.
 - 2026-12-07 abends: Abschnitt 11 „Engagement-Konzept“ (Julius): Konflikt ab Frame 0, Hook-Titel mit konkreter Macke, Wendung + Mini-Pointe, Loop-Ende ohne Fragekarte, Figuren-Bibel, Running Gags, Paar-Macken-Themen, Serien „Moki loses again“/„Luma's revenge“, Caption ohne Share-/Tag-Bitten, Cartoon-Bewegung und Boom im Renderer, Kauderwelsch-Stimme als A/B-Test, Konflikt „caught red-handed“ statt „sweet surprise“. Abschnitte 2, 2a, 4, 5, 6, 7, 10 entsprechend angepasst.
+- 2026-12-08: Abschnitt 12 (Julius): oberstes Ziel Follower-Aufbau; TikTok + Instagram komplett deutsch (inkl. Titel, Beschreibung, Hashtags, Cover), YouTube bleibt DE/EN; Bios mit Serien-Versprechen. Abschnitte 6 und 9 angepasst.
