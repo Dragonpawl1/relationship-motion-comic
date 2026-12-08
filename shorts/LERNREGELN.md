@@ -81,7 +81,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
   - **YouTube Haupt (@Moki-Luma, deutsch):** nur 02:00 und 18:30 („🕒 Uhrzeiten“ im Dashboard).
   - **YouTube 2 (@MokiLumaStories, englisch):** nur 14:00 und 22:30 („🎵 Nur-TikTok-Zeiten“ im Dashboard).
   - **Instagram Reels (@mokiluma, Creator-Konto):** alle 4 Folgen, **seit 08.12. komplett deutsch** – eigener Post mit der deutschen Fassung über Zernio 2 (YouTube 2 bekommt weiter das englische Video).
-  - **Nie dasselbe Video auf beiden YouTube-Kanälen** (doppelte Sicherung im Code).
+  - **YouTube MECE (Julius, 08.12.):** Jede TikTok-Folge landet auf genau EINEM YouTube-Kanal – 02:00 + 18:30 → @Moki-Luma (deutsch), 14:00 + 22:30 → @MokiLumaStories (englisch), keine Überschneidung, keine Lücke. Auch eine andere Sprachfassung derselben Folge ist dasselbe Video und darf nie auf dem anderen Kanal laufen (doppelte Sicherung im Code). Wochen-Zusammenstellungen laufen deshalb nie auf YouTube.
   - Neue Videos entstehen für Termine, die mindestens 2 Stunden entfernt sind (Freigabe ist bis 1 Stunde vorher möglich). Freigaben: ca. **28 pro Woche**.
 - Komplett automatisch: Video erstellen → Freigabe im Time-Maxxing-Dashboard (bis 1 h vor dem Termin) → nach Freigabe postet die Pipeline über **Zernio** zur geplanten Uhrzeit: **Zernio 1** = TikTok + YouTube Haupt, **Zernio 2** (`zernio_key_2`) = Instagram + YouTube 2. Ohne Freigabe wird nichts gepostet.
 - **Puffer:** im Dashboard einstellbar in Tagen (1–21; Anzahl Videos = Tage × Folgen pro Tag). Start mit **3 Tagen** für schnelle A/B-Lernschleifen, Ziel **14 Tage**, damit Julius alles auf einmal freigeben und auch mal offline sein kann.
@@ -102,6 +102,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **TikTok Creator Rewards** zahlt nur für Videos **über 1 Minute** (Konto: 10.000 Follower, 100.000 Views in 30 Tagen, 18+; je Video mind. 1.000 For-You-Views, keine Duets/Stitches). Kurze Videos verdienen dort nichts direkt.
 - Deshalb bleibt die tägliche Folge **kurz** für Reichweite und Watch-Time. Zusätzlich entsteht **jeden Sonntag um 12:00 Uhr** eine **Wochen-Zusammenstellung** (mind. 66 s): 2 s Einleitung („Moki & Luma – the whole week“) + die neuesten 4–8 noch nicht verwendeten Folgen in zeitlicher Reihenfolge.
 - Schalter im Dashboard („🎞️ Wochen-Zusammenstellung“). Kommt wie jedes Video zur Freigabe; jede Folge wird nur in einer Zusammenstellung verwendet.
+- **Seit 08.12.:** nur TikTok + Instagram (nie YouTube, siehe Abschnitt 6) und aus den deutschen Fassungen (Intro, Titel, Caption, Hashtags deutsch).
 - Eine abgelehnte Zusammenstellung gibt ihre Folgen wieder frei; Titel und Caption sind änderbar, ohne neu zu rendern.
 
 ## 9. Schutz der Figuren & Kanalauftritt (Julius, 22.11.)
@@ -156,7 +157,7 @@ Ziel: Zuschauer in der ersten Sekunde halten (bisher springen auf TikTok 43 % in
 ## 12. Oberstes Ziel Follower & eine Sprache pro Plattform (Julius, 08.12.)
 - **Oberstes Ziel ist Follower-Aufbau.** Jede Folge soll Fremde dazu bringen, mehr von genau diesen beiden sehen zu wollen: feste Macken sichtbar, Teil einer fortlaufenden Serie statt Einzelwitz, Ende im Sinne von „Moki versucht es wieder“. Ideen werden zuerst danach bewertet, ob ein Fremder folgen würde, danach, ob man sie dem Partner schickt. Keine Follow-/Like-/Share-Aufforderungen.
 - **Sprachen:** TikTok und Instagram komplett **deutsch**; YouTube @Moki-Luma deutsch, @MokiLumaStories englisch (Abschnitt 6). Deutsche Titel/Caption nach denselben Regeln wie Abschnitt 11: freche Anklage oder Insider-Satz in Ich-Form + EINE offene Frage („Wer ist bei euch der Moki?“). Serienzeile auf Deutsch: „Moki verliert schon wieder #N 🧡 mehr Folgen auf unserer Seite“ bzw. „Lumas Rache #N …“.
-- **Profil:** Bio mit Serien-Versprechen „Jeden Tag eine neue Folge 🧡🤍“; die 3 Videos mit den meisten Follows/Views oben anpinnen (Julius, in der App); YouTube-Reihen als Playlists je Kanal.
+- **Profil:** Bio mit Serien-Versprechen „Jeden Tag eine neue Folge 🧡🤍“; die 3 Videos mit den meisten Follows/Views oben anpinnen (TikTok im Web: TikTok Studio → Beiträge → ⋯ → „Oben fixieren“; Instagram: in der App); YouTube-Reihen als Playlists je Kanal (nach Aufnahme ins Partnerprogramm mit „Show“-Funktion).
 
 ---
 ### Änderungsprotokoll
@@ -183,3 +184,4 @@ Ziel: Zuschauer in der ersten Sekunde halten (bisher springen auf TikTok 43 % in
 - 2026-12-07: Abschnitt 10 bestätigt (Skip 63,7 % → 57,2 %); neuer Abschnitt 10a „Paarbild in Szene 1“ (Optimierer); A/B-Arm „cold open“ gestrichen; Saison-Themen Dezember und Specials Silvester/Neujahr im Code.
 - 2026-12-07 abends: Abschnitt 11 „Engagement-Konzept“ (Julius): Konflikt ab Frame 0, Hook-Titel mit konkreter Macke, Wendung + Mini-Pointe, Loop-Ende ohne Fragekarte, Figuren-Bibel, Running Gags, Paar-Macken-Themen, Serien „Moki loses again“/„Luma's revenge“, Caption ohne Share-/Tag-Bitten, Cartoon-Bewegung und Boom im Renderer, Kauderwelsch-Stimme als A/B-Test, Konflikt „caught red-handed“ statt „sweet surprise“. Abschnitte 2, 2a, 4, 5, 6, 7, 10 entsprechend angepasst.
 - 2026-12-08: Abschnitt 12 (Julius): oberstes Ziel Follower-Aufbau; TikTok + Instagram komplett deutsch (inkl. Titel, Beschreibung, Hashtags, Cover), YouTube bleibt DE/EN; Bios mit Serien-Versprechen. Abschnitte 6 und 9 angepasst.
+- 2026-12-08 abends: YouTube MECE (Julius): jede Folge auf genau einem YouTube-Kanal, auch keine andere Sprachfassung auf dem anderen; Wochen-Zusammenstellung nur noch TikTok + Instagram und deutsch. TikTok-Pins über TikTok Studio. Abschnitte 6, 8 und 12 angepasst.
