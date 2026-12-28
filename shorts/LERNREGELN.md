@@ -11,7 +11,7 @@ Die Pipeline (v3) gibt diese Datei bei jeder neuen Story wörtlich an die Story-
 ## 1. Figuren & Bilder
 - Original-Design von Moki (oranger Kater, 3 Stirnstreifen, Ringelschwanz, blauer Hoodie) und Luma (weiße Füchsin, hohe Spitzohren, großer Schweif, pinker Hoodie, etwas kleiner) bleibt exakt. Bubu & Dudu nur als Vorbild für Posen, Stimmung, Gefühlsstärke.
 - Nur **GPT Image 2.5 Flare über OpenArt** (`gpt-image-2-5-flare`), nie Nano Banana, nie andere Anbieter (Julius, 23.11.: ausschließlich OpenArt). Nur freigegebene Bilder kommen in die Bibliothek.
-- **Neue Bilder automatisch (Julius, 23.11.):** Fehlt der Story-KI eine passende Pose, darf sie bei Bedarf **bis zu 3 neue Bilder** anfordern (eins pro fehlender Pose; `neue_bilder`: Name `E_paar_…`, `D_moki_…`, `D_luma_…` oder `P_…`, Beschreibung, Haltung, Stimmung, Orte). Die Pipeline erzeugt sie mit der **OpenArt-CLI** (Julius' Konto, je 12 Credits, max. **3 neue Bilder pro Tag**), mit Moki, Luma und einem Paarbild als Referenz, auf hellgrünem Hintergrund (#D5F1CA), stellt sie automatisch frei und lässt sie von Gemini prüfen (Design wie die Referenz, genau 2 Arme/2 Beine, keine Schrift, sauber freigestellt). Fällt ein Bild durch, wird die Story mit vorhandenen Bildern neu geschrieben. Vorhandene Bilder haben immer Vorrang.
+- **Neue Bilder automatisch (Julius, 23.11.):** Fehlt der Story-KI eine passende Pose, darf sie **bis zu 5 neue Bilder pro Story** anfordern (seit 28.12.) (eins pro fehlender Pose; `neue_bilder`: Name `E_paar_…`, `D_moki_…`, `D_luma_…` oder `P_…`, Beschreibung, Haltung, Stimmung, Orte). Die Pipeline erzeugt sie mit der **OpenArt-CLI** (Julius' Konto, je 12 Credits; die Ausgaben werden seit 28.12. so verteilt, dass das Guthaben bis zur nächsten Aufladung reicht), mit Moki, Luma und einem Paarbild als Referenz, auf hellgrünem Hintergrund (#D5F1CA), stellt sie automatisch frei und lässt sie von Gemini prüfen (Design wie die Referenz, genau 2 Arme/2 Beine, keine Schrift, sauber freigestellt). Vorhandene Bilder nur nehmen, wenn sie die Szene **exakt** zeigen (Gegenstand, Gesicht, Handlung, Kleidung). Passt keins und ist kein neues möglich, wird eine andere Geschichte geschrieben – nie ein unpassendes Bild (Abschnitt 13).
 - **Freigabe neuer Bilder = Freigabe des Videos:** Das Video zeigt im Dashboard „🆕 neues Bild“. Gibt Julius es frei, kommen die Bilder dauerhaft in die Bibliothek; wird es abgelehnt oder läuft ab, werden sie gelöscht. Ziel: Die Bibliothek wächst mit jeder Story.
 - Nie doppelte/verdrehte Gliedmaßen, keine gestreckten Gummi-Arme (Pfoten nah am Körper).
 - Alltagsbilder: Gefühle max. 2/5, kleine Röte, keine Glitzer-/Herzaugen, keine realistische Haut-/Fellverformung.
@@ -116,12 +116,12 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Kontrast (stark):** Szene 1 möglichst an einem hellen Ort (Tag/heller Innenraum), damit Titel und Figuren in der ersten Sekunde sofort lesbar sind. Nacht-/Abend-Hintergründe bevorzugt erst ab Szene 2, außer die Story spielt zwingend nachts. (Schlechtestes Video der Woche: dunkler Nachthimmel mit dunklem Titel, 89 % Wegwischer in den ersten 3 s.)
 - **Spannung im ersten Bild:** Szene 1 zeigt, dass schon etwas passiert: die Macke/Tat ist im Gange (er hält schon ihr Stück Kuchen, sie trägt schon seinen Hoodie), beide Figuren einander zugewandt, die andere Figur reagiert sichtbar (Augenbraue hoch, staunt, ertappt). Schimpfen, Blockieren und Widerstand kommen wie bisher erst danach (Story-Bogen unverändert). Kein Schmollen, keine traurige Mimik in Szene 1.
 - Das erste Bild soll nicht ausschließlich „alles ist gut“ zeigen (ruhiges Kuscheln, nebeneinander sitzen mit geschlossenen Augen, Händchenhalten ohne offenen Wunsch, eine einzelne müde Figur). Süße Kuschelmomente gehören ans Ende.
-- Gilt zusätzlich zur A/B-Variante `erste_sekunde` und ersetzt sie nicht. Jedes Bild muss weiterhin exakt zur Szene passen; vorhandene Bilder haben Vorrang.
+- Gilt zusätzlich zur A/B-Variante `erste_sekunde` und ersetzt sie nicht. Jedes Bild muss weiterhin exakt zur Szene passen; vorhandene Bilder nur, wenn sie exakt passen (Abschnitt 13).
 - Beleg: 13 Instagram-Reels (24.–29.11.): Einstiege mit sichtbarem offenen Wunsch hatten im Median 52 % Wegwischer (Skip-Rate) und 362 Views, ruhige/süße Einstiege 76 % und 135 Views. Bestätigung 07.12.: Instagram-Median-Skip sank von 63,7 % (Woche 48) auf 57,2 % (Woche 49, 20 Reels).
 
 ## 10a. Paarbild in Szene 1 (Optimierer, 07.12.)
 - Szene 1 zeigt **beide** Figuren in einem Paarbild (`E_paar_*` oder Vollbild), und ihre Reaktionen sind **sichtbar verschieden** und auf einen Blick lesbar: z. B. er spannt die Muskeln an – sie hebt die Augenbraue; er schwitzt verlegen – sie verschränkt die Arme (nur wenn die Story mit seinem Fehler beginnt, also „anger arc“).
-- Kein Einzelfigur-Bild, kein ruhiges Kuscheln, keine neutralen Lächel-Gesichter in Szene 1. Vorhandene Paarbilder haben Vorrang; ein neues Bild nur, wenn keins genau passt.
+- Kein Einzelfigur-Bild, kein ruhiges Kuscheln, keine neutralen Lächel-Gesichter in Szene 1. Passt kein vorhandenes Paarbild exakt, ein neues anfordern.
 - Beleg: 35 Instagram-Reels (24.11.–05.12.): Einstiege mit nur einer Figur 0 von 5 über 200 Aufrufe (Median 142), Paar-Einstiege Median 163, alle 6 Videos über 300 Aufrufe starteten mit einem Paarbild mit gegensätzlichen Reaktionen (Muskeln 1.007 und 346, Jahrestag 909, Outfit 763, Huckepack 728, Schneeball 533).
 - A/B `erste_sekunde`: Arm „cold open“ gestrichen (0 von 8 über 300 Aufrufe).
 
@@ -159,6 +159,18 @@ Ziel: Zuschauer in der ersten Sekunde halten (bisher springen auf TikTok 43 % in
 - **Sprachen:** TikTok und Instagram komplett **deutsch**; YouTube @Moki-Luma deutsch, @MokiLumaStories englisch (Abschnitt 6). Deutsche Titel/Caption nach denselben Regeln wie Abschnitt 11: freche Anklage oder Insider-Satz in Ich-Form + EINE offene Frage („Wer ist bei euch der Moki?“). Serienzeile auf Deutsch: „Moki verliert schon wieder #N 🧡 mehr Folgen auf unserer Seite“ bzw. „Lumas Rache #N …“.
 - **Profil:** Bio mit Serien-Versprechen „Jeden Tag eine neue Folge 🧡🤍“; die 3 Videos mit den meisten Follows/Views oben anpinnen (TikTok im Web: TikTok Studio → Beiträge → ⋯ → „Oben fixieren“; Instagram: in der App); YouTube-Reihen als Playlists je Kanal (nach Aufnahme ins Partnerprogramm mit „Show“-Funktion).
 
+## 13. Jede Sekunde extrem gut (Julius, 28.12.)
+Gleiche Anzahl Videos, aber die Qualität muss über das ganze Video hinweg stimmen. Anlass: In der Warteschlange lagen Folgen, deren Bilder nicht zur Geschichte passten (Silvesterhut ohne Hut, „nur ein Schluck“ mit Kuchen und Schneeball, Einkäufe ohne Tüten, Schreien mit Schlafgesicht, viermal dieselbe Bettszene).
+- **Zeigen statt behaupten:** Jeder Gegenstand, um den es im Titel oder in einer Zeile geht, ist im Bild dieser Szene deutlich zu sehen.
+- **Gesicht = Text:** Wer schreit, sieht wütend oder erschrocken aus; wer bettelt, fleht; wer stichelt, grinst.
+- **Eine Welt:** Kleidung, Gegenstände, Ort und Thema bleiben von der ersten bis zur letzten Szene gleich.
+- **Kein Bild zweimal** in einem Video. Bettszenen zeigen nur ruhige, zufriedene Gesichter: höchstens eine, nur als letzte Szene.
+- **Jede Szene bringt etwas Neues.** Die Mitte (Szene 2–4) steigert den Einsatz Schritt für Schritt und enthält eine Überraschung.
+- **Die letzte Zeile ist die beste:** konkret, witzig, Rückgriff auf den Einstieg. Nichts Allgemeines wie „deal“ oder „never again“.
+- **Endkontrolle:** Eine Prüf-KI sieht die echten Standbilder jeder Szene und benotet Einstieg, Mitte, Ende, Witz, Texte und Charme. Jede Note mindestens 7, Schnitt mindestens 8, sonst neue Bilder oder neue Geschichte.
+- **Deutsch:** eigener Korrektur-Durchgang wie von einer Muttersprachlerin; Nomen und Satzanfänge groß.
+- **Themen:** dasselbe Thema so spät wie möglich wieder (mindestens rund eine Woche), ähnliche Themen (z. B. alles rund ums Essenklauen) nicht kurz hintereinander.
+
 ---
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
@@ -186,3 +198,4 @@ Ziel: Zuschauer in der ersten Sekunde halten (bisher springen auf TikTok 43 % in
 - 2026-12-08: Abschnitt 12 (Julius): oberstes Ziel Follower-Aufbau; TikTok + Instagram komplett deutsch (inkl. Titel, Beschreibung, Hashtags, Cover), YouTube bleibt DE/EN; Bios mit Serien-Versprechen. Abschnitte 6 und 9 angepasst.
 - 2026-12-08 abends: YouTube MECE (Julius): jede Folge auf genau einem YouTube-Kanal, auch keine andere Sprachfassung auf dem anderen. TikTok-Pins über TikTok Studio. Abschnitte 6, 8 und 12 angepasst.
 - 2026-12-08 nachts: Wochen-Zusammenstellung (Julius) nur noch auf YouTube, je Kanal eine eigene aus genau dessen Folgen (deutsch auf @Moki-Luma, englisch auf @MokiLumaStories); Zusammenstellungen auf TikTok und Instagram gelöscht. Abschnitte 6 und 8 angepasst.
+- 2026-12-28: Abschnitt 13 „Jede Sekunde extrem gut“ (Julius): Endkontrolle auf echten Bildern, bis zu 5 neue Bilder pro Story mit Monatsbudget, kein Bild doppelt, Deutsch-Korrektorat, größerer Themenabstand. Abschnitte 1, 10 und 10a angepasst.
