@@ -90,7 +90,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`, auch Instagram und YouTube 2; die 3 Instagram-Follower vom alten Konto zählen als Startwert). Im Dashboard: **Posting-Streak pro Tag** (Tage mit mind. einem Post), Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“ (inkl. Sehzeit).
 - **Sehzeit – nur echte Werte (Julius, 23.11.):** YouTube = echte Wiedergabezeit (`estimatedMinutesWatched` über Zernio; Kanal seit Kanalstart in 89-Tage-Abschnitten, je Video über daily-views; 2–3 Tage Verzögerung; wegen des knappen, bei Zernio geteilten Tageskontingents nur **einmal täglich um 09–10 UTC** abfragen, nach HTTP 429 im Lauf aufhören). TikTok = echte Sehzeit je Video über die Business-API von Zernio (TikTok seit 22.11. neu verbunden; 24–48 h Verzögerung, nur Posts der letzten 7 Tage). Keine Schätzungen anzeigen.
 - **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende, erste Sekunde, Tempo, Szenenzahl, Kommentar-Anreiz, Sprechblasen-Anzeige, Stimme), ein Thema und ein Format – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** und **Themen**. Gewinner fließen als neue Regel hier ein.
-- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht). Instagram: max. 2.200 Zeichen. Hashtags nach Abschnitt 14. Caption-Inhalt seit 07.12. nach Abschnitt 11.
+- **Beschreibung:** Caption → Hashtags → ganz unten **eine kurze Schutz-Zeile** („© Moki & Luma – Originalfiguren. Reuploads nicht erlaubt.“, englisch auf dem englischen Kanal; seit 01.01.2027 statt des langen Absatzes, der volle Text steht im Kanalprofil). Instagram: max. 2.200 Zeichen. Hashtags nach Abschnitt 14. Caption-Inhalt seit 07.12. nach Abschnitt 11.
 
 ## 7. Community (Kommentare) – Julius, 22.11.
 - Die Pipeline liest alle 2 Stunden neue Kommentare (TikTok, YouTube) der letzten 14 Tage.
@@ -108,7 +108,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 ## 9. Schutz der Figuren & Kanalauftritt (Julius, 22.11.)
 - Rein KI-erstellte Bilder sind in Deutschland urheberrechtlich kaum geschützt (AG München, 13.02.2026). Entscheidend wird die **eingetragene Marke** „Moki & Luma“ (Wort + Bild).
 - **Offizielle Anmeldung erst bei Popularität:** Das Dashboard zeigt eine Leiste „🛡️ Markenschutz“ und meldet sich, sobald **100.000 Views in 30 Tagen oder 10.000 Follower** erreicht sind. Dann: DPMA-Wortmarke (Klassen 41, 25, 28), Bildmarke, innerhalb 6 Monaten EUIPO.
-- Bis dahin: Wasserzeichen in jedem Video, Schutz-Absatz in jeder Beschreibung, YouTube-Kanalwasserzeichen, eigener Gestaltungsanteil dokumentieren (Prompts, Versionen, diese Datei mit Datum).
+- Bis dahin: Wasserzeichen in jedem Video, Schutz-Zeile in jeder Beschreibung, YouTube-Kanalwasserzeichen, eigener Gestaltungsanteil dokumentieren (Prompts, Versionen, diese Datei mit Datum).
 - Kanalauftritt (Zielgruppe: junge Paare/Verliebte, vor allem 16–30): Name „Moki & Luma“, Slogan **„Little everyday stories“**. Seit 08.12. TikTok-Bio „Jeden Tag eine neue Folge 🧡🤍 / © Moki & Luma™ · all rights reserved“ und Instagram-Bio „Jeden Tag eine neue Folge Moki & Luma 🧡🤍 / © …“ (Serien-Versprechen, Abschnitt 12). YouTube-Beschreibung mit vollem Schutz-Absatz und Keywords; @MokiLumaStories verweist auf @Moki-Luma (Bonus-Folgen, keine Duplikate). Keine fremden Markennamen (z. B. „Bubu Dudu“) als Keywords oder Hashtags.
 - TikTok-Konto **nicht** in ein Business-Konto umwandeln (Creator Rewards setzen ein persönliches Creator-Konto voraus).
 
@@ -178,6 +178,12 @@ Muster der großen Paar-Cartoons: Name der Figuren + kurze Gattungs-Wörter (cou
 - **Individuell je Folge:** Das erste Schlagwort nennt den Gegenstand oder das Ereignis (Zahnbürste, Lasagne, Gaming), nie nur ein Gefühl. Neue Themen und Drehbücher brauchen drei deutsche und drei englische Schlagworte.
 - Im Dashboard von Hand geänderte Hashtags haben Vorrang.
 - **Nie** fremde Figuren- oder Markennamen (Abschnitt 9) und keine themenfremden Reichweiten-Tags (#viral, #fyp).
+- **Jedes Video:** Auch schon eingeplante Posts und bereits veröffentlichte YouTube-Videos bekommen Tags und Kategorie; bei veröffentlichten bleiben Titel und Beschreibung unverändert. Private Videos werden nie angefasst.
+
+## 15. Standard bei jedem Post (Julius, 01.01.2027)
+- **Erster Kommentar:** Unter jedem Video steht von uns eine leichte Frage, die man mit einem Wort oder Emoji beantworten kann („Eklig oder völlig egal? 🪥“). Sie ist eine andere als die Frage in der Caption und wiederholt sich nicht innerhalb weniger Wochen. An Feiertagen steht der Gruß davor. Neue Themen brauchen eine deutsche und eine englische Frage (`sticker/tags.json`, `kommentare`).
+- **Playlists:** Jedes YouTube-Video kommt automatisch in seine Playlist: Serie (Moki verliert schon wieder, Lumas Rache), Gaming, Wochen-Zusammenstellung, sonst Alltag. Gaming-Folgen einer Serie stehen in beiden.
+- **Songs:** TikTok-Videos werden mit einem aktuell beliebten Titel aus der freigegebenen Musikbibliothek verknüpft. Er läuft sehr leise (8 von 100) unter unserem Ton, damit das Video so klingt wie bei der Freigabe. Scheitert ein Post am Song, kommt er einmal ohne Song. Instagram nur, wenn das Konto in Zernio über Facebook angemeldet ist.
 
 ---
 ### Änderungsprotokoll
@@ -208,3 +214,4 @@ Muster der großen Paar-Cartoons: Name der Figuren + kurze Gattungs-Wörter (cou
 - 2026-12-08 nachts: Wochen-Zusammenstellung (Julius) nur noch auf YouTube, je Kanal eine eigene aus genau dessen Folgen (deutsch auf @Moki-Luma, englisch auf @MokiLumaStories); Zusammenstellungen auf TikTok und Instagram gelöscht. Abschnitte 6 und 8 angepasst.
 - 2026-12-28: Abschnitt 13 „Jede Sekunde extrem gut“ (Julius): Endkontrolle auf echten Bildern, bis zu 5 neue Bilder pro Story mit Monatsbudget, kein Bild doppelt, Deutsch-Korrektorat, größerer Themenabstand. Abschnitte 1, 10 und 10a angepasst.
 - 2027-01-01: Abschnitt 14 „Hashtags und Tags“ (Julius): feste Standard-Tags plus Schlagworte je Folge auf allen Kanälen, höchstens 5 Hashtags auf TikTok/Instagram, YouTube-Tags und Kategorie gesetzt. Neue Zuschauer-Kommentare auf TikTok und Instagram werden automatisch gelikt.
+- 2027-01-01 nachmittags: Abschnitt 15 „Standard bei jedem Post“ (Julius): Frage als erster Kommentar, feste Playlists, leiser Trend-Song auf TikTok, kurze Schutz-Zeile statt langem Absatz; Tags auch für eingeplante und alte YouTube-Videos. Abschnitte 6, 9 und 14 angepasst.
