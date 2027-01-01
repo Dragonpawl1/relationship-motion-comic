@@ -183,7 +183,7 @@ Muster der großen Paar-Cartoons: Name der Figuren + kurze Gattungs-Wörter (cou
 ## 15. Standard bei jedem Post (Julius, 01.01.2027)
 - **Erster Kommentar:** Unter jedem Video steht von uns eine leichte Frage, die man mit einem Wort oder Emoji beantworten kann („Eklig oder völlig egal? 🪥“). Sie ist eine andere als die Frage in der Caption und wiederholt sich nicht innerhalb weniger Wochen. An Feiertagen steht der Gruß davor. Neue Themen brauchen eine deutsche und eine englische Frage (`sticker/tags.json`, `kommentare`).
 - **Playlists:** Jedes YouTube-Video kommt automatisch in seine Playlist: Serie (Moki verliert schon wieder, Lumas Rache), Gaming, Wochen-Zusammenstellung, sonst Alltag. Gaming-Folgen einer Serie stehen in beiden.
-- **Songs:** TikTok-Videos werden mit einem aktuell beliebten Titel aus der freigegebenen Musikbibliothek verknüpft. Er läuft sehr leise (8 von 100) unter unserem Ton, damit das Video so klingt wie bei der Freigabe. Scheitert ein Post am Song, kommt er einmal ohne Song. Instagram nur, wenn das Konto in Zernio über Facebook angemeldet ist.
+- **Songs:** TikTok-Videos laufen mit einem bekannten Song aus TikToks freigegebener Bibliothek (Liste von Hand ausgesucht, `sticker/songs.json`, z. B. „Sunset Lover“, „Ok I Like It“), leise im Hintergrund (25 von 100). Unsere eigene Musik ist in dieser Fassung aus, die Geräusche bleiben. Alle anderen Kanäle behalten unsere Musik. Nur neue Videos, nie nachträglich. Scheitert ein Post am Song, kommt er einmal mit unserer Musik. Nie Musik ohne Freigabe ins Video einbauen (Stummschaltung, Strike). Instagram nur, wenn das Konto in Zernio über Facebook angemeldet ist.
 
 ---
 ### Änderungsprotokoll
