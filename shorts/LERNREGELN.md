@@ -90,7 +90,7 @@ Wer durch die Videos scrollt, darf nicht das Gefühl haben, alles sieht oder hö
 - **Statistik:** bei jedem Lauf (alle 2 Stunden) Views, Likes, Kommentare, Shares und Follower speichern (`shorts_stats`, auch Instagram und YouTube 2; die 3 Instagram-Follower vom alten Konto zählen als Startwert). Im Dashboard: **Posting-Streak pro Tag** (Tage mit mind. einem Post), Follower, Summen und je veröffentlichtem Video ein Kasten „📊 Zahlen“ (inkl. Sehzeit).
 - **Sehzeit – nur echte Werte (Julius, 23.11.):** YouTube = echte Wiedergabezeit (`estimatedMinutesWatched` über Zernio; Kanal seit Kanalstart in 89-Tage-Abschnitten, je Video über daily-views; 2–3 Tage Verzögerung; wegen des knappen, bei Zernio geteilten Tageskontingents nur **einmal täglich um 09–10 UTC** abfragen, nach HTTP 429 im Lauf aufhören). TikTok = echte Sehzeit je Video über die Business-API von Zernio (TikTok seit 22.11. neu verbunden; 24–48 h Verzögerung, nur Posts der letzten 7 Tage). Keine Schätzungen anzeigen.
 - **A/B-Tests:** Jede neue Story bekommt abwechselnd Varianten (Hook-Stil, Konflikt, Ende, erste Sekunde, Tempo, Szenenzahl, Kommentar-Anreiz, Sprechblasen-Anzeige, Stimme), ein Thema und ein Format – gespeichert als `merkmale`. Zusätzlich vergleicht das Dashboard die **Uhrzeiten** und **Themen**. Gewinner fließen als neue Regel hier ein.
-- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht). Instagram: max. 2.200 Zeichen, max. 30 Hashtags. Caption-Inhalt seit 07.12. nach Abschnitt 11.
+- **Beschreibung:** Caption → Hashtags → ganz unten der **Schutz-Absatz** (© Jahr Moki & Luma™, all rights reserved, kein Reupload/Repost/Zusammenschnitt/Merch/AI-Training ohne schriftliche Erlaubnis, Teilen per Share-Button erwünscht). Instagram: max. 2.200 Zeichen. Hashtags nach Abschnitt 14. Caption-Inhalt seit 07.12. nach Abschnitt 11.
 
 ## 7. Community (Kommentare) – Julius, 22.11.
 - Die Pipeline liest alle 2 Stunden neue Kommentare (TikTok, YouTube) der letzten 14 Tage.
@@ -171,6 +171,14 @@ Gleiche Anzahl Videos, aber die Qualität muss über das ganze Video hinweg stim
 - **Deutsch:** eigener Korrektur-Durchgang wie von einer Muttersprachlerin; Nomen und Satzanfänge groß.
 - **Themen:** dasselbe Thema so spät wie möglich wieder (mindestens rund eine Woche), ähnliche Themen (z. B. alles rund ums Essenklauen) nicht kurz hintereinander.
 
+## 14. Hashtags und Tags (Julius, 01.01.2027)
+Muster der großen Paar-Cartoons: Name der Figuren + kurze Gattungs-Wörter (couple, cute, funny, love, cartoon, animation) + Thema der Folge. Die Pipeline setzt das automatisch (`sticker/tags.json`), die Story-KI liefert nur themenbezogene Hashtags.
+- **TikTok + Instagram:** höchstens 5 Hashtags (Grenze der Plattformen): #mokiandluma #pärchen #cartoon + 2 zur Folge. Seriennummern als „Nr. 10“, nicht „#10“.
+- **YouTube:** 10 Hashtags in der Beschreibung (3 zur Folge, dann Name und Gattung, zuletzt #shorts), höchstens 3 im Titel (Thema, Paar, shorts), unsichtbare Tags bis 480 Zeichen (Folge zuerst, dann Standard), Kategorie „Film & Animation“. Deutscher Kanal deutsch, englischer Kanal englisch.
+- **Individuell je Folge:** Das erste Schlagwort nennt den Gegenstand oder das Ereignis (Zahnbürste, Lasagne, Gaming), nie nur ein Gefühl. Neue Themen und Drehbücher brauchen drei deutsche und drei englische Schlagworte.
+- Im Dashboard von Hand geänderte Hashtags haben Vorrang.
+- **Nie** fremde Figuren- oder Markennamen (Abschnitt 9) und keine themenfremden Reichweiten-Tags (#viral, #fyp).
+
 ---
 ### Änderungsprotokoll
 - 2026-11-21: Regeln 1–5 aus den Testvideos 1–6 abgeleitet (Story-Logik, Nahaufnahmen, Sofa/Bett-Interaktion, Musikwechsel bei Wut, Bett ohne Extra-Decke).
@@ -199,3 +207,4 @@ Gleiche Anzahl Videos, aber die Qualität muss über das ganze Video hinweg stim
 - 2026-12-08 abends: YouTube MECE (Julius): jede Folge auf genau einem YouTube-Kanal, auch keine andere Sprachfassung auf dem anderen. TikTok-Pins über TikTok Studio. Abschnitte 6, 8 und 12 angepasst.
 - 2026-12-08 nachts: Wochen-Zusammenstellung (Julius) nur noch auf YouTube, je Kanal eine eigene aus genau dessen Folgen (deutsch auf @Moki-Luma, englisch auf @MokiLumaStories); Zusammenstellungen auf TikTok und Instagram gelöscht. Abschnitte 6 und 8 angepasst.
 - 2026-12-28: Abschnitt 13 „Jede Sekunde extrem gut“ (Julius): Endkontrolle auf echten Bildern, bis zu 5 neue Bilder pro Story mit Monatsbudget, kein Bild doppelt, Deutsch-Korrektorat, größerer Themenabstand. Abschnitte 1, 10 und 10a angepasst.
+- 2027-01-01: Abschnitt 14 „Hashtags und Tags“ (Julius): feste Standard-Tags plus Schlagworte je Folge auf allen Kanälen, höchstens 5 Hashtags auf TikTok/Instagram, YouTube-Tags und Kategorie gesetzt. Neue Zuschauer-Kommentare auf TikTok und Instagram werden automatisch gelikt.
